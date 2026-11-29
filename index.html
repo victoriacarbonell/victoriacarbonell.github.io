@@ -131,6 +131,8 @@ h3{font-family:var(--display); font-weight:700; font-size:1.06rem; margin:0; tra
 .item-body li::marker{color:var(--accent)}
 .group-body{margin:0 0 14px 2px; padding-left:14px; border-left:2px solid var(--line)}
 .group-body h3{font-size:1rem}
+.group-intro{margin:2px 0 4px; max-width:72ch}
+.group-intro a{white-space:nowrap}
 .hl{background:var(--accent-soft); border-left:2px solid var(--accent); padding:10px 12px; margin:10px 0 4px}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .tag{font-family:var(--mono); font-size:.72rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
@@ -383,16 +385,52 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
         </div>
       </details>
 
-      <details class="item" id="proy-skills">
-        <summary><h3>Skills para Claude</h3><span class="dates">nov 2026</span><span class="org">Repositorio abierto · licencia MIT</span></summary>
-        <div class="item-body">
-          <p>Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas.</p>
-          <ul>
-            <li><b>model-router</b>: en tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien y revisa el resultado, con el objetivo de reducir el consumo.</li>
-            <li>Cada skill incluye su documentación de uso, requisitos y limitaciones.</li>
-          </ul>
-          <p class="caption">Skills y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-          <div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">Agentes de IA</span></div>
+      <details class="item group" id="proy-skills">
+        <summary><h3>Skills para Claude</h3><span class="dates">nov 2026</span><span class="org">3 skills · repositorio abierto · licencia MIT</span></summary>
+        <div class="group-body">
+          <p class="group-intro">Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas. <a href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
+          <details class="item" id="proy-skill-router">
+            <summary><h3>model-router</h3><span class="dates">nov 2026</span><span class="org">Ahorro de consumo en tareas grandes</span></summary>
+            <div class="item-body">
+              <p>En tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes y revisa el resultado.</p>
+              <ul>
+                <li>Solo se activa con tareas que se pueden dividir en partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.</li>
+                <li>Cada subagente recibe un encargo autocontenido con objetivo, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.</li>
+                <li>Probada con un benchmark A/B documentando un repositorio: al forzarla, fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos. No llegó a activarse sola.</li>
+              </ul>
+              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router" target="_blank" rel="noopener">Ver la skill ↗</a></p>
+              <div class="tags"><span class="tag">Claude Code</span><span class="tag">Subagentes</span><span class="tag">Benchmark</span></div>
+            </div>
+          </details>
+
+          <details class="item" id="proy-skill-watchdog">
+            <summary><h3>scheduled-task-watchdog</h3><span class="dates">nov 2026</span><span class="org">Reintento de tareas programadas</span></summary>
+            <div class="item-body">
+              <p>Crea una tarea programada ligera que vuelve a lanzar las demás tareas programadas cuando fallan por haber alcanzado el límite de uso.</p>
+              <ul>
+                <li>Revisa varias veces al día (por defecto 4, cada unas 4 horas) y usa el modelo más barato para gastar lo mínimo.</li>
+                <li>Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.</li>
+                <li>Solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.</li>
+              </ul>
+              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog" target="_blank" rel="noopener">Ver la skill ↗</a></p>
+              <div class="tags"><span class="tag">Claude</span><span class="tag">Tareas programadas</span></div>
+            </div>
+          </details>
+
+          <details class="item" id="proy-skill-study">
+            <summary><h3>interactive-study-guide</h3><span class="dates">nov 2026</span><span class="org">Guías de estudio a partir del temario</span></summary>
+            <div class="item-body">
+              <p>Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.</p>
+              <ul>
+                <li>Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.</li>
+                <li>Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.</li>
+                <li>Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.</li>
+                <li>Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil.</li>
+              </ul>
+              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide" target="_blank" rel="noopener">Ver la skill ↗</a></p>
+              <div class="tags"><span class="tag">Claude</span><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+            </div>
+          </details>
         </div>
       </details>
 
@@ -757,11 +795,29 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 "Probado con Claude Desktop en Windows y dos bibliotecas reales, con pruebas automáticas en pytest. Todavía sin probar con cuentas reales en macOS y Linux.": "Tested with Claude Desktop on Windows and two real libraries, with automated tests in pytest. Not yet tested with real accounts on macOS and Linux.",
 "Código y guía de instalación en GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code and installation guide on GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
 "Skills para Claude": "Skills for Claude",
-"Repositorio abierto · licencia MIT": "Open repository · MIT license",
-"Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas.": "A collection of skills (reusable instructions) for Claude that I build and use in my own work, published so other developers can install and adapt them.",
-"<b>model-router</b>: en tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien y revisa el resultado, con el objetivo de reducir el consumo.": "<b>model-router</b>: on large tasks, the conversation's model splits the work, delegates each part to the cheapest model that can do it well and reviews the result, with the aim of reducing usage.",
-"Cada skill incluye su documentación de uso, requisitos y limitaciones.": "Each skill comes with its own documentation on usage, requirements and limitations.",
-"Skills y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Skills and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
+"3 skills · repositorio abierto · licencia MIT": "3 skills · open repository · MIT license",
+"Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "A collection of skills (reusable instructions) for Claude that I build and use in my own work, published so other developers can install and adapt them. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
+"Ahorro de consumo en tareas grandes": "Saving usage on large tasks",
+"En tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes y revisa el resultado.": "On large tasks, the conversation's model splits the work, delegates each part to the cheapest model that can do it well (Haiku or Sonnet) through subagents and reviews the result.",
+"Solo se activa con tareas que se pueden dividir en partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.": "It only activates on tasks that split into self-contained parts; small, ambiguous or context-heavy tasks are done by the model itself.",
+"Cada subagente recibe un encargo autocontenido con objetivo, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.": "Each subagent gets a self-contained brief with a goal, an output format and a “done” criterion, and saves its work to files to keep the context small.",
+"Probada con un benchmark A/B documentando un repositorio: al forzarla, fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos. No llegó a activarse sola.": "Tested with an A/B benchmark on documenting a repository: when forced, it was the cheapest and fastest run ($2.66 against $3.15–4.24 for Opus alone) with complete coverage, but it missed two of four bugs that only show up when several files are read together. It never activated by itself.",
+"Subagentes": "Subagents",
+"Reintento de tareas programadas": "Retrying scheduled tasks",
+"Crea una tarea programada ligera que vuelve a lanzar las demás tareas programadas cuando fallan por haber alcanzado el límite de uso.": "Creates a lightweight scheduled task that re-runs your other scheduled tasks when they fail because the usage limit was reached.",
+"Revisa varias veces al día (por defecto 4, cada unas 4 horas) y usa el modelo más barato para gastar lo mínimo.": "Checks a few times a day (4 by default, about 4 hours apart) and runs on the cheapest model to use as little as possible.",
+"Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.": "It only re-runs recurring tasks that failed because of the usage limit in the last 24 hours; if they failed for another reason, it reports it instead of retrying in a loop.",
+"Solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.": "It only sends a message when it has re-run something or finds a different failure.",
+"Tareas programadas": "Scheduled tasks",
+"Guías de estudio a partir del temario": "Study guides from course material",
+"Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.": "Turns a course syllabus (PDFs, PPTX, notes) into an interactive study page: a detailed summary of each topic, visual explainers and small simulators, quizzes you can reshuffle, a mock exam and review flashcards.",
+"Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.": "Reads all the material and groups it into 8 to 15 topics with the same structure; flags what is beyond the syllabus and likely errata.",
+"Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.": "A question bank with three difficulty levels, a quiz per topic, a configurable mock exam and flashcards with the key figures.",
+"Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.": "Checks the page before delivering it: validates the code, runs it in jsdom and makes sure every key figure comes from the material.",
+"Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil.": "Produces a single HTML file that works offline, in light and dark mode and on phones.",
+"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/model-router\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/model-router\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
+"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
+"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
 "Agentes de IA": "AI agents",
 "Código, memoria y diagramas UML en GitHub. <a href=\"https://github.com/victoriacarbonell/machine-vision-part-inspection\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code, report and UML diagrams on GitHub. <a href=\"https://github.com/victoriacarbonell/machine-vision-part-inspection\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
 "Inspección de piezas mediante visión artificial": "Inspecting parts with machine vision",
