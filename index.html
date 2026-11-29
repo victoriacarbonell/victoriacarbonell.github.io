@@ -172,7 +172,7 @@ footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; col
 
 dialog{border:1px solid var(--line); padding:0; max-width:min(92vw, 1000px); background:var(--sheet); color:var(--ink)}
 dialog::backdrop{background:rgba(8,15,26,.7)}
-dialog img{display:block; max-height:82vh; width:auto; margin:auto}
+dialog img{display:block; max-height:82vh; max-width:100%; width:auto; height:auto; margin:auto}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
 
 @media (max-width:760px){
@@ -542,7 +542,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 
 <dialog id="viewer">
   <img id="viewer-img" alt="">
-  <form method="dialog"><span class="caption" id="viewer-cap"></span><button class="btn" type="submit">Cerrar</button></form>
+  <form method="dialog"><span class="caption" id="viewer-cap"></span><button class="btn" id="viewer-close" type="submit">Cerrar</button></form>
 </dialog>
 
 <script>
@@ -749,8 +749,8 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 "API REST": "REST API"
 };
   var ATTR={"Formulario de inspección con sesión iniciada": "Inspection form with an active session", "Acceso con autenticación por token JWT": "Login with JWT token authentication", "Montaje: cámara industrial IDS sobre panel de iluminación a contraluz": "Setup: IDS industrial camera over a backlight panel", "Montaje de la cámara industrial sobre el panel de luz": "Industrial camera set up over the light panel", "Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas": "Parts to classify: screws, nuts, washers, Allen keys, a hook and plates", "Piezas mecánicas usadas en las pruebas": "Mechanical parts used in the tests", "Contornos detectados sobre la imagen binarizada": "Contours detected on the binarised image", "Contornos de tornillos detectados en verde sobre la imagen binarizada": "Screw contours detected in green on the binarised image", "Identificación en tiempo real: arandela y placa de unión en L": "Real-time identification: washer and L-shaped joining plate", "Arandela y placa de unión en forma de L etiquetadas en el vídeo en directo": "Washer and L-shaped joining plate labelled in the live video", "Varias piezas a la vez: gancho, tuerca y dos tornillos": "Several parts at once: hook, nut and two screws", "Gancho, tuerca y dos tornillos etiquetados en el vídeo en directo": "Hook, nut and two screws labelled in the live video", "Placa de unión recta, tuerca y llave Allen": "Straight joining plate, nut and Allen key", "Placa de unión recta, tuerca y llave Allen etiquetadas en el vídeo en directo": "Straight joining plate, nut and Allen key labelled in the live video", "Infografía publicada en LinkedIn con las tres pruebas": "Infographic posted on LinkedIn with the three tests (in Spanish)", "Infografía del experimento: preguntas y respuestas de los modelos base, instruct y de razonamiento": "Experiment infographic: prompts and answers from the base, instruct and reasoning models", "Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL": "Architecture: Streamlit frontend, Flask backend with REST API and MySQL", "Formulario de inspección de la aplicación LEMAR": "Inspection form of the LEMAR app", "Pantalla de inicio de sesión de la aplicación": "App login screen", "Diagrama de arquitectura de la aplicación": "App architecture diagram", "Datos principales": "Key details", "Foto de Victoria Carbonell Sánchez": "Photo of Victoria Carbonell Sánchez", "Foto anterior": "Previous photo", "Foto siguiente": "Next photo"};
-  var UI={es:{expand:'Desplegar todo',collapse:'Contraer todo',title:'Victoria Carbonell Sánchez · CV'},
-          en:{expand:'Expand all',collapse:'Collapse all',title:'Victoria Carbonell Sánchez · CV'}};
+  var UI={es:{expand:'Desplegar todo',collapse:'Contraer todo',close:'Cerrar',title:'Victoria Carbonell Sánchez · CV'},
+          en:{expand:'Expand all',collapse:'Collapse all',close:'Close',title:'Victoria Carbonell Sánchez · CV'}};
   var SEL='main h2, main h3, main h4, main p, main li:not(.op), main .op strong, main .op .when, main .label, main .dates, main .org, main .cell-val, main .tag, main .cert span, main .lang span, main footer span, main .contact-row a';
   var lang='es';
   function T(k){return UI[lang][k];}
@@ -769,6 +769,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     var ds=[].slice.call(document.querySelectorAll('details'));
     all.textContent=T(ds.some(function(d){return !d.open;})?'expand':'collapse');
     galleryUpdates.forEach(function(f){f();});
+    document.getElementById('viewer-close').textContent=T('close');
     var dl=document.getElementById('cv-download');
     if(dl){ var en=(l==='en'); dl.setAttribute('href', en?'cv-victoria-carbonell-en.pdf':'cv-victoria-carbonell.pdf'); dl.setAttribute('download', en?'CV_Victoria_Carbonell_EN.pdf':'CV_Victoria_Carbonell.pdf'); }
     document.documentElement.lang=l;
