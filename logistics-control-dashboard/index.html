@@ -163,6 +163,13 @@ dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:au
 /* The demo GIF is smaller than the screenshots: stretch it to the dialog width so it also opens large. */
 dialog.wide img{width:min(92vw, 1400px); height:auto; object-fit:contain}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
+/* Viewer: previous/next over the enlarged image (same look as the CV gallery arrows) */
+.v-stage{position:relative; touch-action:pan-y}
+.v-nav{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0}
+.v-nav:hover{border-color:var(--ink)}
+.v-nav.prev{left:10px} .v-nav.next{right:10px}
+.v-nav[hidden]{display:none}
+.v-count{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-left:auto}
 .btn{font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:6px 10px; cursor:pointer; border-radius:3px}
 .btn:hover{border-color:var(--ink)}
 
@@ -385,8 +392,12 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 </main>
 
 <dialog id="viewer">
-  <img id="viewer-img" alt="">
-  <form method="dialog"><span class="caption" id="viewer-cap"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
+  <div class="v-stage">
+    <img id="viewer-img" alt="">
+    <button class="v-nav prev" id="viewer-prev" type="button" aria-label="Imagen anterior" data-label-en="Previous image"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="v-nav next" id="viewer-next" type="button" aria-label="Imagen siguiente" data-label-en="Next image"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <form method="dialog"><span class="caption" id="viewer-cap"></span><span class="v-count" id="viewer-count" aria-hidden="true"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
 </dialog>
 
 <script>
@@ -424,14 +435,35 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 
   /* Screenshot viewer */
   var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'), cap=document.getElementById('viewer-cap');
-  document.querySelectorAll('.zoom').forEach(function(b){
+  /* Browse every image on the page without closing the viewer (arrows, keyboard and swipe). */
+  var zooms=[].slice.call(document.querySelectorAll('.zoom')), vIdx=0,
+      vPrev=document.getElementById('viewer-prev'), vNext=document.getElementById('viewer-next'), vCount=document.getElementById('viewer-count');
+  function vShow(n){
+    vIdx=(n+zooms.length)%zooms.length; var b=zooms[vIdx], i=b.querySelector('img'), src=b.querySelector('source:not([media])');
+    /* Lazy images may not be loaded yet: prefer the WebP source over the PNG fallback. */
+    img.src=i.currentSrc||(src&&src.getAttribute('srcset'))||i.src; img.alt=i.alt; cap.textContent=i.alt;
+    dlg.classList.toggle('wide', b.hasAttribute('data-wide'));
+    vCount.textContent=(vIdx+1)+' / '+zooms.length;
+  }
+  zooms.forEach(function(b,n){
     b.addEventListener('click',function(){
-      var i=b.querySelector('img');
-      img.src=i.currentSrc||i.src; img.alt=i.alt; cap.textContent=i.alt;
-      dlg.classList.toggle('wide', b.hasAttribute('data-wide'));
+      vShow(n);
       if(dlg.showModal) dlg.showModal(); else window.open(img.src,'_blank');
     });
   });
+  vPrev.hidden=vNext.hidden=zooms.length<2;
+  vPrev.addEventListener('click',function(){vShow(vIdx-1);});
+  vNext.addEventListener('click',function(){vShow(vIdx+1);});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){vShow(vIdx-1); e.preventDefault();}
+    if(e.key==='ArrowRight'){vShow(vIdx+1); e.preventDefault();}
+  });
+  var tx=null, ty=null, stage=dlg.querySelector('.v-stage');
+  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){tx=e.touches[0].clientX; ty=e.touches[0].clientY;} },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vShow(vIdx+(dx<0?1:-1));
+  },{passive:true});
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 })();
 </script>

@@ -174,6 +174,10 @@ dialog{border:1px solid var(--line); padding:0; max-width:min(92vw, 1000px); bac
 dialog::backdrop{background:rgba(8,15,26,.7)}
 dialog img{display:block; max-height:82vh; max-width:100%; width:auto; height:auto; margin:auto}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
+/* Viewer: previous/next inside the enlarged image, like the small gallery */
+.v-stage{position:relative; touch-action:pan-y}
+.v-stage .g-nav{background:var(--sheet)}
+.v-count{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-left:auto}
 
 @media (max-width:760px){
   .cajetin{grid-template-columns:1fr 1fr}
@@ -541,8 +545,12 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 </main>
 
 <dialog id="viewer">
-  <img id="viewer-img" alt="">
-  <form method="dialog"><span class="caption" id="viewer-cap"></span><button class="btn" id="viewer-close" type="submit">Cerrar</button></form>
+  <div class="v-stage">
+    <img id="viewer-img" alt="">
+    <button class="g-nav prev" id="viewer-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="g-nav next" id="viewer-next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <form method="dialog"><span class="caption" id="viewer-cap"></span><span class="v-count" id="viewer-count" aria-hidden="true"></span><button class="btn" id="viewer-close" type="submit">Cerrar</button></form>
 </dialog>
 
 <script>
@@ -583,14 +591,38 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     thumbs.forEach(function(t,j){t.addEventListener('click',function(){go(j);});});
     var tmr; track.addEventListener('scroll',function(){ clearTimeout(tmr); tmr=setTimeout(function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i; render();} },80); });
     g.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();} if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();} });
-    render(); galleryUpdates.push(render);
+    render(); galleryUpdates.push(render); g._go=go;
   });
+  /* Viewer: browse the photos of the same gallery without closing it (arrows, keyboard and swipe). */
+  var vPrev=document.getElementById('viewer-prev'), vNext=document.getElementById('viewer-next'), vCount=document.getElementById('viewer-count');
+  var vSlides=[], vIdx=0, vGallery=null;
+  function vShow(i){
+    vIdx=(i+vSlides.length)%vSlides.length; var b=vSlides[vIdx];
+    img.src=b.dataset.full; img.alt=b.querySelector('img').alt; cap.textContent=b.dataset.cap;
+    var many=vSlides.length>1; vPrev.hidden=!many; vNext.hidden=!many;
+    vCount.textContent=many?(vIdx+1)+' / '+vSlides.length:'';
+    if(vGallery && vGallery._go) vGallery._go(vIdx);
+  }
   document.querySelectorAll('.g-slide').forEach(function(b){
     b.addEventListener('click',function(){
-      img.src=b.dataset.full; img.alt=b.querySelector('img').alt; cap.textContent=b.dataset.cap;
+      vGallery=b.closest('.gallery'); vSlides=[].slice.call(vGallery.querySelectorAll('.g-slide'));
+      vShow(vSlides.indexOf(b));
       if(dlg.showModal){dlg.showModal();}
     });
   });
+  vPrev.addEventListener('click',function(){vShow(vIdx-1);});
+  vNext.addEventListener('click',function(){vShow(vIdx+1);});
+  dlg.addEventListener('keydown',function(e){
+    if(vSlides.length<2) return;
+    if(e.key==='ArrowLeft'){vShow(vIdx-1); e.preventDefault();}
+    if(e.key==='ArrowRight'){vShow(vIdx+1); e.preventDefault();}
+  });
+  var tx=null, ty=null, stage=dlg.querySelector('.v-stage');
+  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){tx=e.touches[0].clientX; ty=e.touches[0].clientY;} },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+    if(vSlides.length>1 && Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vShow(vIdx+(dx<0?1:-1));
+  },{passive:true});
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 
   /* ES/EN: Spanish lives in the HTML; English is swapped in from this dictionary. */
