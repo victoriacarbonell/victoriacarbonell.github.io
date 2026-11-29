@@ -129,6 +129,8 @@ h3{font-family:var(--display); font-weight:700; font-size:1.06rem; margin:0; tra
 .item-body ul{margin:0 0 10px; padding-left:1.1em}
 .item-body li{margin:3px 0}
 .item-body li::marker{color:var(--accent)}
+.group-body{margin:0 0 14px 2px; padding-left:14px; border-left:2px solid var(--line)}
+.group-body h3{font-size:1rem}
 .hl{background:var(--accent-soft); border-left:2px solid var(--accent); padding:10px 12px; margin:10px 0 4px}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .tag{font-family:var(--mono); font-size:.72rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
@@ -312,7 +314,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   </details>
 
   <details class="sec">
-    <summary><span class="sec-sum"><h2>Proyectos</h2><span class="label">7 proyectos</span></span><span class="chev">›</span></summary>
+    <summary><span class="sec-sum"><h2>Proyectos</h2><span class="label">8 proyectos</span></span><span class="chev">›</span></summary>
     <div class="sec-body">
 
       <details class="item" id="proy-logistics">
@@ -346,18 +348,38 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
         </div>
       </details>
 
-      <details class="item" id="proy-garmin">
-        <summary><h3>Conector MCP para Garmin</h3><span class="dates">nov 2026</span><span class="org">Proyecto personal · en curso</span></summary>
-        <div class="item-body">
-          <p>Servidor MCP personal y de solo lectura para que un asistente de IA como Claude consulte mis propios datos de Garmin (actividades, sueño y VFC) a través de la API personal oficial de Garmin Connect.</p>
-          <ul>
-            <li>Cuatro herramientas de consulta de actividades y salud diaria, limitadas a los endpoints que documenta Garmin.</li>
-            <li>Autorización según el estándar de MCP (OAuth), con inicio de sesión en GitHub restringido a una sola cuenta y pantalla de consentimiento.</li>
-            <li>Sin base de datos: tokens firmados, caché mínima en memoria y registros sin datos de salud.</li>
-            <li>Imagen Docker y flujos de GitHub Actions para pruebas y despliegue en Azure Container Apps. Probado con dobles de prueba; todavía sin desplegar ni usar con datos reales.</li>
-          </ul>
-          <p class="caption">Código en GitHub, publicado como muestra de mi trabajo. <a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span></div>
+      <details class="item group" id="proy-mcp">
+        <summary><h3>Conectores MCP</h3><span class="dates">nov 2026</span><span class="org">2 proyectos · servidores para que asistentes de IA usen datos propios</span></summary>
+        <div class="group-body">
+          <details class="item" id="proy-garmin">
+            <summary><h3>Conector MCP para Garmin</h3><span class="dates">nov 2026</span><span class="org">Proyecto personal · en curso</span></summary>
+            <div class="item-body">
+              <p>Servidor MCP personal y de solo lectura para que un asistente de IA como Claude consulte mis propios datos de Garmin (actividades, sueño y VFC) a través de la API personal oficial de Garmin Connect.</p>
+              <ul>
+                <li>Cuatro herramientas de consulta de actividades y salud diaria, limitadas a los endpoints que documenta Garmin.</li>
+                <li>Autorización según el estándar de MCP (OAuth), con inicio de sesión en GitHub restringido a una sola cuenta y pantalla de consentimiento.</li>
+                <li>Sin base de datos: tokens firmados, caché mínima en memoria y registros sin datos de salud.</li>
+                <li>Imagen Docker y flujos de GitHub Actions para pruebas y despliegue en Azure Container Apps. Probado con dobles de prueba; todavía sin desplegar ni usar con datos reales.</li>
+              </ul>
+              <p class="caption">Código en GitHub, publicado como muestra de mi trabajo. <a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span></div>
+            </div>
+          </details>
+
+          <details class="item" id="proy-mendeley">
+            <summary><h3>Conector MCP para Mendeley</h3><span class="dates">nov 2026</span><span class="org">Proyecto de código abierto · no oficial · en curso</span></summary>
+            <div class="item-body">
+              <p>Servidor MCP no oficial para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar, añadir referencias, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.</p>
+              <ul>
+                <li>Diez herramientas: búsqueda por palabras, autor, año o DOI; alta de referencias por DOI o a mano (leyes, informes, webs…) rechazando duplicados; carpetas, PDFs y exportación a BibTeX.</li>
+                <li>Ninguna herramienta puede borrar: no hay opciones de eliminar y los archivos .bib existentes nunca se sobrescriben.</li>
+                <li>Cada usuario registra su propia aplicación en Mendeley. Inicio de sesión OAuth 2.0 en local, con credenciales guardadas en el llavero del sistema y renovación automática del token.</li>
+                <li>Probado con Claude Desktop en Windows y dos bibliotecas reales, con pruebas automáticas en pytest. Todavía sin probar con cuentas reales en macOS y Linux.</li>
+              </ul>
+              <p class="caption">Código y guía de instalación en GitHub. <a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">API REST</span><span class="tag">pytest</span></div>
+            </div>
+          </details>
         </div>
       </details>
 
@@ -699,7 +721,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 "Formación en la norma ISO/IEC 17025 y participación en ensayos acreditados, para entender el proceso antes de digitalizarlo.": "Training in ISO/IEC 17025 and hands-on work in accredited tests, to understand the process before digitalising it.",
 "Desarrollo de la interfaz y la lógica de negocio con Python (Flask, Streamlit), API REST y MySQL.": "Development of the interface and business logic with Python (Flask, Streamlit), a REST API and MySQL.",
 "Proyectos": "Projects",
-"7 proyectos": "7 projects",
+"8 proyectos": "8 projects",
 "NutriApp: seguimiento de calorías y nutrición": "NutriApp: calorie and nutrition tracker",
 "2026 – actualidad": "2026 – present",
 "Aplicación web progresiva (PWA) pensada para el móvil que registra comidas, ejercicio y peso, y usa IA para estimar calorías y macros a partir de la foto de un plato.": "Mobile-first progressive web app (PWA) that logs meals, exercise and weight, and uses AI to estimate calories and macros from a photo of a dish.",
@@ -724,6 +746,16 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 "Sin base de datos: tokens firmados, caché mínima en memoria y registros sin datos de salud.": "No database: signed tokens, a small in-memory cache and logs with no health data.",
 "Imagen Docker y flujos de GitHub Actions para pruebas y despliegue en Azure Container Apps. Probado con dobles de prueba; todavía sin desplegar ni usar con datos reales.": "Docker image and GitHub Actions workflows for tests and deployment to Azure Container Apps. Tested with fakes; not yet deployed or used with real data.",
 "Código en GitHub, publicado como muestra de mi trabajo. <a href=\"https://github.com/victoriacarbonell/garmin-mcp-connector\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code on GitHub, published as a sample of my work. <a href=\"https://github.com/victoriacarbonell/garmin-mcp-connector\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
+"Conectores MCP": "MCP connectors",
+"2 proyectos · servidores para que asistentes de IA usen datos propios": "2 projects · servers that let AI assistants use your own data",
+"Conector MCP para Mendeley": "MCP connector for Mendeley",
+"Proyecto de código abierto · no oficial · en curso": "Open-source project · unofficial · work in progress",
+"Servidor MCP no oficial para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar, añadir referencias, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.": "Unofficial MCP server that lets Claude, or any MCP client, work with your own Mendeley library: search it, add references, organise them in folders, attach PDFs and export BibTeX.",
+"Diez herramientas: búsqueda por palabras, autor, año o DOI; alta de referencias por DOI o a mano (leyes, informes, webs…) rechazando duplicados; carpetas, PDFs y exportación a BibTeX.": "Ten tools: search by keyword, author, year or DOI; add references by DOI or by hand (laws, reports, web pages…) while refusing duplicates; folders, PDFs and BibTeX export.",
+"Ninguna herramienta puede borrar: no hay opciones de eliminar y los archivos .bib existentes nunca se sobrescriben.": "No tool can delete anything: there are no remove options, and existing .bib files are never overwritten.",
+"Cada usuario registra su propia aplicación en Mendeley. Inicio de sesión OAuth 2.0 en local, con credenciales guardadas en el llavero del sistema y renovación automática del token.": "Each user registers their own Mendeley app. Local OAuth 2.0 login, with credentials stored in the system keyring and automatic token refresh.",
+"Probado con Claude Desktop en Windows y dos bibliotecas reales, con pruebas automáticas en pytest. Todavía sin probar con cuentas reales en macOS y Linux.": "Tested with Claude Desktop on Windows and two real libraries, with automated tests in pytest. Not yet tested with real accounts on macOS and Linux.",
+"Código y guía de instalación en GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code and installation guide on GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
 "Skills para Claude": "Skills for Claude",
 "Repositorio abierto · licencia MIT": "Open repository · MIT license",
 "Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas.": "A collection of skills (reusable instructions) for Claude that I build and use in my own work, published so other developers can install and adapt them.",
