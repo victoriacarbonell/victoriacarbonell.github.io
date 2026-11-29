@@ -55,7 +55,7 @@ body{
 a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
-.sheet{max-width:980px; margin:0 auto; display:grid; gap:28px}
+.sheet{max-width:980px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
 .mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
 .label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
 
@@ -115,11 +115,11 @@ summary::-webkit-details-marker{display:none}
 .sec-sum{display:flex; align-items:baseline; gap:12px; min-width:0; flex-wrap:wrap}
 .chev{font-family:var(--mono); color:var(--muted); transition:transform .2s}
 details[open] > summary .chev{transform:rotate(90deg)}
-.sec-body{padding:6px 18px 18px; display:grid; gap:0}
+.sec-body{padding:6px 18px 18px; display:grid; grid-template-columns:minmax(0,1fr); gap:0}
 
 .item{border-bottom:1px dashed var(--line)}
 .item:last-child{border-bottom:0}
-.item > summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:14px 0; align-items:baseline}
+.item > summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:14px 0; align-items:baseline}
 .item > summary:hover h3{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
 h3{font-family:var(--display); font-weight:700; font-size:1.06rem; margin:0; transition:color .15s}
 .org{color:var(--muted); font-size:.92rem; grid-column:1}
@@ -146,7 +146,7 @@ h3{font-family:var(--display); font-weight:700; font-size:1.06rem; margin:0; tra
 .g-count{position:absolute; right:10px; bottom:8px; font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); background:var(--sheet); border:1px solid var(--line); padding:2px 7px; border-radius:3px}
 .g-foot{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:8px}
 .g-cap{font-size:.8rem; color:var(--muted); padding-top:4px}
-.g-thumbs{display:flex; gap:6px; flex:none}
+.g-thumbs{display:flex; flex-wrap:wrap; gap:6px; flex:none; max-width:100%}
 .g-thumb{width:58px; height:42px; padding:0; border:1px solid var(--line); background:#fff; cursor:pointer; overflow:hidden; opacity:.6; transition:opacity .15s, border-color .15s}
 .g-thumb img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
 .g-thumb:hover{opacity:1}
