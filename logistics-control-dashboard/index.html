@@ -95,7 +95,7 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3re
 .cell-val code{font-family:var(--mono); font-size:.85rem}
 
 .demo{margin:0; background:var(--sheet); border:1px solid var(--line); padding:14px}
-.demo img{display:block; width:100%; height:auto; background:#fff; box-shadow:0 0 0 1px var(--line)}
+.demo video{display:block; width:100%; height:auto; background:#1b1a24; box-shadow:0 0 0 1px var(--line)}
 .demo figcaption{margin-top:8px}
 
 /* Sections */
@@ -160,8 +160,6 @@ footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; col
 dialog{border:1px solid var(--line); padding:0; max-width:min(94vw, 1400px); background:var(--sheet); color:var(--ink)}
 dialog::backdrop{background:rgba(8,15,26,.7)}
 dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:auto}
-/* The demo GIF is smaller than the screenshots: stretch it to the dialog width so it also opens large. */
-dialog.wide img{width:min(92vw, 1400px); height:auto; object-fit:contain}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
 /* Viewer: previous/next over the enlarged image (same look as the CV gallery arrows) */
 .v-stage{position:relative; touch-action:pan-y}
@@ -241,12 +239,9 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   </header>
 
   <figure class="demo">
-    <!-- Con "reducir movimiento" activado se muestra una imagen fija en lugar del GIF. -->
-    <button class="zoom" type="button" data-wide><picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="../img/logistics-dashboard/demo-poster.webp" type="image/webp">
-      <img src="../img/logistics-dashboard/demo.gif" width="960" height="600" alt="Demostración: se cambia el periodo, se abren las entregas retrasadas y se pliega una tarjeta" data-alt-en="Demo: changing the period, opening late deliveries and folding a card">
-    </picture></button>
-    <figcaption class="caption"><span lang="es">Cambio de periodo, apertura de las entregas retrasadas y plegado de una tarjeta.</span><span lang="en">Changing the period, opening late deliveries and folding a card.</span></figcaption>
+    <!-- Plays muted on a loop while it is on screen. With "reduce motion" it stays on the poster until the visitor presses play. -->
+    <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
+    <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
   </figure>
 
   <section class="panel" aria-labelledby="que-muestra">
@@ -433,6 +428,14 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   var store=document.getElementById('appstore-link');
   store.addEventListener('click',function(e){ if(store.getAttribute('aria-disabled')==='true') e.preventDefault(); });
 
+  /* Demo video: autoplay (muted) only while visible, and never when the visitor prefers reduced motion. */
+  var vid=document.getElementById('demo-video'), still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(vid && !still && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); } else vid.pause();
+    }); },{threshold:.4}).observe(vid);
+  }
+
   /* Screenshot viewer */
   var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'), cap=document.getElementById('viewer-cap');
   /* Browse every image on the page without closing the viewer (arrows, keyboard and swipe). */
@@ -442,7 +445,6 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     vIdx=(n+zooms.length)%zooms.length; var b=zooms[vIdx], i=b.querySelector('img'), src=b.querySelector('source:not([media])');
     /* Lazy images may not be loaded yet: prefer the WebP source over the PNG fallback. */
     img.src=i.currentSrc||(src&&src.getAttribute('srcset'))||i.src; img.alt=i.alt; cap.textContent=i.alt;
-    dlg.classList.toggle('wide', b.hasAttribute('data-wide'));
     vCount.textContent=(vIdx+1)+' / '+zooms.length;
   }
   zooms.forEach(function(b,n){
