@@ -1,0 +1,184 @@
+/* Project pages of the portfolio. Same drawing-sheet language as the home page:
+   title block (cajetin) on top, numbered drawing (PL-0X), notes below. */
+:root{
+  /* Brand: grafito #1B2433, blanco roto #F5F6F8, frambuesa #E84C88 (accent, max ~10%, never for small text), gris pizarra #5B6475 */
+  --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3; --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08);
+  --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --chip:#F0F1F4; --on-ink:#F5F6F8;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
+  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
+  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{
+  margin:0; background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:32px 64px;
+}
+a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+img{max-width:100%; height:auto}
+.sheet{max-width:980px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
+.mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
+.label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.caption{font-size:.8rem; color:var(--muted)}
+.nw{white-space:nowrap}
+
+/* Bilingual: both languages live in the HTML; the one not in use is hidden. */
+html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important}
+
+/* Top bar */
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:12px}
+.topbar a{text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.lang-switch{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
+.lang-switch button{font:500 .72rem var(--mono); letter-spacing:.08em; padding:5px 9px; border:0; background:none; color:var(--muted); cursor:pointer}
+.lang-switch button + button{border-left:1px solid var(--line)}
+.lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+.lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
+/* Title block */
+.cajetin{background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:repeat(4, minmax(0,1fr))}
+.cajetin > .ref{grid-column:1 / -1; display:flex; justify-content:space-between; gap:12px; padding:9px 18px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.cajetin > .ref b{color:var(--ink); font-weight:500}
+.cajetin > .head{grid-column:1 / -1; padding:24px 18px 22px}
+.cajetin > .cell{padding:14px 18px; border-right:1px solid var(--line); border-top:1px solid var(--line); min-width:0}
+.cajetin > .cell:last-child{border-right:0}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3rem); line-height:1.04; margin:0 0 12px; letter-spacing:-.02em; text-wrap:balance}
+.thesis{font-family:var(--display); font-size:clamp(1.05rem, 2.2vw, 1.3rem); line-height:1.45; max-width:62ch; margin:0}
+.thesis em{font-style:normal; font-weight:700; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
+.cell-val{margin-top:4px; font-weight:500; overflow-wrap:anywhere}
+.cell-val small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
+.badge{display:inline-block; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--accent); background:var(--accent-soft); color:var(--ink); padding:2px 7px; border-radius:3px; margin-bottom:12px}
+
+/* Main figure */
+.hero{margin:0; background:var(--sheet); border:1px solid var(--line); padding:14px}
+.hero figcaption{margin-top:8px}
+.hero .plate{background:var(--paper); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px; box-shadow:0 0 0 1px var(--line)}
+.hero video, .hero img{display:block; width:100%; height:auto; background:#fff; box-shadow:0 0 0 1px var(--line)}
+
+/* Drawn figures (diagrams) */
+.diagram{width:100%; height:auto; display:block}
+.diagram .box{fill:var(--sheet); stroke:var(--ink); stroke-width:1.5}
+.diagram .boxm{fill:var(--sheet); stroke:var(--line); stroke-width:1.2}
+.diagram .ln{stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 4}
+.diagram .acc{stroke:var(--accent); stroke-width:2; fill:none}
+.diagram text{font-family:var(--mono); font-size:11px; fill:var(--ink); letter-spacing:.04em}
+.diagram .t-mut{fill:var(--muted); font-size:9.5px}
+.diagram .t-big{font-family:var(--display); font-weight:700; font-size:15px}
+
+/* Panels */
+section.panel{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
+.panel-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 14px}
+h2{font-family:var(--display); font-weight:700; font-size:1.3rem; letter-spacing:-.01em; margin:0}
+h3{font-family:var(--display); font-weight:700; font-size:1.04rem; margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{max-width:72ch}
+ul.list{margin:0 0 10px; padding-left:1.1em; max-width:76ch}
+ul.list li{margin:5px 0}
+ul.list li::marker{color:var(--accent)}
+
+/* Summary: context → what I did → status */
+.summary{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0}
+.summary > div{padding:4px 18px 4px 0; margin-right:18px; border-right:1px dashed var(--line)}
+.summary > div:last-child{border-right:0; margin-right:0; padding-right:0}
+.summary .label{display:block; margin-bottom:6px}
+.summary p{margin:0}
+
+/* A part of the project (e.g. one connector, one skill) */
+.part + .part{margin-top:22px; padding-top:22px; border-top:1px solid var(--line)}
+.part-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin-bottom:8px}
+.part-head h3{font-size:1.2rem; margin:0}
+.status{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:baseline; background:var(--paper); border-left:3px solid var(--accent); padding:10px 14px; margin:12px 0; max-width:76ch}
+.status .label{color:var(--ink)}
+.status p{margin:0}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.tag{font-family:var(--mono); font-size:.72rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
+.links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px}
+.links a{font-family:var(--mono); font-size:.8rem}
+
+/* Screenshot grids: each image opens large in the viewer */
+.shots{display:grid; grid-template-columns:repeat(var(--cols,3), minmax(0,1fr)); gap:16px; margin:4px 0 6px}
+.shot{margin:0; min-width:0}
+.shot.wide{grid-column:1 / -1}
+.shot .zoom img{display:block; width:100%; height:auto; background:#fff; box-shadow:0 0 0 1px var(--line)}
+.shot.crop .zoom{aspect-ratio:4/3; overflow:hidden; box-shadow:0 0 0 1px var(--line)}
+.shot.crop .zoom img{height:100%; object-fit:cover; box-shadow:none}
+.shot figcaption{margin-top:6px}
+.zoom:hover img{outline:1.5px solid var(--ink); outline-offset:-1.5px}
+
+/* Code-like figure (file tree) */
+.tree{font-family:var(--mono); font-size:.86rem; line-height:1.8; color:var(--muted); padding:22px 24px; margin:0; overflow-x:auto; white-space:pre}
+.tree b{color:var(--ink); font-weight:500}
+.tree i{font-style:normal; color:var(--accent)}
+
+/* Side-by-side results (e.g. model tests) */
+.tests{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.test{border:1px solid var(--line); background:var(--paper); padding:14px}
+.test .kind{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.test .kind b{font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; font-weight:500}
+.test .kind a{font-family:var(--mono); font-size:.72rem}
+.test p{margin:0}
+
+/* Plain two-column fact table */
+.facts{display:grid; grid-template-columns:max-content 1fr; gap:0 18px; margin:0; max-width:76ch}
+.facts dt, .facts dd{padding:8px 0; border-bottom:1px dashed var(--line); margin:0}
+.facts dt{font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-top:11px}
+
+/* Numbered principles */
+.checks{list-style:none; margin:0; padding:0; display:grid}
+.checks li{display:grid; grid-template-columns:28px 1fr; gap:10px; padding:12px 0; border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks .n{font-family:var(--mono); font-size:.72rem; color:var(--accent); padding-top:3px}
+.checks p{margin:0}
+
+/* Previous / next project */
+.pager{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.pager a{display:block; background:var(--sheet); border:1px solid var(--line); padding:14px 16px; text-decoration:none; min-width:0}
+.pager a:hover{border-color:var(--ink)}
+.pager a:hover strong{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
+.pager .next{text-align:right}
+.pager strong{display:block; font-family:var(--display); font-size:1.02rem; line-height:1.3; margin-top:4px}
+.pager span:empty{display:none}
+
+footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted)}
+
+/* Image viewer */
+.zoom{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in}
+dialog{border:1px solid var(--line); padding:0; max-width:min(94vw, 1400px); background:var(--sheet); color:var(--ink)}
+dialog::backdrop{background:rgba(8,15,26,.7)}
+dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:auto}
+dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
+html.viewer-open{overflow:hidden; padding-right:var(--sbw,0px)}
+dialog{overscroll-behavior:contain}
+.btn{font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:6px 10px; cursor:pointer; border-radius:3px}
+.btn:hover{border-color:var(--ink)}
+
+@media (max-width:760px){
+  body{padding-top:20px}
+  .cajetin{grid-template-columns:1fr 1fr}
+  .cajetin > .cell:nth-child(odd){border-right:0}
+  .summary{grid-template-columns:1fr}
+  .summary > div{border-right:0; margin:0; padding:12px 0; border-bottom:1px dashed var(--line)}
+  .summary > div:first-child{padding-top:0}
+  .summary > div:last-child{border-bottom:0; padding-bottom:0}
+  .status{grid-template-columns:1fr; gap:2px}
+  .pager{grid-template-columns:1fr; gap:10px}
+  .shots{--cols:2 !important}
+  .tests{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .facts dt{border-bottom:0; padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }

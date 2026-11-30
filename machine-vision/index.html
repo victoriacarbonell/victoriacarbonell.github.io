@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"
+  data-title-es="Inspección de piezas mediante visión artificial · Victoria Carbonell Sánchez"
+  data-title-en="Machine vision part inspection · Victoria Carbonell Sánchez"
+  data-desc-es="Aplicación en C# que detecta y clasifica piezas mecánicas en tiempo real con una cámara industrial y Emgu CV (OpenCV)."
+  data-desc-en="A C# app that detects and classifies mechanical parts in real time with an industrial camera and Emgu CV (OpenCV).">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspección de piezas mediante visión artificial · Victoria Carbonell Sánchez</title>
+<meta name="description" content="Aplicación en C# que detecta y clasifica piezas mecánicas en tiempo real con una cámara industrial y Emgu CV (OpenCV).">
+<link rel="canonical" href="https://victoriacarbonell.github.io/machine-vision/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/machine-vision/">
+<meta property="og:title" content="Machine vision part inspection · Victoria Carbonell Sánchez">
+<meta property="og:description" content="A C# app that detects and classifies mechanical parts in real time with an industrial camera and Emgu CV (OpenCV).">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+
+<main class="sheet">
+
+  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
+    <a class="mono" href="../#proyectos"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+
+  <header class="cajetin">
+    <div class="ref"><span><b>PL-06</b> · <span lang="es">Visión artificial</span><span lang="en">Machine vision</span></span><span lang="es">2025</span><span lang="en">2025</span></div>
+    <div class="head">
+      <h1><span lang="es">Inspección de piezas mediante visión artificial</span><span lang="en">Machine vision part inspection</span></h1>
+      <p class="thesis" lang="es">Aplicación de escritorio que, con una cámara industrial, <em>separa cada pieza del fondo y la clasifica automáticamente en tiempo real</em>.</p><p class="thesis" lang="en">A desktop app that uses an industrial camera to <em>separate each part from the background and classify it automatically in real time</em>.</p>
+    </div>
+    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Trabajo final de asignatura</span><span lang="en">Course final project</span><small><span lang="es">Lenguajes de Programación · GITI</span><span lang="en">Programming Languages · UPCT</span></small></div></div><div class="cell"><span class="label"><span lang="es">Hardware</span><span lang="en">Hardware</span></span><div class="cell-val"><span lang="es">Cámara IDS (GigE)</span><span lang="en">IDS camera (GigE)</span><small><span lang="es">Óptica de 16 mm · contraluz</span><span lang="en">16 mm lens · backlight</span></small></div></div><div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">C# · .NET 6<small>Emgu CV · Windows Forms</small></div></div><div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/machine-vision-part-inspection" target="_blank" rel="noopener"><span lang="es">Repositorio ↗</span><span lang="en">Repository ↗</span></a><small><span lang="es">Con memoria y diagramas UML</span><span lang="en">With report and UML diagrams</span></small></div></div>
+  </header>
+
+  <section class="panel" aria-labelledby="capturas"><div class="panel-head"><h2 id="capturas"><span lang="es">Del montaje al resultado</span><span lang="en">From setup to result</span></h2><span class="label">6</span></div>
+<div class="shots" style="--cols:3"><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_montaje.jpg" alt="Montaje: cámara industrial IDS sobre panel de iluminación a contraluz" data-alt-en="Setup: IDS industrial camera over a backlight panel" loading="lazy"></button><figcaption class="caption"><span lang="es">Montaje: cámara industrial IDS sobre panel de iluminación a contraluz</span><span lang="en">Setup: IDS industrial camera over a backlight panel</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_piezas.jpg" alt="Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas" data-alt-en="Parts to classify: screws, nuts, washers, Allen keys, a hook and plates" loading="lazy"></button><figcaption class="caption"><span lang="es">Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas</span><span lang="en">Parts to classify: screws, nuts, washers, Allen keys, a hook and plates</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_contornos.jpg" alt="Contornos detectados sobre la imagen binarizada" data-alt-en="Contours detected on the binarised image" loading="lazy"></button><figcaption class="caption"><span lang="es">Contornos detectados sobre la imagen binarizada</span><span lang="en">Contours detected on the binarised image</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_14.jpg" alt="Identificación en tiempo real: arandela y placa de unión en L" data-alt-en="Real-time identification: washer and L-shaped joining plate" loading="lazy"></button><figcaption class="caption"><span lang="es">Identificación en tiempo real: arandela y placa de unión en L</span><span lang="en">Real-time identification: washer and L-shaped joining plate</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_34.jpg" alt="Varias piezas a la vez: gancho, tuerca y dos tornillos" data-alt-en="Several parts at once: hook, nut and two screws" loading="lazy"></button><figcaption class="caption"><span lang="es">Varias piezas a la vez: gancho, tuerca y dos tornillos</span><span lang="en">Several parts at once: hook, nut and two screws</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_60.jpg" alt="Placa de unión recta, tuerca y llave Allen" data-alt-en="Straight joining plate, nut and Allen key" loading="lazy"></button><figcaption class="caption"><span lang="es">Placa de unión recta, tuerca y llave Allen</span><span lang="en">Straight joining plate, nut and Allen key</span></figcaption></figure></div></section>
+
+<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
+<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">Trabajo final de la asignatura Lenguajes de Programación: inspeccionar piezas mecánicas pequeñas de forma automática.</p><p lang="en">Final project for the Programming Languages course: inspecting small mechanical parts automatically.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Desarrollé la aplicación completa: captura de vídeo desde la cámara, procesado de imagen, reglas de clasificación e interfaz.</p><p lang="en">I built the whole app: video capture from the camera, image processing, classification rules and the interface.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Clasifica tornillos, tuercas, arandelas, llaves Allen, ganchos y placas de unión, también varias piezas a la vez en el vídeo en directo.</p><p lang="en">It classifies screws, nuts, washers, Allen keys, hooks and joining plates, including several parts at once in the live video.</p></div></div>
+</section>
+<section class="panel" aria-labelledby="como"><div class="panel-head"><h2 id="como"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></h2></div>
+<ol class="checks"><li><span class="n">01</span><p lang="es"><b>Captura.</b> Cámara industrial IDS (GigE) con óptica de 16 mm e iluminación a contraluz para obtener siluetas nítidas.</p><p lang="en"><b>Capture.</b> IDS industrial camera (GigE) with a 16 mm lens and backlighting to get sharp silhouettes.</p></li><li><span class="n">02</span><p lang="es"><b>Segmentación.</b> Con Emgu CV (OpenCV para .NET): binarización por umbral, detección de contornos y su jerarquía para distinguir piezas de agujeros.</p><p lang="en"><b>Segmentation.</b> With Emgu CV (OpenCV for .NET): threshold binarisation, contour detection and contour hierarchy to tell parts from holes.</p></li><li><span class="n">03</span><p lang="es"><b>Clasificación por reglas</b> a partir de área, perímetro, circularidad, solidez, relación de aspecto, vértices y número de agujeros.</p><p lang="en"><b>Rule-based classification</b> from area, perimeter, circularity, solidity, aspect ratio, vertices and number of holes.</p></li><li><span class="n">04</span><p lang="es"><b>Interfaz</b> en Windows Forms con vídeo en directo, carga de imágenes, contadores por tipo de pieza y ajuste de exposición, ganancia y FPS.</p><p lang="en"><b>Interface</b> in Windows Forms with live video, image loading, counters per part type and exposure, gain and FPS controls.</p></li></ol><div class="tags"><span class="tag">C#</span><span class="tag">.NET 6</span><span class="tag">Emgu CV / OpenCV</span><span class="tag">Windows Forms</span><span class="tag"><span lang="es">Visión artificial</span><span lang="en">Machine vision</span></span></div><div class="links"><a href="https://github.com/victoriacarbonell/machine-vision-part-inspection" target="_blank" rel="noopener"><span lang="es">Código, memoria y diagramas UML ↗</span><span lang="en">Code, report and UML diagrams ↗</span></a></div>
+</section>
+
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../inspection-app/"><span class="label">← PL-05</span><strong><span lang="es">Inspecciones en un laboratorio ISO 17025</span><span lang="en">Inspections in an ISO 17025 laboratory</span></strong></a>
+    <a class="next" href="../llm-comparison/"><span class="label">PL-07 →</span><strong><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-06</span></footer>
+</main>
+
+<dialog id="viewer">
+  <img alt="">
+  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
+</dialog>
+
+<script src="../assets/project.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,23 +1,32 @@
-# Interactive CV · Victoria Carbonell Sánchez
+# Portfolio · Victoria Carbonell Sánchez
 
-Source code of my interactive CV, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
+Source code of my portfolio, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
 
-The design follows the look of a technical drawing: a title block at the top, the career path laid out as production steps (OP 10 → OP 50) and collapsible sections for experience, projects, education and skills.
+The design follows the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-07) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
 
 ## Structure
 
 ```
-├── index.html                  # The whole page: HTML, CSS and JavaScript
-├── cv-victoria-carbonell.pdf   # Downloadable PDF version of the CV
-├── icons/                      # Favicon and Apple touch icon
-└── img/                        # Project screenshots and social preview image
+├── index.html                       # Home: title block, project cards, career, certifications
+├── logistics-control-dashboard/     # PL-01 · Odoo module page
+├── mcp-connectors/                  # PL-02 · MCP connectors for Garmin and Mendeley
+├── claude-skills/                   # PL-03 · Skills for Claude
+├── nutri-app/                       # PL-04 · NutriApp
+├── inspection-app/                  # PL-05 · Bachelor's thesis
+├── machine-vision/                  # PL-06 · Machine vision part inspection
+├── llm-comparison/                  # PL-07 · Base, instruct and reasoning models
+├── assets/                          # Shared CSS and JavaScript for the project pages
+├── cv-victoria-carbonell.pdf        # CV in Spanish
+├── cv-victoria-carbonell-en.pdf     # CV in English
+├── icons/                           # Favicon and Apple touch icon
+└── img/                             # Screenshots, video and social preview image
 ```
 
 ## Tech
 
-- Plain HTML, CSS and JavaScript in a single file, with no build step or dependencies
+- Plain HTML, CSS and JavaScript, with no build step or dependencies
 - Fonts from Google Fonts (Space Grotesk, Inter, JetBrains Mono)
-- Spanish and English versions with an ES/EN switch
+- Spanish and English versions with an ES/EN switch that is remembered across pages
 - Light and dark mode based on system settings
 - Open Graph tags for link previews on LinkedIn and other platforms
 

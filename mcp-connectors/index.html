@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es"
+  data-title-es="Conectores MCP para Claude · Victoria Carbonell Sánchez"
+  data-title-en="MCP connectors for Claude · Victoria Carbonell Sánchez"
+  data-desc-es="Dos servidores MCP en Python para que Claude trabaje con datos propios: la actividad de Garmin y una biblioteca de Mendeley. OAuth, solo lectura y sin borrado."
+  data-desc-en="Two MCP servers in Python that let Claude work with your own data: Garmin activity and a Mendeley library. OAuth, read-only and no deletion.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectores MCP para Claude · Victoria Carbonell Sánchez</title>
+<meta name="description" content="Dos servidores MCP en Python para que Claude trabaje con datos propios: la actividad de Garmin y una biblioteca de Mendeley. OAuth, solo lectura y sin borrado.">
+<link rel="canonical" href="https://victoriacarbonell.github.io/mcp-connectors/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/mcp-connectors/">
+<meta property="og:title" content="MCP connectors for Claude · Victoria Carbonell Sánchez">
+<meta property="og:description" content="Two MCP servers in Python: Garmin (read-only) and Mendeley (no deletion).">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+
+<main class="sheet">
+
+  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
+    <a class="mono" href="../#proyectos"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+
+  <header class="cajetin">
+    <div class="ref"><span><b>PL-02</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+    <div class="head">
+      <h1><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></h1>
+      <p class="thesis" lang="es">Dos servidores MCP para que un asistente de IA trabaje con datos propios: <em>la actividad de Garmin y una biblioteca de referencias de Mendeley</em>.</p>
+      <p class="thesis" lang="en">Two MCP servers that let an AI assistant work with your own data: <em>Garmin activity and a Mendeley reference library</em>.</p>
+    </div>
+    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyectos personales</span><span lang="en">Personal projects</span><small lang="es">2 servidores · código abierto</small><small lang="en">2 servers · open source</small></div></div>
+    <div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">En curso</span><span lang="en">In progress</span><small lang="es">Probados con datos reales</small><small lang="en">Tested with real data</small></div></div>
+    <div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">Python · MCP<small>OAuth 2.0 · pytest</small></div></div>
+    <div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Garmin ↗</a><br><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener">Mendeley ↗</a></div></div>
+  </header>
+
+  <figure class="hero">
+    <div class="plate">
+      <svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Esquema: Claude se conecta mediante MCP con Garmin, de solo lectura, y con Mendeley, sin borrado" data-label-en="Diagram: Claude connects through MCP to Garmin, read-only, and to Mendeley, with no deletion">
+        <rect class="box" x="48" y="104" width="120" height="56" rx="3"/><text x="108" y="137" text-anchor="middle" class="t-big">Claude</text>
+        <text x="108" y="184" text-anchor="middle" class="t-mut"><tspan lang="es">u otro cliente MCP</tspan><tspan lang="en">or any MCP client</tspan></text>
+        <rect class="boxm" x="226" y="113" width="96" height="38" rx="19"/><text x="274" y="136" text-anchor="middle">MCP</text>
+        <path class="acc" d="M168 132 H226"/>
+        <path class="ln" d="M322 132 C362 132 362 70 396 70"/><path class="ln" d="M322 132 C362 132 362 194 396 194"/>
+        <rect class="box" x="396" y="40" width="212" height="60" rx="3"/><text x="502" y="66" text-anchor="middle" class="t-big">Garmin</text>
+        <text x="502" y="86" text-anchor="middle" class="t-mut"><tspan lang="es">solo lectura · API personal</tspan><tspan lang="en">read-only · Personal API</tspan></text>
+        <rect class="box" x="396" y="164" width="212" height="60" rx="3"/><text x="502" y="190" text-anchor="middle" class="t-big">Mendeley</text>
+        <text x="502" y="210" text-anchor="middle" class="t-mut"><tspan lang="es">añadir y organizar · sin borrado</tspan><tspan lang="en">add and organise · no deletion</tspan></text>
+      </svg>
+    </div>
+    <figcaption class="caption"><span lang="es">Cada conector es un servidor MCP independiente. El asistente decide qué herramienta usar a partir de una pregunta en lenguaje natural.</span><span lang="en">Each connector is an independent MCP server. The assistant picks the right tool from a question in plain language.</span></figcaption>
+  </figure>
+
+  <section class="panel" aria-labelledby="resumen">
+    <div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
+    <div class="summary">
+      <div>
+        <span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span>
+        <p lang="es">MCP (Model Context Protocol) es el estándar con el que un asistente como Claude se conecta a otras herramientas. En mi trabajo lo uso para conectar Odoo con asistentes de IA; estos dos conectores son proyectos personales.</p>
+        <p lang="en">MCP (Model Context Protocol) is the standard an assistant like Claude uses to connect to other tools. At work I use it to connect Odoo to AI assistants; these two connectors are personal projects.</p>
+      </div>
+      <div>
+        <span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span>
+        <p lang="es">Diseñé y desarrollé los dos servidores en Python: las herramientas, la autorización con OAuth, el almacenamiento seguro de credenciales y las pruebas automáticas.</p>
+        <p lang="en">I designed and built both servers in Python: the tools, OAuth authorization, secure credential storage and automated tests.</p>
+      </div>
+      <div>
+        <span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
+        <p lang="es">Los dos funcionan con datos reales. Garmin, en local y pendiente de desplegar; Mendeley, probado con Claude Desktop en Windows.</p>
+        <p lang="en">Both work with real data. Garmin runs locally and is not deployed yet; Mendeley is tested with Claude Desktop on Windows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="conectores">
+    <div class="panel-head"><h2 id="conectores"><span lang="es">Los conectores</span><span lang="en">The connectors</span></h2><span class="label">2</span></div>
+
+    <article class="part" id="garmin">
+      <div class="part-head"><h3><span lang="es">Conector MCP para Garmin</span><span lang="en">MCP connector for Garmin</span></h3><span class="label"><span lang="es">Solo lectura · servidor remoto</span><span lang="en">Read-only · remote server</span></span></div>
+      <p class="lead" lang="es">Servidor MCP personal y de solo lectura para que un asistente de IA consulte mis propios datos de Garmin a través de la API personal oficial de Garmin Connect. Es un servidor MCP remoto estándar, así que no depende de un asistente concreto: sirve cualquier cliente compatible.</p>
+      <p class="lead" lang="en">A personal, read-only MCP server that lets an AI assistant read my own Garmin data through the official Garmin Connect Personal API. It is a standard remote MCP server, so it is not tied to one assistant: any compliant client can connect.</p>
+      <ul class="list" lang="es">
+        <li>Cinco herramientas: lista de actividades, detalle de una actividad, salud de un día (resumen, sueño y VFC), evolución en un rango de fechas y ciclo menstrual. Solo usa endpoints documentados por Garmin.</li>
+        <li>Separa siempre los datos tal como los da Garmin de cualquier cálculo propio, para que nunca se mezclen.</li>
+        <li>Autorización según el estándar de MCP (OAuth): inicio de sesión con GitHub restringido a una sola cuenta y pantalla de consentimiento antes de dar acceso.</li>
+        <li>Sin base de datos: tokens firmados, caché pequeña en memoria, registros sin datos de salud y respuestas sin identificadores de la cuenta.</li>
+        <li>Imagen Docker y flujos de GitHub Actions para las pruebas y el despliegue en Azure Container Apps.</li>
+      </ul>
+      <ul class="list" lang="en">
+        <li>Five tools: list of activities, details of one activity, one day's health (summary, sleep and HRV), trends over a date range and menstrual cycle. Only endpoints documented by Garmin are used.</li>
+        <li>Data exactly as Garmin reports it is always kept apart from anything the connector calculates, so the two never mix.</li>
+        <li>Authorization following the MCP standard (OAuth): GitHub login restricted to a single account and a consent screen before any access is granted.</li>
+        <li>No database: signed tokens, a small in-memory cache, logs with no health data and responses with no account identifiers.</li>
+        <li>Docker image and GitHub Actions workflows for tests and deployment to Azure Container Apps.</li>
+      </ul>
+      <div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
+        <p lang="es">Verificado en local en noviembre de 2026 con la API real de Garmin, un inicio de sesión real con GitHub y Claude Code como cliente. Falta desplegarlo en Azure.</p>
+        <p lang="en">Verified locally in November 2026 with the real Garmin API, a real GitHub login and Claude Code as the client. Deployment to Azure is still pending.</p>
+      </div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span></div>
+      <div class="links"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código en GitHub ↗</span><span lang="en">Code on GitHub ↗</span></a></div>
+    </article>
+
+    <article class="part" id="mendeley">
+      <div class="part-head"><h3><span lang="es">Conector MCP para Mendeley</span><span lang="en">MCP connector for Mendeley</span></h3><span class="label"><span lang="es">Código abierto · no oficial</span><span lang="en">Open source · unofficial</span></span></div>
+      <p class="lead" lang="es">Servidor MCP para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar referencias, añadirlas, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.</p>
+      <p class="lead" lang="en">An MCP server that lets Claude, or any MCP client, work with your own Mendeley library: search references, add them, organise them in folders, attach PDFs and export BibTeX.</p>
+      <ul class="list" lang="es">
+        <li>Diez herramientas: búsqueda por palabras, título, autor, año o DOI; alta de referencias por DOI desde el catálogo de Mendeley o a mano (leyes, informes, webs…); carpetas; PDFs y exportación a BibTeX.</li>
+        <li>Nada se puede borrar: no hay herramientas de eliminar y los archivos .bib existentes nunca se sobrescriben. Rechaza duplicados por DOI o por título y año.</li>
+        <li>Cada persona registra su propia aplicación en Mendeley: el proyecto no incluye credenciales compartidas. Inicio de sesión OAuth 2.0 en local, secretos en el llavero del sistema y renovación automática del token.</li>
+        <li>Las credenciales solo se envían a la API de Mendeley, y el contenido de los PDF nunca se lee ni se envía al modelo.</li>
+        <li>Comando <code>doctor</code> para comprobar qué funciones de la API están disponibles, y pruebas automáticas con pytest.</li>
+      </ul>
+      <ul class="list" lang="en">
+        <li>Ten tools: search by keyword, title, author, year or DOI; add references by DOI from the Mendeley catalog or by hand (laws, reports, web pages…); folders; PDFs and BibTeX export.</li>
+        <li>Nothing can be deleted: there are no remove tools, and existing .bib files are never overwritten. Duplicates by DOI, or by title and year, are refused.</li>
+        <li>Each person registers their own Mendeley app: the project ships no shared credentials. Local OAuth 2.0 login, secrets in the system keyring and automatic token refresh.</li>
+        <li>Credentials are only ever sent to the Mendeley API, and PDF contents are never read or sent to the model.</li>
+        <li>A <code>doctor</code> command checks which API features are available, and automated tests run with pytest.</li>
+      </ul>
+      <div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
+        <p lang="es">Probado con Claude Desktop en Windows y dos bibliotecas reales, con las diez herramientas. Falta probarlo con cuentas reales en macOS y Linux, y publicarlo en PyPI.</p>
+        <p lang="en">Tested with Claude Desktop on Windows and two real libraries, using all ten tools. Testing with real accounts on macOS and Linux, and publishing on PyPI, are still pending.</p>
+      </div>
+      <p class="caption" lang="es">Proyecto no oficial, sin relación con Mendeley ni con Elsevier.</p>
+      <p class="caption" lang="en">Unofficial project, not affiliated with Mendeley or Elsevier.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth 2.0</span><span class="tag"><span lang="es">API REST</span><span lang="en">REST API</span></span><span class="tag">pytest</span></div>
+      <div class="links"><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código y guía de instalación ↗</span><span lang="en">Code and installation guide ↗</span></a></div>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="principios">
+    <div class="panel-head"><h2 id="principios"><span lang="es">Principios comunes</span><span lang="en">Shared principles</span></h2><span class="label"><span lang="es">Seguridad y privacidad</span><span lang="en">Security and privacy</span></span></div>
+    <ol class="checks">
+      <li><span class="n">01</span><p lang="es"><b>Los mínimos permisos posibles.</b> Garmin solo puede leer; Mendeley puede añadir y organizar, pero no borrar.</p><p lang="en"><b>As few permissions as possible.</b> Garmin can only read; Mendeley can add and organise, but not delete.</p></li>
+      <li><span class="n">02</span><p lang="es"><b>Credenciales fuera del código.</b> Ninguna clave ni token está en el repositorio: van en variables de entorno o en el llavero del sistema.</p><p lang="en"><b>Credentials outside the code.</b> No key or token is in the repository: they live in environment variables or the system keyring.</p></li>
+      <li><span class="n">03</span><p lang="es"><b>Claridad sobre lo que ve el modelo.</b> Los registros no guardan datos de salud y la documentación explica qué datos llegan al asistente.</p><p lang="en"><b>Clear about what the model sees.</b> Logs keep no health data, and the documentation explains which data reaches the assistant.</p></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../logistics-control-dashboard/"><span class="label">← PL-01</span><strong>Logistics Control Dashboard</strong></a>
+    <a class="next" href="../claude-skills/"><span class="label">PL-03 →</span><strong><span lang="es">Skills para Claude</span><span lang="en">Skills for Claude</span></strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-02</span></footer>
+</main>
+
+<script src="../assets/project.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

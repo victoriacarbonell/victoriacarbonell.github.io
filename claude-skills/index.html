@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"
+  data-title-es="Skills para Claude · Victoria Carbonell Sánchez"
+  data-title-en="Skills for Claude · Victoria Carbonell Sánchez"
+  data-desc-es="Tres skills para Claude: model-router, scheduled-task-watchdog e interactive-study-guide. Repositorio abierto con licencia MIT."
+  data-desc-en="Three skills for Claude: model-router, scheduled-task-watchdog and interactive-study-guide. Open repository, MIT license.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills para Claude · Victoria Carbonell Sánchez</title>
+<meta name="description" content="Tres skills para Claude: model-router, scheduled-task-watchdog e interactive-study-guide. Repositorio abierto con licencia MIT.">
+<link rel="canonical" href="https://victoriacarbonell.github.io/claude-skills/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/claude-skills/">
+<meta property="og:title" content="Skills for Claude · Victoria Carbonell Sánchez">
+<meta property="og:description" content="Three skills for Claude: model-router, scheduled-task-watchdog and interactive-study-guide. Open repository, MIT license.">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+
+<main class="sheet">
+
+  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
+    <a class="mono" href="../#proyectos"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+
+  <header class="cajetin">
+    <div class="ref"><span><b>PL-03</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+    <div class="head">
+      <h1><span lang="es">Skills para Claude</span><span lang="en">Skills for Claude</span></h1>
+      <p class="thesis" lang="es">Instrucciones reutilizables que creo y uso en mi trabajo, <em>publicadas para que cualquiera pueda instalarlas y adaptarlas</em>.</p><p class="thesis" lang="en">Reusable instructions I build and use in my own work, <em>published so anyone can install and adapt them</em>.</p>
+    </div>
+    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Repositorio abierto</span><span lang="en">Open repository</span><small><span lang="es">Licencia MIT</span><span lang="en">MIT license</span></small></div></div><div class="cell"><span class="label"><span lang="es">Contenido</span><span lang="en">Contents</span></span><div class="cell-val">3 skills<small>SKILL.md + README.md</small></div></div><div class="cell"><span class="label"><span lang="es">Funciona en</span><span lang="en">Works in</span></span><div class="cell-val">Claude Code<small><span lang="es">y apps de Claude</span><span lang="en">and Claude apps</span></small></div></div><div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener">claude-skills ↗</a></div></div>
+  </header>
+
+  <figure class="hero"><div class="plate"><pre class="tree"><b>claude-skills/</b>
+├── <b>model-router/</b>              <i>●</i> <span lang="es">benchmark A/B</span><span lang="en">A/B benchmark</span>
+│   ├── SKILL.md
+│   ├── README.md
+│   └── BENCHMARK.md
+├── <b>scheduled-task-watchdog/</b>
+│   ├── SKILL.md
+│   └── README.md
+└── <b>interactive-study-guide/</b>
+    ├── SKILL.md
+    └── README.md</pre></div>
+  <figcaption class="caption"><span lang="es">Cada skill vive en su carpeta: SKILL.md son las instrucciones que sigue Claude y README.md explica qué hace, cómo usarla y sus limitaciones.</span><span lang="en">Each skill lives in its own folder: SKILL.md holds the instructions Claude follows and README.md explains what it does, how to use it and its limits.</span></figcaption></figure>
+
+<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
+<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">Una skill es un conjunto de instrucciones que Claude carga cuando una tarea lo necesita, para hacerla siempre de la misma forma.</p><p lang="en">A skill is a set of instructions Claude loads when a task calls for it, so the task is always done the same way.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Escribí tres skills que uso en mi propio trabajo, cada una con su documentación de uso, requisitos y limitaciones. A model-router le hice un benchmark.</p><p lang="en">I wrote three skills that I use in my own work, each with its own documentation on usage, requirements and limits. I benchmarked model-router.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Publicadas en un repositorio abierto con licencia MIT. Se instalan copiando la carpeta o subiéndola como skill personalizada.</p><p lang="en">Published in an open repository under the MIT license. They install by copying the folder or uploading it as a custom skill.</p></div></div>
+</section>
+<section class="panel" aria-labelledby="skills"><div class="panel-head"><h2 id="skills"><span lang="es">Las skills</span><span lang="en">The skills</span></h2><span class="label">3</span></div>
+<article class="part" id="model-router">
+<div class="part-head"><h3>model-router</h3><span class="label"><span lang="es">Ahorro de consumo en tareas grandes</span><span lang="en">Saving usage on large tasks</span></span></div>
+<p class="lead" lang="es">En tareas grandes, el modelo de la conversación hace de orquestador: divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes, y revisa y une los resultados.</p><p class="lead" lang="en">On large tasks, the conversation's model acts as an orchestrator: it splits the work, delegates each part to the cheapest model that can do it well (Haiku or Sonnet) through subagents, then reviews and merges the results.</p>
+<ul class="list" lang="es"><li>Solo se activa con tareas que se pueden dividir en al menos 2 o 3 partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.</li><li>El trabajo mecánico va a Haiku, la mayor parte del código y la redacción a Sonnet, y el orquestador se queda con el diseño, las decisiones y la unión final.</li><li>Cada subagente recibe un encargo autocontenido con objetivo, entradas, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.</li><li>Se puede dirigir con frases como «split it», «do it with haiku» o «no delegation», en cualquier idioma.</li></ul>
+<ul class="list" lang="en"><li>It only activates on tasks that split into at least 2 or 3 self-contained parts; small, ambiguous or context-heavy tasks are done by the model itself.</li><li>Mechanical work goes to Haiku, most coding and drafting to Sonnet, and the orchestrator keeps design, judgment calls and the final merge.</li><li>Each subagent gets a self-contained brief with a goal, inputs, an output format and a “done” criterion, and saves its work to files to keep the context small.</li><li>It can be steered with phrases such as “split it”, “do it with haiku” or “no delegation”, in any language.</li></ul>
+<div class="status"><span class="label">Benchmark</span><p lang="es">Prueba A/B documentando un repositorio, con una ejecución por condición. No llegó a activarse sola. Al forzarla con «split it» fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos.</p><p lang="en">An A/B test documenting a repository, one run per condition. It never activated by itself. When forced with “split it”, it was the cheapest and fastest run ($2.66 against $3.15–4.24 for Opus alone) with complete coverage, but it missed two of four bugs that only show up when several files are read together.</p></div>
+<div class="tags"><span class="tag">Claude Code</span><span class="tag"><span lang="es">Subagentes</span><span lang="en">Subagents</span></span><span class="tag">Benchmark</span></div>
+<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router/BENCHMARK.md" target="_blank" rel="noopener"><span lang="es">Ver el benchmark ↗</span><span lang="en">See the benchmark ↗</span></a></div>
+</article>
+<article class="part" id="watchdog">
+<div class="part-head"><h3>scheduled-task-watchdog</h3><span class="label"><span lang="es">Reintento de tareas programadas</span><span lang="en">Retrying scheduled tasks</span></span></div>
+<p class="lead" lang="es">Las tareas programadas se lanzan a una hora fija. Si a esa hora se ha alcanzado el límite de uso, la ejecución falla y nadie la repite. Esta skill crea una tarea vigía que las vuelve a lanzar cuando el uso se recupera.</p><p class="lead" lang="en">Scheduled tasks fire at a fixed time. If the usage limit has been reached at that moment, the run fails and nothing retries it. This skill creates a watchdog task that re-runs them once usage is back.</p>
+<ul class="list" lang="es"><li>Pregunta lo imprescindible: zona horaria, horas de revisión (por defecto 4 al día, cada unas 4 horas) y modelo (por defecto el más barato).</li><li>Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.</li><li>No molesta: solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.</li></ul>
+<ul class="list" lang="en"><li>Asks for the essentials: time zone, check times (4 a day by default, about 4 hours apart) and model (the cheapest by default).</li><li>It only re-runs recurring tasks that failed because of the usage limit in the last 24 hours; if they failed for another reason, it reports it instead of retrying in a loop.</li><li>It stays quiet: it only sends a message when it has re-run something or finds a different failure.</li></ul>
+<div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Las tareas recuperadas se ejecutan en la siguiente revisión, no a su hora habitual, y la propia revisión también puede fallar si el uso sigue agotado.</p><p lang="en">Recovered tasks run at the next check, not at their usual time, and a check can itself fail if usage is still exhausted.</p></div>
+<div class="tags"><span class="tag">Claude</span><span class="tag"><span lang="es">Tareas programadas</span><span lang="en">Scheduled tasks</span></span></div>
+<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a></div>
+</article>
+<article class="part" id="study-guide">
+<div class="part-head"><h3>interactive-study-guide</h3><span class="label"><span lang="es">Guías de estudio a partir del temario</span><span lang="en">Study guides from course material</span></span></div>
+<p class="lead" lang="es">Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una única página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.</p><p class="lead" lang="en">Turns a course syllabus (PDFs, PPTX, notes) into a single interactive study page: a detailed summary of each topic, visual explainers and small simulators, quizzes you can reshuffle, a mock exam and review flashcards.</p>
+<ul class="list" lang="es"><li>Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.</li><li>Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.</li><li>Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.</li><li>Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil, para compartirlo con compañeros que no usan Claude.</li></ul>
+<ul class="list" lang="en"><li>Reads all the material and groups it into 8 to 15 topics with the same structure; flags what is beyond the syllabus and likely errata.</li><li>A question bank with three difficulty levels, a quiz per topic, a configurable mock exam and flashcards with the key figures.</li><li>Checks the page before delivering it: validates the code, runs it in jsdom and makes sure every key figure comes from the material.</li><li>Produces a single HTML file that works offline, in light and dark mode and on phones, so it can be shared with classmates who don't use Claude.</li></ul>
+<div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">La calidad depende del material: si el temario está incompleto, la guía también. Lo que viene solo en imágenes se marca como aproximado.</p><p lang="en">Quality depends on the material: if the syllabus is incomplete, so is the guide. Content that only exists as images is marked as approximate.</p></div>
+<div class="tags"><span class="tag">Claude</span><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a></div>
+</article>
+</section>
+
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../mcp-connectors/"><span class="label">← PL-02</span><strong><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></strong></a>
+    <a class="next" href="../nutri-app/"><span class="label">PL-04 →</span><strong>NutriApp</strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-03</span></footer>
+</main>
+
+<dialog id="viewer">
+  <img alt="">
+  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
+</dialog>
+
+<script src="../assets/project.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

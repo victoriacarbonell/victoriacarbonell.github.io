@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es"
+  data-title-es="Victoria Carbonell Sánchez · Portfolio"
+  data-title-en="Victoria Carbonell Sánchez · Portfolio"
+  data-desc-es="Portfolio de Victoria Carbonell Sánchez, consultora ERP en Mirandir. Odoo, IA aplicada a procesos de negocio e ingeniería industrial: proyectos con capturas, código y CV en PDF."
+  data-desc-en="Portfolio of Victoria Carbonell Sánchez, ERP consultant at Mirandir. Odoo, AI applied to business processes and industrial engineering: projects with screenshots, code and a PDF CV.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Victoria Carbonell Sánchez · CV</title>
-<meta name="description" content="Consultora Odoo en Mirandir. ERP e IA aplicada a procesos de negocio. Ingeniería industrial (UPCT). CV interactivo con experiencia, proyectos y formación.">
+<title>Victoria Carbonell Sánchez · Portfolio</title>
+<meta name="description" content="Portfolio de Victoria Carbonell Sánchez, consultora ERP en Mirandir. Odoo, IA aplicada a procesos de negocio e ingeniería industrial: proyectos con capturas, código y CV en PDF.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/">
 <meta name="theme-color" content="#1B2433">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -13,7 +17,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://victoriacarbonell.github.io/">
-<meta property="og:title" content="Victoria Carbonell Sánchez · CV">
+<meta property="og:title" content="Victoria Carbonell Sánchez · Portfolio">
 <meta property="og:description" content="Consultora ERP · IA aplicada a procesos de negocio">
 <meta property="og:image" content="https://victoriacarbonell.github.io/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -24,955 +28,311 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
-/* Layout: a technical drawing sheet. Title block (cajetín) on top, a production routing (OP 10 → OP 50) as the career line, then collapsible sections like the notes of a drawing. */
+/* Portfolio home: same drawing-sheet language as the project pages. Title block on top, projects as numbered drawings (PL-01…), the routing as a short career line. */
 :root{
-  /* Brand: grafito #1B2433, blanco roto #F5F6F8, frambuesa #E84C88 (accent, max ~10%, never for small text), gris pizarra #5B6475 */
   --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3; --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08);
   --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --chip:#F0F1F4; --on-ink:#F5F6F8;
-  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --body:"Inter", "Segoe UI", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark } }
+  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark } }
 :root[data-theme="dark"]{
   --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark }
+  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark }
 
 *{box-sizing:border-box}
-body{
-  background-color:var(--paper);
-  /* Plano: retícula de 24 px y línea maestra cada 5 cuadros (120 px) */
-  background-image:
-    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
-    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+body{margin:0; background-color:var(--paper);
+  background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
-  padding-block:40px 64px;
-}
+  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6; padding:40px 16px 64px}
 a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
-.sheet{max-width:980px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
+.sheet{max-width:1040px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
 .mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
 .label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+h2{font-family:var(--display); font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0}
 
 /* Title block */
-.cajetin{background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:1.6fr 1fr 1fr; }
-.cajetin > div{padding:14px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); min-width:0}
-.cajetin > div:nth-child(3n){border-right:0}
-.cell-name{grid-column:1 / -1; border-right:0 !important; padding:26px 18px 22px !important; position:relative}
+.cajetin{background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:1fr auto}
+.c-main{grid-column:1 / -1; display:grid; grid-template-columns:132px 1fr; column-gap:26px; align-items:center; padding:26px 18px 22px; border-bottom:1px solid var(--line); position:relative}
+.portrait{grid-row:1 / span 3; width:132px; height:auto; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line); display:block; align-self:center}
+.c-main > :not(.portrait):not(.lang-switch){grid-column:2}
 .lang-switch{position:absolute; top:14px; right:14px; display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden}
 .lang-switch button{font:500 .72rem var(--mono); letter-spacing:.08em; padding:5px 9px; border:0; background:none; color:var(--muted); cursor:pointer}
 .lang-switch button + button{border-left:1px solid var(--line)}
-.cell-name > .label{display:block; padding-right:96px}
-.cell-name{display:grid; grid-template-columns:132px 1fr; column-gap:26px; align-items:center}
-.cell-name > .portrait{grid-row:1 / span 3; width:132px; height:auto; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line); display:block; align-self:center}
-.cell-name > :not(.portrait):not(.lang-switch){grid-column:2}
 .lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
-.lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
-h1{font-family:var(--display); font-weight:700; font-size:clamp(2rem, 5.2vw, 3.4rem); line-height:1.02; margin:6px 0 14px; letter-spacing:-.02em; text-wrap:balance}
-.thesis{font-family:var(--display); font-size:clamp(1.1rem, 2.3vw, 1.35rem); line-height:1.45; max-width:62ch; margin:0; color:var(--ink)}
-.thesis em{font-style:normal; font-weight:700; color:var(--ink); background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
-.cell-val{margin-top:4px; font-weight:500}
-.cajetin .last{border-bottom:0}
-.contact-row{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:6px}
-.btn{font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:6px 10px; cursor:pointer; border-radius:3px}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.02; margin:6px 0 14px; letter-spacing:-.02em; text-wrap:balance}
+.thesis{font-family:var(--display); font-size:clamp(1.1rem,2.3vw,1.35rem); line-height:1.45; max-width:62ch; margin:0}
+.thesis em{font-style:normal; font-weight:700; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
+.c-meta{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
+.c-meta > div{padding:14px 18px; border-right:1px solid var(--line)}
+.c-meta > div:last-child{border-right:0}
+.c-val{margin-top:4px; font-weight:500}
+.nw{white-space:nowrap}
+.c-val small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
+.c-cta{display:flex; flex-direction:column; justify-content:center; gap:8px; padding:14px 18px; border-left:1px solid var(--line)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:8px 12px; border-radius:3px; text-decoration:none; white-space:nowrap}
 .btn:hover{border-color:var(--ink)}
-.cell-lang{grid-column:span 2}
+.btn.primary{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.btn.primary:hover{box-shadow:inset 0 -2px 0 var(--accent)}
+.links{display:flex; gap:8px}
+.links .btn{flex:1}
+
+/* Projects */
+.sec-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin-bottom:14px}
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.card{background:var(--sheet); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; transition:border-color .15s, transform .15s}
+.card:hover{border-color:var(--ink)}
+.card:hover h3{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
+.ref{display:flex; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.ref b{color:var(--ink); font-weight:500}
+.fig{position:relative; aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line); background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px}
+.fig img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
+.fig.inset img{position:absolute; inset:16px 0 0; margin:0 auto; width:auto; height:calc(100% + 40px); max-width:none; object-fit:cover; object-position:top; box-shadow:0 0 0 1px var(--line); background:#fff}
+.fig.pos-c img{object-position:center}
+.body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1}
+h3{font-family:var(--display); font-weight:700; font-size:1.15rem; line-height:1.25; margin:0}
+.body p{margin:0; color:var(--ink)}
+.meta{font-size:.86rem; color:var(--muted)}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px}
+.tag{font-family:var(--mono); font-size:.7rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
+.more{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; text-decoration:none; padding-top:4px}
+.more::after{content:" →"; color:var(--accent)}
+a.card{text-decoration:none; color:inherit}
+
+/* Featured project: image beside the text */
+.card.feat{grid-column:1 / -1; display:grid; grid-template-columns:1.45fr 1fr}
+.card.feat .ref{grid-column:1 / -1}
+.card.feat .fig{aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line)}
+.card.feat h3{font-size:1.5rem}
+.badge{align-self:flex-start; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--accent); color:var(--ink); background:var(--accent-soft); padding:2px 7px; border-radius:3px}
+
+/* Drawn figures for projects without screenshots */
+.diagram{width:100%; height:100%; display:block}
+.diagram .box{fill:var(--sheet); stroke:var(--ink); stroke-width:1.5}
+.diagram .boxm{fill:var(--sheet); stroke:var(--line); stroke-width:1.2}
+.diagram .ln{stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 4}
+.diagram .acc{stroke:var(--accent); stroke-width:2; fill:none}
+.diagram text{font-family:var(--mono); font-size:11px; fill:var(--ink); letter-spacing:.04em}
+.diagram .t-mut{fill:var(--muted); font-size:9.5px}
+.diagram .t-big{font-family:var(--display); font-weight:700; font-size:15px}
+.tree{font-family:var(--mono); font-size:.8rem; line-height:1.75; color:var(--muted); padding:22px 24px; width:100%; height:100%; margin:0; white-space:pre}
+.tree b{color:var(--ink); font-weight:500}
+.tree i{font-style:normal; color:var(--accent)}
 
 /* Routing */
 .routing{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
-.routing-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 16px}
-.ops{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:0}
+.ops{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr))}
 .op{position:relative; padding:0 14px 0 0}
 .op::before{content:""; position:absolute; left:0; right:0; top:11px; height:1.5px; background:var(--line)}
 .op:last-child::before{right:auto; width:30%}
 .dot{position:relative; width:24px; height:24px; border:1.5px solid var(--ink); background:var(--sheet); border-radius:50%; display:grid; place-items:center}
 .op.now .dot{border-color:var(--accent); background:var(--accent)}
 .op.now .dot::after{content:""; width:8px; height:8px; border-radius:50%; background:var(--sheet)}
-.op .mono{display:block; margin-top:10px; color:var(--muted); font-weight:500}
-.op strong{display:block; font-family:var(--display); font-weight:700; font-size:.98rem; line-height:1.3; margin-top:2px}
-.op span.when{display:block; font-size:.82rem; color:var(--muted)}
-.op-link{display:block; color:inherit; text-decoration:none; border-radius:4px}
-.op-link .dot{transition:transform .15s, border-color .15s}
-.op-link:hover .dot{transform:scale(1.15); border-color:var(--accent)}
-.op-link:hover strong{text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:3px}
-.op-link:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
-details.item{scroll-margin-top:20px}
-details.item.flash{animation:flash 1.6s ease-out}
-@keyframes flash{0%,30%{background:var(--accent-soft); box-shadow:-10px 0 0 var(--accent-soft),10px 0 0 var(--accent-soft)}100%{background:transparent; box-shadow:none}}
+.op .mono{display:block; margin-top:10px; color:var(--muted)}
+.op strong{display:block; font-family:var(--display); font-size:.98rem; line-height:1.3; margin-top:2px}
+.op .when{display:block; font-size:.82rem; color:var(--muted)}
+.routing-foot{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+.routing-foot p{margin:0; color:var(--muted); font-size:.9rem}
 
-/* Sections */
-h2{font-family:var(--display); font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0}
-.toolbar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
-details.sec{background:var(--sheet); border:1px solid var(--line)}
-details.sec > summary{list-style:none; cursor:pointer; display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid transparent}
-details.sec[open] > summary{border-bottom-color:var(--line)}
-summary::-webkit-details-marker{display:none}
-.sec-sum{display:flex; align-items:baseline; gap:12px; min-width:0; flex-wrap:wrap}
-.chev{font-family:var(--mono); color:var(--muted); transition:transform .2s}
-details[open] > summary .chev{transform:rotate(90deg)}
-.sec-body{padding:6px 18px 18px; display:grid; grid-template-columns:minmax(0,1fr); gap:0}
-
-.item{border-bottom:1px dashed var(--line)}
-.item:last-child{border-bottom:0}
-.item > summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:14px 0; align-items:baseline}
-.item > summary:hover h3{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
-h3{font-family:var(--display); font-weight:700; font-size:1.06rem; margin:0; transition:color .15s}
-.org{color:var(--muted); font-size:.92rem; grid-column:1}
-.dates{grid-row:1; grid-column:2; font-family:var(--mono); font-size:.76rem; color:var(--muted); white-space:nowrap}
-.item-body{padding:0 0 16px; max-width:72ch}
-.item-body p{margin:0 0 10px}
-.item-body ul{margin:0 0 10px; padding-left:1.1em}
-.item-body li{margin:3px 0}
-.item-body li::marker{color:var(--accent)}
-.group-body{margin:0 0 14px 2px; padding-left:14px; border-left:2px solid var(--line)}
-.group-body h3{font-size:1rem}
-.group-intro{margin:2px 0 4px; max-width:72ch}
-.group-intro a{white-space:nowrap}
-.hl{background:var(--accent-soft); border-left:2px solid var(--accent); padding:10px 12px; margin:10px 0 4px}
-.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
-.tag{font-family:var(--mono); font-size:.72rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
-
-/* Projects */
-.gallery{margin:14px 0 6px}
-.g-stage{position:relative; border:1px solid var(--line); background:var(--paper)}
-.g-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none}
-.g-track::-webkit-scrollbar{display:none}
-.g-slide{flex:0 0 100%; scroll-snap-align:center; height:clamp(240px, 44vw, 400px); padding:16px 56px; border:0; background:none; cursor:zoom-in; display:flex; align-items:center; justify-content:center; overflow:hidden}
-.g-slide img{max-width:100%; max-height:100%; min-height:0; width:auto; height:auto; object-fit:contain; display:block; background:#fff; box-shadow:0 0 0 1px var(--line)}
-.g-nav{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0}
-.g-nav:hover{border-color:var(--ink)}
-.g-nav.prev{left:10px} .g-nav.next{right:10px}
-.g-count{position:absolute; right:10px; bottom:8px; font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); background:var(--sheet); border:1px solid var(--line); padding:2px 7px; border-radius:3px}
-.g-foot{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:8px}
-.g-cap{font-size:.8rem; color:var(--muted); padding-top:4px}
-.g-thumbs{display:flex; flex-wrap:wrap; gap:6px; flex:none; max-width:100%}
-.g-thumb{width:58px; height:42px; padding:0; border:1px solid var(--line); background:#fff; cursor:pointer; overflow:hidden; opacity:.6; transition:opacity .15s, border-color .15s}
-.g-thumb img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
-.g-thumb:hover{opacity:1}
-.g-thumb[aria-current="true"]{opacity:1; border:1.5px solid var(--accent)}
-.g-nav:focus-visible,.g-thumb:focus-visible,.g-slide:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.caption{font-size:.8rem; color:var(--muted)}
-.tests{display:grid; gap:8px; margin:12px 0}
-.test{display:grid; grid-template-columns:120px 1fr; gap:12px; border:1px solid var(--line); padding:10px 12px; background:var(--paper)}
-.test .kind{font-family:var(--mono); font-size:.72rem; letter-spacing:.06em}
-.test .kind b{display:block; color:var(--ink); font-size:.8rem}
-.test p{margin:0}
-.test q{font-style:italic}
-
-/* Grids */
-.cols{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px 28px; padding-top:8px}
-.cols h4{margin:0 0 6px; font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:500}
-.cert{display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:7px 0; border-bottom:1px dashed var(--line)}
-.cert:last-child{border-bottom:0}
-.cert span:last-child{font-family:var(--mono); font-size:.74rem; color:var(--muted)}
-.lang{display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line)}
+/* Certifications */
+.certs{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 18px}
+.cert-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px}
+.cert-h{font-family:var(--display); font-size:1rem; margin:0 0 6px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.cert-h .mono{color:var(--muted); font-weight:400; font-size:.72rem}
+.certs ul{list-style:none; margin:0; padding:0}
+.cert-h2{margin-top:22px}
+.certs li{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.92rem}
+.certs li:last-child{border-bottom:0}
+.certs li small{display:block; color:var(--muted); font-size:.8rem}
+.certs li .mono{color:var(--muted); white-space:nowrap}
 
 footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted)}
 
-dialog{border:1px solid var(--line); padding:0; max-width:min(92vw, 1000px); background:var(--sheet); color:var(--ink)}
-dialog::backdrop{background:rgba(8,15,26,.7)}
-/* While the image viewer is open, the page behind it does not scroll. */
-html.viewer-open{overflow:hidden; padding-right:var(--sbw,0px)}
-dialog{overscroll-behavior:contain}
-dialog img{display:block; max-height:82vh; max-width:100%; width:auto; height:auto; margin:auto}
-dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
-/* Viewer: previous/next inside the enlarged image, like the small gallery */
-.v-stage{position:relative; touch-action:pan-y}
-.v-stage .g-nav{background:var(--sheet)}
-.v-count{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-left:auto}
-
 @media (max-width:760px){
-  .cajetin{grid-template-columns:1fr 1fr}
-  .cajetin > div{border-right:1px solid var(--line) !important}
-  .cajetin > div:nth-child(2n+1):not(.cell-name){border-right:1px solid var(--line) !important}
-  .cajetin > div:nth-child(even){border-right:0 !important}
-  .cell-wide, .cell-loc, .cell-lang{grid-column:1 / -1; border-right:0 !important}
-  .cajetin .cell-wide{border-bottom:1px solid var(--line)}
-  .cell-name{grid-template-columns:88px 1fr; column-gap:16px; align-items:center}
-  .cell-name > .label{grid-column:1 / -1 !important; grid-row:1; margin-bottom:12px}
-  .cell-name > .portrait{width:88px; grid-row:2; grid-column:1}
-  .cell-name > h1{grid-row:2; margin:0}
-  .cell-name > .thesis{grid-column:1 / -1 !important; grid-row:3; margin-top:16px}
+  .cert-cols{grid-template-columns:1fr}
+  .cert-cols > div + div{margin-top:18px}
+  body{padding-top:20px}
+  .cajetin{grid-template-columns:1fr}
+  .c-main{grid-template-columns:88px 1fr; column-gap:16px}
+  .c-main > .label{grid-column:1 / -1 !important; grid-row:1; margin-bottom:12px; padding-right:96px}
+  .portrait{width:88px; grid-row:2; grid-column:1}
+  .c-main > h1{grid-row:2; margin:0}
+  .c-main > .thesis{grid-column:1 / -1 !important; grid-row:3; margin-top:16px}
+  .c-meta{grid-template-columns:1fr 1fr}
+  .c-meta > div{border-bottom:1px solid var(--line)}
+  .c-meta > div:nth-child(2n){border-right:0}
+  .c-cta{border-left:0}
+  .grid{grid-template-columns:1fr}
+  .card.feat{grid-template-columns:1fr}
+  .card.feat .fig{min-height:0; aspect-ratio:16/10; border-right:0; border-bottom:1px solid var(--line)}
   .ops{grid-template-columns:1fr; gap:14px}
-  .op{padding:0}
-  .op-link{display:grid; grid-template-columns:24px 1fr; gap:0 12px}
+  .op{padding:0; display:grid; grid-template-columns:24px 1fr; gap:0 12px}
+  .op > *:not(.dot){grid-column:2}
+  .op .dot{grid-row:1 / span 3}
+  .op .mono{margin-top:3px}
   .op::before{left:11px; right:auto; top:24px; bottom:-14px; width:1.5px; height:auto}
   .op:last-child::before{display:none}
-  .op .mono{margin-top:3px}
-  .op-link > *:not(.dot){grid-column:2}
-  .op .dot{grid-row:1 / span 3}
-  .cols{grid-template-columns:1fr}
-  .g-slide{padding:12px 44px}
-  .g-foot{flex-direction:column-reverse}
-  .test{grid-template-columns:1fr; gap:4px}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+/* Bilingual: both languages live in the HTML; the one not in use is hidden. */
+html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important}
+.lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
 </style>
 </head>
 <body>
-
 <main class="sheet">
 
-  <header class="cajetin" aria-label="Datos principales">
-    <div class="cell-name">
+  <header class="cajetin" aria-label="Datos principales" data-label-en="Key facts">
+    <div class="c-main">
       <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-      <img class="portrait" src="img/foto.jpg" alt="Foto de Victoria Carbonell Sánchez" width="480" height="600">
-      <span class="label">Ingeniería industrial · Consultora ERP</span>
+      <img class="portrait" src="img/foto.jpg" alt="Foto de Victoria Carbonell Sánchez" data-alt-en="Photo of Victoria Carbonell Sánchez" width="480" height="600">
+      <span class="label"><span lang="es"><i>Portfolio</i> · Ingeniería industrial · ERP + IA</span><span lang="en">Portfolio · Industrial engineering · ERP + AI</span></span>
       <h1>Victoria Carbonell Sánchez</h1>
-      <p class="thesis">Implanto Odoo en empresas industriales y de distribución, y conecto sus sistemas con <em>IA aplicada a procesos de negocio</em>.</p>
+      <p class="thesis" lang="es">Implanto Odoo en empresas industriales y de distribución, y conecto sus sistemas con <em>IA aplicada a procesos de negocio</em>.</p><p class="thesis" lang="en">I implement Odoo for manufacturing and distribution companies, and connect their systems with <em>AI applied to business processes</em>.</p>
     </div>
-    <div>
-      <span class="label">Puesto actual</span>
-      <div class="cell-val">Consultora ERP en Mirandir<br><span class="caption">Odoo Silver Partner</span></div>
+    <div class="c-meta">
+      <div><span class="label"><span lang="es">Puesto actual</span><span lang="en">Current role</span></span><div class="c-val"><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span><small>Odoo Silver Partner</small></div></div>
+      <div><span class="label"><span lang="es">Formación</span><span lang="en">Education</span></span><div class="c-val"><span lang="es">Máster en Ingeniería Industrial</span><span lang="en">Master’s in Industrial Engineering</span><small><span lang="es">UPCT · en curso</span><span lang="en">UPCT · in progress</span></small></div></div>
+      <div><span class="label"><span lang="es">Ubicación</span><span lang="en">Location</span></span><div class="c-val"><span lang="es">Murcia · Cartagena</span><span lang="en">Murcia · Cartagena, Spain</span><small><span lang="es">Presencial o híbrido</span><span lang="en">On-site or hybrid</span></small></div></div>
+      <div><span class="label"><span lang="es">Idiomas</span><span lang="en">Languages</span></span><div class="c-val"><span lang="es"><span class="nw">Inglés C2 ·</span> <span class="nw">Francés B1</span></span><span lang="en"><span class="nw">English C2 ·</span> <span class="nw">French B1</span></span><small>Cambridge CPE · DELF</small></div></div>
     </div>
-    <div>
-      <span class="label">Formación</span>
-      <div class="cell-val">Máster en Ingeniería Industrial<br><span class="caption">UPCT · en curso</span></div>
-    </div>
-    <div class="cell-loc">
-      <span class="label">Ubicación</span>
-      <div class="cell-val">Murcia · Cartagena<br><span class="caption">Presencial o híbrido</span></div>
-    </div>
-    <div class="cell-wide last">
-      <span class="label">Contacto</span>
-      <div class="contact-row">
-        <a class="mono" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="mono" href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="mono" id="cv-download" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf">Descargar CV ↘</a>
-      </div>
-    </div>
-    <div class="cell-lang last">
-      <span class="label">Idiomas</span>
-      <div class="cell-val">Inglés C2 · Francés B1</div>
+    <div class="c-cta">
+      <a class="btn primary" lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary" lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a>
+      <div class="links"><a class="btn" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </header>
 
-  <section class="routing" aria-labelledby="ruta">
-    <div class="routing-head"><h2 id="ruta">Hoja de ruta</h2><span class="label">Pulsa una operación para ver el detalle</span></div>
-    <ol class="ops">
-      <li class="op"><a class="op-link" href="#exp-lemar"><div class="dot"></div><span class="mono">OP 10</span><strong>Prácticas en LEMAR</strong><span class="when">jun – ago 2024</span></a></li>
-      <li class="op"><a class="op-link" href="#exp-beca"><div class="dot"></div><span class="mono">OP 20</span><strong>Beca de colaboración UPCT</strong><span class="when">nov 2024 – jun 2025</span></a></li>
-      <li class="op"><a class="op-link" href="#proy-tfg"><div class="dot"></div><span class="mono">OP 30</span><strong>TFG y fin del Grado (GITI)</strong><span class="when">jul 2025</span></a></li>
-      <li class="op"><a class="op-link" href="#exp-mirandir"><div class="dot"></div><span class="mono">OP 40</span><strong>Consultora ERP en Mirandir</strong><span class="when">jul 2025 – hoy</span></a></li>
-      <li class="op now"><a class="op-link" href="#exp-mirandir"><div class="dot"></div><span class="mono">OP 50</span><strong>ERP + IA: integraciones vía MCP</strong><span class="when">en Mirandir · en curso</span></a></li>
-    </ol>
+  <section id="proyectos" aria-labelledby="proyectos-h">
+    <div class="sec-head"><h2 id="proyectos-h"><span lang="es">Proyectos</span><span lang="en">Projects</span></h2><span class="label"><span lang="es">7 planos · del más reciente al más antiguo</span><span lang="en">7 drawings · newest first</span></span></div>
+    <div class="grid">
+      <a class="card feat" href="logistics-control-dashboard/">
+        <div class="ref"><span><b>PL-01</b> · <span lang="es">Odoo</span><span lang="en">Odoo</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+        <div class="fig"><img src="img/logistics-dashboard/dashboard.webp" alt="Dashboard logístico en Odoo" data-alt-en="Logistics dashboard in Odoo" width="1440" height="1030" loading="lazy"></div>
+        <div class="body">
+          <span class="badge"><span lang="es">Próximamente en la Odoo App Store</span><span lang="en">Coming soon to the Odoo App Store</span></span><h3><span lang="es">Logistics Control Dashboard</span><span lang="en">Logistics Control Dashboard</span></h3>
+          <p lang="es">Recepciones, entregas, stock y puntualidad en una sola pantalla de Odoo 18. Cada cifra abre exactamente los registros que la forman.</p><p lang="en">Receipts, deliveries, stock and on-time rate on a single Odoo 18 screen. Every figure opens exactly the records behind it.</p>
+          <p class="meta"><span lang="es">Módulo propio · Community y Enterprise · español e inglés</span><span lang="en">My own module · Community and Enterprise · English and Spanish</span></p>
+          <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Python</span><span class="tag"><span lang="es">Inventario</span><span lang="en">Inventory</span></span></div>
+          <span class="more"><span lang="es">Ver la página del módulo</span><span lang="en">See the module page</span></span>
+        </div>
+      </a>
+      <a class="card" href="mcp-connectors/">
+        <div class="ref"><span><b>PL-02</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+        <div class="fig"><svg class="diagram" viewBox="0 0 400 250" role="img" aria-label="Esquema: Claude se conecta mediante MCP con Garmin y con Mendeley" data-label-en="Diagram: Claude connects through MCP to Garmin and Mendeley">
+            <rect class="box" x="30" y="100" width="92" height="50" rx="3"/><text x="76" y="129" text-anchor="middle" class="t-big">Claude</text>
+            <rect class="boxm" x="160" y="108" width="70" height="34" rx="17"/><text x="195" y="129" text-anchor="middle">MCP</text>
+            <path class="acc" d="M122 125 H160"/>
+            <path class="ln" d="M230 125 C255 125 255 72 280 72"/><path class="ln" d="M230 125 C255 125 255 178 280 178"/>
+            <rect class="box" x="280" y="50" width="100" height="44" rx="3"/><text x="330" y="70" text-anchor="middle">Garmin</text><text x="330" y="85" text-anchor="middle" class="t-mut"><tspan lang="es">solo lectura</tspan><tspan lang="en">read-only</tspan></text>
+            <rect class="box" x="280" y="156" width="100" height="44" rx="3"/><text x="330" y="176" text-anchor="middle">Mendeley</text><text x="330" y="191" text-anchor="middle" class="t-mut"><tspan lang="es">sin borrado</tspan><tspan lang="en">no deletion</tspan></text>
+            <text x="30" y="226" class="t-mut"><tspan lang="es">OAuth · credenciales fuera del código · Python</tspan><tspan lang="en">OAuth · credentials outside the code · Python</tspan></text>
+          </svg></div>
+        <div class="body">
+          <h3><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></h3>
+          <p lang="es">Dos servidores para que Claude trabaje con datos propios: la actividad de Garmin y una biblioteca de Mendeley.</p><p lang="en">Two servers that let Claude work with your own data: Garmin activity and a Mendeley library.</p>
+          <p class="meta"><span lang="es">2 proyectos · código abierto · en curso</span><span lang="en">2 projects · open source · in progress</span></p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span></div>
+          <span class="more"><span lang="es">Ver los conectores</span><span lang="en">See the connectors</span></span>
+        </div>
+      </a>
+      <a class="card" href="claude-skills/">
+        <div class="ref"><span><b>PL-03</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+        <div class="fig"><pre class="tree"><b>claude-skills/</b>
+├── <b>model-router</b>             <i>●</i> <span lang="es">benchmark A/B</span><span lang="en">A/B benchmark</span>
+├── <b>scheduled-task-watchdog</b>
+└── <b>interactive-study-guide</b>
+    ├── SKILL.md
+    └── README.md</pre></div>
+        <div class="body">
+          <h3><span lang="es">Skills para Claude</span><span lang="en">Skills for Claude</span></h3>
+          <p lang="es">Instrucciones reutilizables que creo y uso en mi trabajo: delegar en modelos más baratos, reintentar tareas programadas y generar guías de estudio.</p><p lang="en">Reusable instructions I build and use in my work: delegating to cheaper models, retrying scheduled tasks and building study guides.</p>
+          <p class="meta"><span lang="es">3 skills · repositorio abierto · licencia MIT</span><span lang="en">3 skills · open repository · MIT license</span></p>
+          <div class="tags"><span class="tag">Claude Code</span><span class="tag"><span lang="es">Subagentes</span><span lang="en">Subagents</span></span><span class="tag">Benchmark</span></div>
+          <span class="more"><span lang="es">Ver las skills</span><span lang="en">See the skills</span></span>
+        </div>
+      </a>
+      <a class="card" href="nutri-app/">
+        <div class="ref"><span><b>PL-04</b> · <span lang="es">App web</span><span lang="en">Web app</span></span><span lang="es">2026 – hoy</span><span lang="en">2026 – present</span></div>
+        <div class="fig inset"><img src="img/nutri-app/hoy.webp" alt="Pantalla Hoy de NutriApp" data-alt-en="NutriApp Today screen" width="780" height="1688" loading="lazy"></div>
+        <div class="body">
+          <h3><span lang="es">NutriApp</span><span lang="en">NutriApp</span></h3>
+          <p lang="es">PWA para el móvil que registra comidas, ejercicio y peso, y estima calorías y macros a partir de la foto de un plato.</p><p lang="en">A mobile PWA that logs meals, exercise and weight, and estimates calories and macros from a photo of a meal.</p>
+          <p class="meta"><span lang="es">Proyecto personal · en curso</span><span lang="en">Personal project · in progress</span></p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI API</span></div>
+          <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
+        </div>
+      </a>
+      <a class="card" href="inspection-app/">
+        <div class="ref"><span><b>PL-05</b> · <span lang="es">TFG</span><span lang="en">Bachelor’s thesis</span></span><span lang="es">2024 – 2025</span><span lang="en">2024 – 2025</span></div>
+        <div class="fig inset"><img src="img/tfg_formulario.jpg" alt="Formulario de inspección de la aplicación" data-alt-en="Inspection form of the app" width="820" height="1100" loading="lazy"></div>
+        <div class="body">
+          <span class="badge"><span lang="es">10 · Matrícula de Honor</span><span lang="en">10/10 with honours</span></span><h3><span lang="es">Inspecciones automatizadas en un laboratorio ISO 17025</span><span lang="en">Automated inspections in an ISO 17025 laboratory</span></h3>
+          <p lang="es">Aplicación web que sustituye la redacción manual de informes por un formulario guiado que genera el PDF y lo envía al cliente.</p><p lang="en">A web app that replaces manually written reports with a guided form that generates the PDF and emails it to the client.</p>
+          
+          <div class="tags"><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">MySQL</span><span class="tag">Azure</span></div>
+          <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
+        </div>
+      </a>
+      <a class="card" href="machine-vision/">
+        <div class="ref"><span><b>PL-06</b> · <span lang="es">Visión artificial</span><span lang="en">Machine vision</span></span><span lang="es">2025</span><span lang="en">2025</span></div>
+        <div class="fig pos-c"><img src="img/vision_piezas.jpg" alt="Piezas mecánicas clasificadas por la aplicación" data-alt-en="Mechanical parts classified by the app" width="1050" height="1400" loading="lazy"></div>
+        <div class="body">
+          <h3><span lang="es">Inspección de piezas mediante visión artificial</span><span lang="en">Machine vision part inspection</span></h3>
+          <p lang="es">Aplicación de escritorio que detecta y clasifica piezas mecánicas en tiempo real con una cámara industrial.</p><p lang="en">A desktop app that detects and classifies mechanical parts in real time with an industrial camera.</p>
+          
+          <div class="tags"><span class="tag">C#</span><span class="tag">Emgu CV</span><span class="tag">OpenCV</span></div>
+          <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
+        </div>
+      </a>
+      <a class="card" href="llm-comparison/">
+        <div class="ref"><span><b>PL-07</b> · <span lang="es">Experimento</span><span lang="en">Experiment</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
+        <div class="fig"><img src="img/hf_infografia.jpg" alt="Infografía del experimento" data-alt-en="Infographic of the experiment" width="1620" height="2025" loading="lazy"></div>
+        <div class="body">
+          <h3><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></h3>
+          <p lang="es">Tres preguntas a tres tipos de modelo en Hugging Face para ver qué cambia en la práctica entre ellos.</p><p lang="en">Three prompts to three types of model on Hugging Face to see what changes between them in practice.</p>
+          
+          <div class="tags"><span class="tag">Hugging Face</span><span class="tag">LLM</span></div>
+          <span class="more"><span lang="es">Ver el experimento</span><span lang="en">See the experiment</span></span>
+        </div>
+      </a>
+    </div>
   </section>
 
-  <div class="toolbar">
-    <span class="label">Pulsa cada apartado para ver el detalle</span>
-    <button class="btn" id="toggle-all" type="button">Desplegar todo</button>
-  </div>
+  <section class="routing" aria-labelledby="ruta">
+    <div class="sec-head"><h2 id="ruta"><span lang="es">Trayectoria</span><span lang="en">Career</span></h2><span class="label"><span lang="es">Hoja de ruta</span><span lang="en">Routing</span></span></div>
+    <ol class="ops"><li class="op"><div class="dot"></div><span class="mono">OP 10</span><strong><span lang="es">Prácticas en LEMAR</span><span lang="en">Internship at LEMAR</span></strong><span class="when"><span lang="es">jun – ago 2024</span><span lang="en">Jun – Aug 2024</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 20</span><strong><span lang="es">Beca de colaboración UPCT</span><span lang="en">Research grant at UPCT</span></strong><span class="when"><span lang="es">nov 2024 – jun 2025</span><span lang="en">Nov 2024 – Jun 2025</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 30</span><strong><span lang="es">TFG y fin del Grado (GITI)</span><span lang="en">Bachelor’s thesis and degree</span></strong><span class="when"><span lang="es">jul 2025</span><span lang="en">Jul 2025</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 40</span><strong><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span></strong><span class="when"><span lang="es">jul 2025 – hoy</span><span lang="en">Jul 2025 – present</span></span></li><li class="op now"><div class="dot"></div><span class="mono">OP 50</span><strong><span lang="es">ERP + IA: integraciones vía MCP</span><span lang="en">ERP + AI: integrations via MCP</span></strong><span class="when"><span lang="es">en Mirandir · en curso</span><span lang="en">at Mirandir · ongoing</span></span></li></ol>
+    <div class="routing-foot"><p lang="es">Experiencia y formación, en detalle en el CV.</p><p lang="en">Experience and education, in detail in the CV.</p><a class="btn primary" lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary" lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a></div>
+  </section>
 
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Experiencia</h2><span class="label">3 puestos</span></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-
-      <details class="item" id="exp-mirandir">
-        <summary><h3>Consultora ERP</h3><span class="dates">jul 2025 – actualidad</span><span class="org">Mirandir (antes Onmi Engineering) · Murcia, híbrido</span></summary>
-        <div class="item-body">
-          <p>Llevo una cartera propia de clientes de los sectores industrial, agroalimentario, distribución, e-commerce y servicio técnico, desde el análisis de procesos hasta el desarrollo a medida y el soporte en explotación.</p>
-          <ul>
-            <li>Análisis y rediseño de procesos con los responsables de producción, almacén, compras, ventas y administración.</li>
-            <li>Configuración de fabricación (listas de materiales, rutas, órdenes de producción, trazabilidad por lote y número de serie), calidad y logística, incluidos almacenes de consigna.</li>
-            <li>Desarrollo de módulos en Python sobre el framework de Odoo, con Git y entornos de desarrollo, pruebas y producción.</li>
-            <li>Integraciones con aplicaciones externas mediante servicios web, plataformas de e-commerce y operadores logísticos.</li>
-            <li>Migraciones de versión, migración de datos, informes y cuadros de mando.</li>
-            <li>Resolución de incidencias con análisis de causa raíz y formación a usuarios.</li>
-          </ul>
-          <p class="hl">He conectado sistemas Odoo de clientes con asistentes de IA (LLM) mediante MCP para que puedan consultar y trabajar con los datos de su ERP en lenguaje natural.</p>
-          <div class="tags"><span class="tag">Odoo</span><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Git</span><span class="tag">Integraciones</span><span class="tag">MRP</span></div>
-        </div>
-      </details>
-
-      <details class="item" id="exp-beca">
-        <summary><h3>Becaria de colaboración</h3><span class="dates">nov 2024 – jun 2025</span><span class="org">Dpto. de Automática, Ingeniería Eléctrica y Tecnología Electrónica · UPCT</span></summary>
-        <div class="item-body">
-          <p>Beca del Ministerio de Educación en el proyecto «Automatización de procesos en empresas de servicios de ingeniería mediante desarrollo de software en la nube», continuación de mis prácticas en LEMAR.</p>
-          <ul>
-            <li>Evolución de la aplicación web de gestión de inspecciones.</li>
-            <li>Despliegue en Microsoft Azure con Docker y Azure Container Registry, y CI/CD con GitHub Actions.</li>
-            <li>Pruebas funcionales y documentación técnica.</li>
-            <li>Diseño de una PCB como material docente para la asignatura de Electrónica Industrial.</li>
-          </ul>
-          <div class="tags"><span class="tag">Azure</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Diseño de PCB</span></div>
-        </div>
-      </details>
-
-      <details class="item" id="exp-lemar">
-        <summary><h3>Estudiante en prácticas</h3><span class="dates">jun – ago 2024</span><span class="org">Cloud Incubator HUB · LEMAR, laboratorio acreditado por ENAC</span></summary>
-        <div class="item-body">
-          <p>Prácticas en el departamento informático de LEMAR, laboratorio de ensayos de máquinas recreativas acreditado según ISO/IEC 17025, desarrollando una aplicación web para la gestión de inspecciones.</p>
-          <ul>
-            <li>Formación en la norma ISO/IEC 17025 y participación en ensayos acreditados, para entender el proceso antes de digitalizarlo.</li>
-            <li>Desarrollo de la interfaz y la lógica de negocio con Python (Flask, Streamlit), API REST y MySQL.</li>
-          </ul>
-          <div class="tags"><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">MySQL</span><span class="tag">ISO/IEC 17025</span></div>
-        </div>
-      </details>
-
+  <section class="certs" aria-labelledby="certs">
+    <div class="sec-head"><h2 id="certs"><span lang="es">Certificaciones y voluntariado</span><span lang="en">Certifications and volunteering</span></h2><span class="label"><span lang="es">12 certificados</span><span lang="en">12 certificates</span></span></div>
+    <div class="cert-cols">
+      <div><h3 class="cert-h">Anthropic Academy <span class="mono"><span lang="es">8 cursos · 2026</span><span lang="en">8 courses · 2026</span></span></h3><ul><li><span><span lang="es">Introduction to Agent Skills</span><span lang="en">Introduction to Agent Skills</span></span><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span></li><li><span><span lang="es">Claude Platform 101</span><span lang="en">Claude Platform 101</span></span><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span></li><li><span><span lang="es">Claude Code in Action</span><span lang="en">Claude Code in Action</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Claude Code 101</span><span lang="en">Claude Code 101</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Introduction to Claude Cowork</span><span lang="en">Introduction to Claude Cowork</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">AI Capabilities and Limitations</span><span lang="en">AI Capabilities and Limitations</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">AI Fluency: Framework &amp; Foundations</span><span lang="en">AI Fluency: Framework &amp; Foundations</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Claude 101</span><span lang="en">Claude 101</span></span><span class="mono"><span lang="es">jun 2026</span><span lang="en">Jun 2026</span></span></li></ul></div>
+      <div><h3 class="cert-h"><span lang="es">Otras certificaciones de IA</span><span lang="en">Other AI certifications</span></h3><ul><li><span><span lang="es">CCS-AI: Generative AI Foundations</span><span lang="en">CCS-AI: Generative AI Foundations</span><small><span lang="es">PUE Academy y Microsoft</span><span lang="en">PUE Academy and Microsoft</span></small></span><span class="mono"><span lang="es">sept 2025</span><span lang="en">Sep 2025</span></span></li><li><span><span lang="es">Elements of AI</span><span lang="en">Elements of AI</span><small><span lang="es">Universidad de Helsinki</span><span lang="en">University of Helsinki</span></small></span><span class="mono"><span lang="es">jul 2024</span><span lang="en">Jul 2024</span></span></li></ul><h3 class="cert-h cert-h2"><span lang="es">Idiomas</span><span lang="en">Languages</span></h3><ul><li><span><span lang="es">Cambridge C2 Proficiency (CPE)</span><span lang="en">Cambridge C2 Proficiency (CPE)</span><small><span lang="es">Inglés · Cambridge English</span><span lang="en">English · Cambridge English</span></small></span><span class="mono"><span lang="es">nov 2021</span><span lang="en">Nov 2021</span></span></li><li><span><span lang="es">DELF B1</span><span lang="en">DELF B1</span><small><span lang="es">Francés · France Éducation international</span><span lang="en">French · France Éducation international</span></small></span><span class="mono"><span lang="es">jul 2021</span><span lang="en">Jul 2021</span></span></li></ul><h3 class="cert-h cert-h2"><span lang="es">Voluntariado</span><span lang="en">Volunteering</span></h3><ul><li><span><span lang="es">Campamento urbano socioeducativo con menores</span><span lang="en">Socio-educational day camp for children</span><small><span lang="es">Fundación FADE</span><span lang="en">Fundación FADE</span></small></span><span class="mono"><span lang="es">2022</span><span lang="en">2022</span></span></li><li><span><span lang="es">Recogida de alimentos, campaña de Navidad</span><span lang="en">Christmas food drive</span><small><span lang="es">Cáritas</span><span lang="en">Cáritas</span></small></span><span class="mono"><span lang="es">2022</span><span lang="en">2022</span></span></li></ul></div>
     </div>
-  </details>
+  </section>
 
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Proyectos</h2><span class="label">8 proyectos</span></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-
-      <details class="item" id="proy-logistics">
-        <summary><h3>Logistics Control Dashboard para Odoo</h3><span class="dates">nov 2026</span><span class="org">Módulo para Odoo 18 · próximamente en la Odoo App Store</span></summary>
-        <div class="item-body">
-          <p>Dashboard logístico para Odoo 18 (Community y Enterprise) que reúne en una pantalla recepciones, entregas, stock, puntualidad y próximas llegadas. Cada cifra abre exactamente la lista de registros que la forman.</p>
-          <div class="gallery">
-            <div class="g-stage">
-              <div class="g-track">
-                <button class="g-slide" type="button" data-full="img/logistics-dashboard/dashboard.webp" data-cap="Dashboard completo: recepciones, entregas, stock, puntualidad y próximas llegadas"><img src="img/logistics-dashboard/dashboard.webp" alt="Dashboard logístico de Odoo con tarjetas de recepciones, entregas, stock, puntualidad y próximas llegadas" width="1440" height="1030" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/logistics-dashboard/drill_down.webp" data-cap="Al pulsar una cifra se abren exactamente los albaranes que la forman"><img src="img/logistics-dashboard/drill_down.webp" alt="Lista de albaranes retrasados que se abre al pulsar una cifra del dashboard" width="1440" height="400" loading="lazy"></button>
-              </div>
-              <button class="g-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="g-nav next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-              <span class="g-count" aria-hidden="true">1 / 2</span>
-            </div>
-            <div class="g-foot">
-              <span class="g-cap" aria-live="polite"></span>
-              <div class="g-thumbs">
-                <button class="g-thumb" type="button" aria-label="Dashboard completo: recepciones, entregas, stock, puntualidad y próximas llegadas" aria-current="true"><img src="img/logistics-dashboard/dashboard.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Al pulsar una cifra se abren exactamente los albaranes que la forman"><img src="img/logistics-dashboard/drill_down.webp" alt="" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <ul>
-            <li>Cifras que cuadran: clasifica por ubicaciones, cuenta una vez las rutas en varios pasos y no mezcla unidades de medida.</li>
-            <li>Filtros por usuario, tarjetas plegables, exportación a Excel y versión para móvil, en español e inglés.</li>
-          </ul>
-          <p class="caption">Página del módulo con capturas, preguntas frecuentes y soporte. <a href="logistics-control-dashboard/">Ver la página del módulo →</a></p>
-          <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Python</span><span class="tag">Inventario</span></div>
-        </div>
-      </details>
-
-      <details class="item group" id="proy-mcp">
-        <summary><h3>Conectores MCP</h3><span class="dates">nov 2026</span><span class="org">2 proyectos · servidores para que asistentes de IA usen datos propios</span></summary>
-        <div class="group-body">
-          <details class="item" id="proy-garmin">
-            <summary><h3>Conector MCP para Garmin</h3><span class="dates">nov 2026</span><span class="org">Proyecto personal · en curso</span></summary>
-            <div class="item-body">
-              <p>Servidor MCP personal y de solo lectura para que un asistente de IA como Claude consulte mis propios datos de Garmin (actividades, sueño y VFC) a través de la API personal oficial de Garmin Connect.</p>
-              <ul>
-                <li>Cuatro herramientas de consulta de actividades y salud diaria, limitadas a los endpoints que documenta Garmin.</li>
-                <li>Autorización según el estándar de MCP (OAuth), con inicio de sesión en GitHub restringido a una sola cuenta y pantalla de consentimiento.</li>
-                <li>Sin base de datos: tokens firmados, caché mínima en memoria y registros sin datos de salud.</li>
-                <li>Imagen Docker y flujos de GitHub Actions para pruebas y despliegue en Azure Container Apps. Probado con dobles de prueba; todavía sin desplegar ni usar con datos reales.</li>
-              </ul>
-              <p class="caption">Código en GitHub, publicado como muestra de mi trabajo. <a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span></div>
-            </div>
-          </details>
-
-          <details class="item" id="proy-mendeley">
-            <summary><h3>Conector MCP para Mendeley</h3><span class="dates">nov 2026</span><span class="org">Proyecto de código abierto · no oficial · en curso</span></summary>
-            <div class="item-body">
-              <p>Servidor MCP no oficial para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar, añadir referencias, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.</p>
-              <ul>
-                <li>Diez herramientas: búsqueda por palabras, autor, año o DOI; alta de referencias por DOI o a mano (leyes, informes, webs…) rechazando duplicados; carpetas, PDFs y exportación a BibTeX.</li>
-                <li>Ninguna herramienta puede borrar: no hay opciones de eliminar y los archivos .bib existentes nunca se sobrescriben.</li>
-                <li>Cada usuario registra su propia aplicación en Mendeley. Inicio de sesión OAuth 2.0 en local, con credenciales guardadas en el llavero del sistema y renovación automática del token.</li>
-                <li>Probado con Claude Desktop en Windows y dos bibliotecas reales, con pruebas automáticas en pytest. Todavía sin probar con cuentas reales en macOS y Linux.</li>
-              </ul>
-              <p class="caption">Código y guía de instalación en GitHub. <a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">API REST</span><span class="tag">pytest</span></div>
-            </div>
-          </details>
-        </div>
-      </details>
-
-      <details class="item group" id="proy-skills">
-        <summary><h3>Skills para Claude</h3><span class="dates">nov 2026</span><span class="org">3 skills · repositorio abierto · licencia MIT</span></summary>
-        <div class="group-body">
-          <p class="group-intro">Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas. <a href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-          <details class="item" id="proy-skill-router">
-            <summary><h3>model-router</h3><span class="dates">nov 2026</span><span class="org">Ahorro de consumo en tareas grandes</span></summary>
-            <div class="item-body">
-              <p>En tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes y revisa el resultado.</p>
-              <ul>
-                <li>Solo se activa con tareas que se pueden dividir en partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.</li>
-                <li>Cada subagente recibe un encargo autocontenido con objetivo, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.</li>
-                <li>Probada con un benchmark A/B documentando un repositorio: al forzarla, fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos. No llegó a activarse sola.</li>
-              </ul>
-              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router" target="_blank" rel="noopener">Ver la skill ↗</a></p>
-              <div class="tags"><span class="tag">Claude Code</span><span class="tag">Subagentes</span><span class="tag">Benchmark</span></div>
-            </div>
-          </details>
-
-          <details class="item" id="proy-skill-watchdog">
-            <summary><h3>scheduled-task-watchdog</h3><span class="dates">nov 2026</span><span class="org">Reintento de tareas programadas</span></summary>
-            <div class="item-body">
-              <p>Crea una tarea programada ligera que vuelve a lanzar las demás tareas programadas cuando fallan por haber alcanzado el límite de uso.</p>
-              <ul>
-                <li>Revisa varias veces al día (por defecto 4, cada unas 4 horas) y usa el modelo más barato para gastar lo mínimo.</li>
-                <li>Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.</li>
-                <li>Solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.</li>
-              </ul>
-              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog" target="_blank" rel="noopener">Ver la skill ↗</a></p>
-              <div class="tags"><span class="tag">Claude</span><span class="tag">Tareas programadas</span></div>
-            </div>
-          </details>
-
-          <details class="item" id="proy-skill-study">
-            <summary><h3>interactive-study-guide</h3><span class="dates">nov 2026</span><span class="org">Guías de estudio a partir del temario</span></summary>
-            <div class="item-body">
-              <p>Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.</p>
-              <ul>
-                <li>Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.</li>
-                <li>Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.</li>
-                <li>Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.</li>
-                <li>Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil.</li>
-              </ul>
-              <p class="caption">Código y documentación en GitHub. <a href="https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide" target="_blank" rel="noopener">Ver la skill ↗</a></p>
-              <div class="tags"><span class="tag">Claude</span><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
-            </div>
-          </details>
-        </div>
-      </details>
-
-      <details class="item">
-        <summary><h3>Comparativa de modelos base, instruct y de razonamiento</h3><span class="dates">nov 2026</span><span class="org">Experimento propio en Hugging Face</span></summary>
-        <div class="item-body">
-          <p>Tres preguntas sencillas a tres tipos de modelo para ver en la práctica qué cambia entre preentrenar, ajustar a instrucciones y entrenar para razonar.</p>
-          <div class="tests">
-            <div class="test"><div class="kind"><b>BASE</b><a href="https://huggingface.co/meta-llama/Llama-3.2-3B" target="_blank" rel="noopener">Llama 3.2 3B</a></div><p>Le dije <q>Hola</q> y empezó una receta en inglés. Continúa texto, no conversa.</p></div>
-            <div class="test"><div class="kind"><b>INSTRUCT</b><a href="https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct" target="_blank" rel="noopener">Llama 3.2 3B Instruct</a></div><p>Explicó un motor de combustión «para un niño de 10 años», pero con errores técnicos. Seguir instrucciones no garantiza acertar.</p></div>
-            <div class="test"><div class="kind"><b>REASONING</b><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B" target="_blank" rel="noopener">DeepSeek R1 Distill Qwen 7B</a></div><p>Acertó un problema de lógica con un razonamiento que partía de una suposición falsa. Una respuesta correcta no implica un razonamiento correcto.</p></div>
-          </div>
-          <div class="gallery">
-            <div class="g-stage">
-              <div class="g-track">
-                <button class="g-slide" type="button" data-full="img/hf_infografia.jpg" data-cap="Infografía publicada en LinkedIn con las tres pruebas"><img src="img/hf_infografia.jpg" alt="Infografía del experimento: preguntas y respuestas de los modelos base, instruct y de razonamiento" loading="lazy"></button>
-              </div>
-            </div>
-            <div class="g-foot"><span class="g-cap" aria-live="polite"></span></div>
-          </div>
-          <p class="caption">Pruebas exploratorias con ejemplos concretos, no un benchmark. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/" target="_blank" rel="noopener">Ver la publicación ↗</a></p>
-        </div>
-      </details>
-
-      <details class="item" id="proy-nutri">
-        <summary><h3>NutriApp: seguimiento de calorías y nutrición</h3><span class="dates">2026 – actualidad</span><span class="org">Proyecto personal · en curso</span></summary>
-        <div class="item-body">
-          <p>Aplicación web progresiva (PWA) pensada para el móvil que registra comidas, ejercicio y peso, y usa IA para estimar calorías y macros a partir de la foto de un plato.</p>
-          <div class="gallery">
-            <div class="g-stage">
-              <div class="g-track">
-                <button class="g-slide" type="button" data-full="img/nutri-app/hoy.webp" data-cap="Hoy: calorías restantes, macros del día y comidas por franja"><img src="img/nutri-app/hoy.webp" alt="Captura de NutriApp en el móvil. Hoy: calorías restantes, macros del día y comidas por franja" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/escanear.webp" data-cap="Escanear: análisis de la foto de un plato con IA y lector de códigos de barras"><img src="img/nutri-app/escanear.webp" alt="Captura de NutriApp en el móvil. Escanear: análisis de la foto de un plato con IA y lector de códigos de barras" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/alimentos.webp" data-cap="Alimentos: base de datos agrupada por categorías"><img src="img/nutri-app/alimentos.webp" alt="Captura de NutriApp en el móvil. Alimentos: base de datos agrupada por categorías" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/recetas.webp" data-cap="Recetas propias con kcal y macros por ración"><img src="img/nutri-app/recetas.webp" alt="Captura de NutriApp en el móvil. Recetas propias con kcal y macros por ración" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/calendario.webp" data-cap="Calendario: cumplimiento diario del objetivo por colores"><img src="img/nutri-app/calendario.webp" alt="Captura de NutriApp en el móvil. Calendario: cumplimiento diario del objetivo por colores" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/estadisticas.webp" data-cap="Estadísticas: calorías de la semana y reparto de macros"><img src="img/nutri-app/estadisticas.webp" alt="Captura de NutriApp en el móvil. Estadísticas: calorías de la semana y reparto de macros" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/progreso.webp" data-cap="Progreso: evolución del peso"><img src="img/nutri-app/progreso.webp" alt="Captura de NutriApp en el móvil. Progreso: evolución del peso" width="780" height="1688" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/nutri-app/perfil.webp" data-cap="Perfil: datos personales y objetivo calculado con Harris-Benedict"><img src="img/nutri-app/perfil.webp" alt="Captura de NutriApp en el móvil. Perfil: datos personales y objetivo calculado con Harris-Benedict" width="780" height="1688" loading="lazy"></button>
-              </div>
-              <button class="g-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="g-nav next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-              <span class="g-count" aria-hidden="true">1 / 8</span>
-            </div>
-            <div class="g-foot">
-              <span class="g-cap" aria-live="polite"></span>
-              <div class="g-thumbs">
-                <button class="g-thumb" type="button" aria-label="Hoy: calorías restantes, macros del día y comidas por franja" aria-current="true"><img src="img/nutri-app/hoy.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Escanear: análisis de la foto de un plato con IA y lector de códigos de barras"><img src="img/nutri-app/escanear.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Alimentos: base de datos agrupada por categorías"><img src="img/nutri-app/alimentos.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Recetas propias con kcal y macros por ración"><img src="img/nutri-app/recetas.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Calendario: cumplimiento diario del objetivo por colores"><img src="img/nutri-app/calendario.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Estadísticas: calorías de la semana y reparto de macros"><img src="img/nutri-app/estadisticas.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Progreso: evolución del peso"><img src="img/nutri-app/progreso.webp" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Perfil: datos personales y objetivo calculado con Harris-Benedict"><img src="img/nutri-app/perfil.webp" alt="" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <ul>
-            <li>Registro diario por franjas de comida, base de datos de alimentos, recetas propias y escáner de códigos de barras.</li>
-            <li>Análisis de fotos y resúmenes semanales y mensuales generados con la API de OpenAI.</li>
-            <li>Frontend en React y TypeScript, backend en Express y PostgreSQL con Drizzle ORM, y API definida en OpenAPI.</li>
-            <li>Desarrollada con el agente de IA de Replit: yo definí las funcionalidades, revisé el resultado y fui iterando. Funciona en desarrollo; todavía no está publicada.</li>
-          </ul>
-          <p class="caption">Código en GitHub, publicado como muestra de mi trabajo. <a href="https://github.com/victoriacarbonell/nutri-app" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI API</span><span class="tag">PWA</span><span class="tag">Desarrollo asistido por IA</span></div>
-        </div>
-      </details>
-
-      <details class="item" id="proy-tfg">
-        <summary><h3>Aplicación web para automatizar inspecciones de máquinas recreativas (TFG)</h3><span class="dates">2024 – 2025</span><span class="org">Grado en Ingeniería en Tecnologías Industriales · UPCT · Laboratorio ISO 17025 · Calificación: 10, Matrícula de Honor</span></summary>
-        <div class="item-body">
-          <p>Sustituye la redacción manual de informes de inspección por un formulario guiado que valida los datos, genera el informe en PDF y lo envía por correo al cliente.</p>
-          <div class="gallery">
-            <div class="g-stage">
-              <div class="g-track">
-                <button class="g-slide" type="button" data-full="img/tfg_formulario.jpg" data-cap="Formulario de inspección con sesión iniciada"><img src="img/tfg_formulario.jpg" alt="Formulario de inspección de la aplicación LEMAR"></button>
-                <button class="g-slide" type="button" data-full="img/tfg_login.jpg" data-cap="Acceso con autenticación por token JWT"><img src="img/tfg_login.jpg" alt="Pantalla de inicio de sesión de la aplicación"></button>
-                <button class="g-slide" type="button" data-full="img/tfg_arquitectura.jpg" data-cap="Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL"><img src="img/tfg_arquitectura.jpg" alt="Diagrama de arquitectura de la aplicación"></button>
-              </div>
-              <button class="g-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="g-nav next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-              <span class="g-count" aria-hidden="true">1 / 3</span>
-            </div>
-            <div class="g-foot">
-              <span class="g-cap" aria-live="polite"></span>
-              <div class="g-thumbs">
-                <button class="g-thumb" type="button" aria-label="Formulario de inspección con sesión iniciada" aria-current="true"><img src="img/tfg_formulario.jpg" alt=""></button>
-                <button class="g-thumb" type="button" aria-label="Acceso con autenticación por token JWT"><img src="img/tfg_login.jpg" alt=""></button>
-                <button class="g-thumb" type="button" aria-label="Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL"><img src="img/tfg_arquitectura.jpg" alt=""></button>
-              </div>
-            </div>
-          </div>
-          <ul>
-            <li>Frontend en Streamlit y backend en Flask con API REST, autenticación JWT y MySQL.</li>
-            <li>Pruebas unitarias, de integración y de rendimiento, y verificación de los requisitos de la norma.</li>
-            <li>Despliegue en Azure App Service, Azure Database for MySQL y Container Registry, con CI/CD en GitHub Actions.</li>
-          </ul>
-        </div>
-      </details>
-      <details class="item" id="proy-vision">
-        <summary><h3>Inspección de piezas mediante visión artificial</h3><span class="dates">2025</span><span class="org">Trabajo final · Lenguajes de Programación · GITI, UPCT</span></summary>
-        <div class="item-body">
-          <p>Aplicación de escritorio en C# que inspecciona piezas mecánicas pequeñas con una cámara industrial: captura vídeo en tiempo real, separa cada pieza del fondo y la clasifica automáticamente.</p>
-          <div class="gallery">
-            <div class="g-stage">
-              <div class="g-track">
-                <button class="g-slide" type="button" data-full="img/vision_montaje.jpg" data-cap="Montaje: cámara industrial IDS sobre panel de iluminación a contraluz"><img src="img/vision_montaje.jpg" alt="Montaje de la cámara industrial sobre el panel de luz" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/vision_piezas.jpg" data-cap="Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas"><img src="img/vision_piezas.jpg" alt="Piezas mecánicas usadas en las pruebas" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/vision_contornos.jpg" data-cap="Contornos detectados sobre la imagen binarizada"><img src="img/vision_contornos.jpg" alt="Contornos de tornillos detectados en verde sobre la imagen binarizada" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/vision_id_14.jpg" data-cap="Identificación en tiempo real: arandela y placa de unión en L"><img src="img/vision_id_14.jpg" alt="Arandela y placa de unión en forma de L etiquetadas en el vídeo en directo" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/vision_id_34.jpg" data-cap="Varias piezas a la vez: gancho, tuerca y dos tornillos"><img src="img/vision_id_34.jpg" alt="Gancho, tuerca y dos tornillos etiquetados en el vídeo en directo" loading="lazy"></button>
-                <button class="g-slide" type="button" data-full="img/vision_id_60.jpg" data-cap="Placa de unión recta, tuerca y llave Allen"><img src="img/vision_id_60.jpg" alt="Placa de unión recta, tuerca y llave Allen etiquetadas en el vídeo en directo" loading="lazy"></button>
-              </div>
-              <button class="g-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="g-nav next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-              <span class="g-count" aria-hidden="true">1 / 6</span>
-            </div>
-            <div class="g-foot">
-              <span class="g-cap" aria-live="polite"></span>
-              <div class="g-thumbs">
-                <button class="g-thumb" type="button" aria-label="Montaje: cámara industrial IDS sobre panel de iluminación a contraluz" aria-current="true"><img src="img/vision_montaje.jpg" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas"><img src="img/vision_piezas.jpg" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Contornos detectados sobre la imagen binarizada"><img src="img/vision_contornos.jpg" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Identificación en tiempo real: arandela y placa de unión en L"><img src="img/vision_id_14.jpg" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Varias piezas a la vez: gancho, tuerca y dos tornillos"><img src="img/vision_id_34.jpg" alt="" loading="lazy"></button>
-                <button class="g-thumb" type="button" aria-label="Placa de unión recta, tuerca y llave Allen"><img src="img/vision_id_60.jpg" alt="" loading="lazy"></button>
-              </div>
-            </div>
-          </div>
-          <ul>
-            <li>Cámara industrial IDS (GigE) con óptica de 16 mm e iluminación a contraluz para obtener siluetas nítidas.</li>
-            <li>Procesado con Emgu CV (OpenCV para .NET): binarización por umbral, detección de contornos y su jerarquía para distinguir piezas de agujeros.</li>
-            <li>Clasificación por reglas a partir de área, perímetro, circularidad, solidez, relación de aspecto, vértices y número de agujeros: tornillos, tuercas, arandelas, llaves Allen, ganchos y placas de unión.</li>
-            <li>Interfaz en Windows Forms con vídeo en directo, carga de imágenes, contadores por tipo de pieza y ajuste de exposición, ganancia y FPS.</li>
-          </ul>
-          <p class="caption">Código, memoria y diagramas UML en GitHub. <a href="https://github.com/victoriacarbonell/machine-vision-part-inspection" target="_blank" rel="noopener">Ver el repositorio ↗</a></p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">.NET 6</span><span class="tag">Emgu CV / OpenCV</span><span class="tag">Windows Forms</span><span class="tag">Visión artificial</span></div>
-        </div>
-      </details>
-    </div>
-  </details>
-
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Formación</h2><span class="label">UPCT</span></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-      <details class="item">
-        <summary><h3>Máster Universitario en Ingeniería Industrial</h3><span class="dates">2025 – actualidad</span><span class="org">Universidad Politécnica de Cartagena</span></summary>
-        <div class="item-body"><p>En curso, compaginado con el trabajo a jornada completa.</p></div>
-      </details>
-      <details class="item">
-        <summary><h3>Grado en Ingeniería en Tecnologías Industriales</h3><span class="dates">2021 – 2025</span><span class="org">Universidad Politécnica de Cartagena</span></summary>
-        <div class="item-body"><p>Nota media 8,21 · 6 matrículas de honor.</p></div>
-      </details>
-      <details class="item">
-        <summary><h3>Bachillerato científico-tecnológico</h3><span class="dates">2019 – 2021</span><span class="org">Colegio de Fomento Monteagudo-Nelva</span></summary>
-        <div class="item-body"><p>Nota 10, matrícula de honor y Premio Extraordinario de Bachillerato.</p></div>
-      </details>
-    </div>
-  </details>
-
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Certificaciones</h2><span class="label">8 de Anthropic Academy</span></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-      <div class="cols">
-        <div>
-          <h4>Anthropic Academy</h4>
-          <div class="cert"><span>Introduction to Agent Skills</span><span>ago 2026</span></div>
-          <div class="cert"><span>Claude Platform 101</span><span>ago 2026</span></div>
-          <div class="cert"><span>Claude Code in Action</span><span>jul 2026</span></div>
-          <div class="cert"><span>Claude Code 101</span><span>jul 2026</span></div>
-          <div class="cert"><span>Introduction to Claude Cowork</span><span>jul 2026</span></div>
-          <div class="cert"><span>AI Capabilities and Limitations</span><span>jul 2026</span></div>
-          <div class="cert"><span>AI Fluency: Framework &amp; Foundations</span><span>jul 2026</span></div>
-          <div class="cert"><span>Claude 101</span><span>jun 2026</span></div>
-        </div>
-        <div>
-          <h4>Otras</h4>
-          <div class="cert"><span>CCS-AI: Generative AI Foundations · PUE Academy y Microsoft</span><span>sept 2025</span></div>
-          <div class="cert"><span>Elements of AI · Universidad de Helsinki</span><span>jul 2024</span></div>
-          <div class="cert"><span>Cambridge C2 Proficiency (CPE)</span><span>nov 2021</span></div>
-          <div class="cert"><span>DELF B1</span><span>jul 2021</span></div>
-        </div>
-      </div>
-    </div>
-  </details>
-
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Competencias</h2><span class="label">4 áreas</span></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-      <div class="cols">
-        <div><h4>ERP y procesos</h4><div class="tags"><span class="tag">Odoo (MRP, inventario, compras, ventas, calidad)</span><span class="tag">Análisis de procesos</span><span class="tag">Migración de datos</span><span class="tag">Formación a usuarios</span></div></div>
-        <div><h4>IA aplicada</h4><div class="tags"><span class="tag">LLM</span><span class="tag">MCP</span><span class="tag">Claude Code</span><span class="tag">Agentes</span><span class="tag">Hugging Face</span></div></div>
-        <div><h4>Desarrollo y despliegue</h4><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">API REST</span><span class="tag">MySQL</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Azure</span><span class="tag">GitHub Actions</span></div></div>
-        <div><h4>Ingeniería</h4><div class="tags"><span class="tag">AutoCAD</span><span class="tag">SolidWorks</span><span class="tag">Ansys</span><span class="tag">CYPE</span><span class="tag">ISO/IEC 17025</span></div></div>
-      </div>
-    </div>
-  </details>
-
-  <details class="sec">
-    <summary><span class="sec-sum"><h2>Idiomas y voluntariado</h2></span><span class="chev">›</span></summary>
-    <div class="sec-body">
-      <div class="cols">
-        <div>
-          <h4>Idiomas</h4>
-          <div class="lang"><span>Español</span><span class="mono">Nativo</span></div>
-          <div class="lang"><span>Inglés</span><span class="mono">C2 · Cambridge CPE</span></div>
-          <div class="lang"><span>Francés</span><span class="mono">B1 · DELF</span></div>
-        </div>
-        <div>
-          <h4>Voluntariado</h4>
-          <div class="cert"><span>Campamento urbano socioeducativo con menores · Fundación FADE</span><span>2022</span></div>
-          <div class="cert"><span>Recogida de alimentos, campaña de Navidad · Cáritas</span><span>2022</span></div>
-        </div>
-      </div>
-    </div>
-  </details>
-
-  <footer class="mono"><span>Victoria Carbonell Sánchez · CV interactivo</span><span>Rev. 11 · noviembre 2026</span></footer>
+  <footer><span class="mono">Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span class="mono"><span lang="es">Rev. 12 · noviembre 2026</span><span lang="en">Rev. 12 · November 2026</span></span></footer>
 </main>
 
-<dialog id="viewer">
-  <div class="v-stage">
-    <img id="viewer-img" alt="">
-    <button class="g-nav prev" id="viewer-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button class="g-nav next" id="viewer-next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-  <form method="dialog"><span class="caption" id="viewer-cap"></span><span class="v-count" id="viewer-count" aria-hidden="true"></span><button class="btn" id="viewer-close" type="submit">Cerrar</button></form>
-</dialog>
-
+<script src="assets/project.js"></script>
 <script>
-(function(){
-  var all=document.getElementById('toggle-all');
-  all.addEventListener('click',function(){
-    var ds=[].slice.call(document.querySelectorAll('details'));
-    var openAll=ds.some(function(d){return !d.open;});
-    ds.forEach(function(d){d.open=openAll;});
-    all.textContent=T(openAll?'collapse':'expand');
-  });
-
-  var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'), cap=document.getElementById('viewer-cap');
-  document.querySelectorAll('.op-link').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
-      e.preventDefault();
-      for(var d=t; d; d=d.parentElement){ if(d.tagName==='DETAILS') d.open=true; }
-      var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      t.scrollIntoView({behavior:reduce?'auto':'smooth', block:'start'});
-      t.classList.remove('flash'); void t.offsetWidth; if(!reduce) t.classList.add('flash');
-      var sum=t.querySelector('summary'); if(sum) sum.focus({preventScroll:true});
-      if(history.replaceState) history.replaceState(null,'',a.getAttribute('href'));
-    });
-  });
-  var galleryUpdates=[];
-  document.querySelectorAll('.gallery').forEach(function(g){
-    var track=g.querySelector('.g-track'), slides=[].slice.call(g.querySelectorAll('.g-slide')),
-        thumbs=[].slice.call(g.querySelectorAll('.g-thumb')), count=g.querySelector('.g-count'), capEl=g.querySelector('.g-cap'), cur=0;
-    function render(){
-      if(count) count.textContent=(cur+1)+' / '+slides.length; capEl.textContent=slides[cur].dataset.cap;
-      thumbs.forEach(function(t,j){ if(j===cur) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
-    }
-    function go(i){ cur=(i+slides.length)%slides.length; track.scrollTo({left:cur*track.clientWidth}); render(); }
-    var pv=g.querySelector('.g-nav.prev'), nx=g.querySelector('.g-nav.next');
-    if(pv) pv.addEventListener('click',function(){go(cur-1);});
-    if(nx) nx.addEventListener('click',function(){go(cur+1);});
-    thumbs.forEach(function(t,j){t.addEventListener('click',function(){go(j);});});
-    var tmr; track.addEventListener('scroll',function(){ clearTimeout(tmr); tmr=setTimeout(function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i; render();} },80); });
-    g.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();} if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();} });
-    render(); galleryUpdates.push(render); g._go=go;
-  });
-  /* Viewer: browse the photos of the same gallery without closing it (arrows, keyboard and swipe). */
-  var vPrev=document.getElementById('viewer-prev'), vNext=document.getElementById('viewer-next'), vCount=document.getElementById('viewer-count');
-  var vSlides=[], vIdx=0, vGallery=null;
-  function vShow(i){
-    vIdx=(i+vSlides.length)%vSlides.length; var b=vSlides[vIdx];
-    img.src=b.dataset.full; img.alt=b.querySelector('img').alt; cap.textContent=b.dataset.cap;
-    var many=vSlides.length>1; vPrev.hidden=!many; vNext.hidden=!many;
-    vCount.textContent=many?(vIdx+1)+' / '+vSlides.length:'';
-    if(vGallery && vGallery._go) vGallery._go(vIdx);
-  }
-  document.querySelectorAll('.g-slide').forEach(function(b){
-    b.addEventListener('click',function(){
-      vGallery=b.closest('.gallery'); vSlides=[].slice.call(vGallery.querySelectorAll('.g-slide'));
-      vShow(vSlides.indexOf(b));
-      if(dlg.showModal){var r=document.documentElement; r.style.setProperty('--sbw',(innerWidth-r.clientWidth)+'px'); dlg.showModal(); r.classList.add('viewer-open');}
-    });
-  });
-  vPrev.addEventListener('click',function(){vShow(vIdx-1);});
-  vNext.addEventListener('click',function(){vShow(vIdx+1);});
-  dlg.addEventListener('keydown',function(e){
-    if(vSlides.length<2) return;
-    if(e.key==='ArrowLeft'){vShow(vIdx-1); e.preventDefault();}
-    if(e.key==='ArrowRight'){vShow(vIdx+1); e.preventDefault();}
-  });
-  var tx=null, ty=null, stage=dlg.querySelector('.v-stage');
-  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){tx=e.touches[0].clientX; ty=e.touches[0].clientY;} },{passive:true});
-  stage.addEventListener('touchend',function(e){
-    if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-    if(vSlides.length>1 && Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vShow(vIdx+(dx<0?1:-1));
-  },{passive:true});
-  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
-  dlg.addEventListener('close',function(){ document.documentElement.classList.remove('viewer-open'); });
-
-  /* ES/EN: Spanish lives in the HTML; English is swapped in from this dictionary. */
-  var EN={
-"Ingeniería industrial · Consultora ERP": "Industrial engineering · ERP consultant",
-"Implanto Odoo en empresas industriales y de distribución, y conecto sus sistemas con <em>IA aplicada a procesos de negocio</em>.": "I implement Odoo for manufacturing and distribution companies, and connect their systems with <em>AI applied to business processes</em>.",
-"Puesto actual": "Current role",
-"Consultora ERP en Mirandir<br><span class=\"caption\">Odoo Silver Partner</span>": "ERP consultant at Mirandir<br><span class=\"caption\">Odoo Silver Partner</span>",
-"Formación": "Education",
-"Máster en Ingeniería Industrial<br><span class=\"caption\">UPCT · en curso</span>": "Master's in Industrial Engineering<br><span class=\"caption\">UPCT · in progress</span>",
-"Ubicación": "Location",
-"Murcia · Cartagena<br><span class=\"caption\">Presencial o híbrido</span>": "Murcia · Cartagena, Spain<br><span class=\"caption\">On-site or hybrid</span>",
-"Contacto": "Contact",
-"Descargar CV ↘": "Download CV ↘",
-"Idiomas": "Languages",
-"Inglés C2 · Francés B1": "English C2 · French B1",
-"Hoja de ruta": "Roadmap",
-"Pulsa una operación para ver el detalle": "Tap an operation to see the details",
-"Prácticas en LEMAR": "Internship at LEMAR",
-"jun – ago 2024": "Jun – Aug 2024",
-"Beca de colaboración UPCT": "Research grant at UPCT",
-"nov 2024 – jun 2025": "Nov 2024 – Jun 2025",
-"TFG y fin del Grado (GITI)": "Bachelor's thesis and degree completed",
-"jul 2025": "Jul 2025",
-"Consultora ERP en Mirandir": "ERP consultant at Mirandir",
-"jul 2025 – hoy": "Jul 2025 – today",
-"ERP + IA: integraciones vía MCP": "ERP + AI: integrations via MCP",
-"en curso": "in progress",
-"en Mirandir · en curso": "at Mirandir · in progress",
-"Pulsa cada apartado para ver el detalle": "Click each section to see the details",
-"Experiencia": "Experience",
-"3 puestos": "3 roles",
-"Consultora ERP": "ERP consultant",
-"jul 2025 – actualidad": "Jul 2025 – present",
-"Mirandir (antes Onmi Engineering) · Murcia, híbrido": "Mirandir (formerly Onmi Engineering) · Murcia, hybrid",
-"Llevo una cartera propia de clientes de los sectores industrial, agroalimentario, distribución, e-commerce y servicio técnico, desde el análisis de procesos hasta el desarrollo a medida y el soporte en explotación.": "I manage my own portfolio of clients in manufacturing, food and agriculture, distribution, e-commerce and technical services, from process analysis to custom development and post-go-live support.",
-"Análisis y rediseño de procesos con los responsables de producción, almacén, compras, ventas y administración.": "Process analysis and redesign with production, warehouse, purchasing, sales and finance managers.",
-"Configuración de fabricación (listas de materiales, rutas, órdenes de producción, trazabilidad por lote y número de serie), calidad y logística, incluidos almacenes de consigna.": "Manufacturing setup (bills of materials, routings, manufacturing orders, lot and serial number traceability), quality and logistics, including consignment warehouses.",
-"Desarrollo de módulos en Python sobre el framework de Odoo, con Git y entornos de desarrollo, pruebas y producción.": "Custom Python modules on the Odoo framework, using Git and development, staging and production environments.",
-"Integraciones con aplicaciones externas mediante servicios web, plataformas de e-commerce y operadores logísticos.": "Integrations with external applications through web services, e-commerce platforms and logistics providers.",
-"Migraciones de versión, migración de datos, informes y cuadros de mando.": "Version upgrades, data migration, reports and dashboards.",
-"Resolución de incidencias con análisis de causa raíz y formación a usuarios.": "Issue resolution with root cause analysis, and user training.",
-"He conectado sistemas Odoo de clientes con asistentes de IA (LLM) mediante MCP para que puedan consultar y trabajar con los datos de su ERP en lenguaje natural.": "I've connected clients' Odoo systems to AI assistants (LLMs) via MCP, so they can query and work with their ERP data in natural language.",
-"Integraciones": "Integrations",
-"Becaria de colaboración": "Research grant holder",
-"Dpto. de Automática, Ingeniería Eléctrica y Tecnología Electrónica · UPCT": "Dept. of Automation, Electrical Engineering and Electronic Technology · UPCT",
-"Beca del Ministerio de Educación en el proyecto «Automatización de procesos en empresas de servicios de ingeniería mediante desarrollo de software en la nube», continuación de mis prácticas en LEMAR.": "Grant from the Spanish Ministry of Education for the project “Process automation in engineering services companies through cloud software development”, a continuation of my internship at LEMAR.",
-"Evolución de la aplicación web de gestión de inspecciones.": "Further development of the inspection management web app.",
-"Despliegue en Microsoft Azure con Docker y Azure Container Registry, y CI/CD con GitHub Actions.": "Deployment on Microsoft Azure with Docker and Azure Container Registry, and CI/CD with GitHub Actions.",
-"Pruebas funcionales y documentación técnica.": "Functional testing and technical documentation.",
-"Diseño de una PCB como material docente para la asignatura de Electrónica Industrial.": "Design of a PCB as teaching material for the Industrial Electronics course.",
-"Diseño de PCB": "PCB design",
-"Estudiante en prácticas": "Intern",
-"Cloud Incubator HUB · LEMAR, laboratorio acreditado por ENAC": "Cloud Incubator HUB · LEMAR, ENAC-accredited laboratory",
-"Prácticas en el departamento informático de LEMAR, laboratorio de ensayos de máquinas recreativas acreditado según ISO/IEC 17025, desarrollando una aplicación web para la gestión de inspecciones.": "Internship in the IT department of LEMAR, an ISO/IEC 17025 accredited testing laboratory for gaming machines, building a web app to manage inspections.",
-"Formación en la norma ISO/IEC 17025 y participación en ensayos acreditados, para entender el proceso antes de digitalizarlo.": "Training in ISO/IEC 17025 and hands-on work in accredited tests, to understand the process before digitalising it.",
-"Desarrollo de la interfaz y la lógica de negocio con Python (Flask, Streamlit), API REST y MySQL.": "Development of the interface and business logic with Python (Flask, Streamlit), a REST API and MySQL.",
-"Proyectos": "Projects",
-"8 proyectos": "8 projects",
-"NutriApp: seguimiento de calorías y nutrición": "NutriApp: calorie and nutrition tracker",
-"2026 – actualidad": "2026 – present",
-"Aplicación web progresiva (PWA) pensada para el móvil que registra comidas, ejercicio y peso, y usa IA para estimar calorías y macros a partir de la foto de un plato.": "Mobile-first progressive web app (PWA) that logs meals, exercise and weight, and uses AI to estimate calories and macros from a photo of a dish.",
-"Registro diario por franjas de comida, base de datos de alimentos, recetas propias y escáner de códigos de barras.": "Daily log by meal slot, food database, custom recipes and a barcode scanner.",
-"Análisis de fotos y resúmenes semanales y mensuales generados con la API de OpenAI.": "Photo analysis and weekly and monthly summaries generated with the OpenAI API.",
-"Frontend en React y TypeScript, backend en Express y PostgreSQL con Drizzle ORM, y API definida en OpenAPI.": "React and TypeScript frontend, Express backend and PostgreSQL with Drizzle ORM, and an API defined in OpenAPI.",
-"Desarrollada con el agente de IA de Replit: yo definí las funcionalidades, revisé el resultado y fui iterando. Funciona en desarrollo; todavía no está publicada.": "Built with Replit's AI agent: I defined the features, reviewed the output and iterated on it. It runs in development; it is not published yet.",
-"Código en GitHub, publicado como muestra de mi trabajo. <a href=\"https://github.com/victoriacarbonell/nutri-app\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code on GitHub, published as a sample of my work. <a href=\"https://github.com/victoriacarbonell/nutri-app\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
-"Desarrollo asistido por IA": "AI-assisted development",
-"Logistics Control Dashboard para Odoo": "Logistics Control Dashboard for Odoo",
-"Módulo para Odoo 18 · próximamente en la Odoo App Store": "Odoo 18 module · coming soon to the Odoo App Store",
-"Dashboard logístico para Odoo 18 (Community y Enterprise) que reúne en una pantalla recepciones, entregas, stock, puntualidad y próximas llegadas. Cada cifra abre exactamente la lista de registros que la forman.": "Logistics dashboard for Odoo 18 (Community and Enterprise) that brings receipts, deliveries, stock, on-time rate and upcoming arrivals together on one screen. Every figure opens exactly the list of records behind it.",
-"Cifras que cuadran: clasifica por ubicaciones, cuenta una vez las rutas en varios pasos y no mezcla unidades de medida.": "Figures that add up: it classifies by locations, counts multi-step routes once and never mixes units of measure.",
-"Filtros por usuario, tarjetas plegables, exportación a Excel y versión para móvil, en español e inglés.": "Per-user filters, foldable cards, Excel export and a mobile layout, in English and Spanish.",
-"Página del módulo con capturas, preguntas frecuentes y soporte. <a href=\"logistics-control-dashboard/\">Ver la página del módulo →</a>": "Module page with screenshots, FAQ and support. <a href=\"logistics-control-dashboard/\">See the module page →</a>",
-"Inventario": "Inventory",
-"Conector MCP para Garmin": "MCP connector for Garmin",
-"Proyecto personal · en curso": "Personal project · work in progress",
-"Servidor MCP personal y de solo lectura para que un asistente de IA como Claude consulte mis propios datos de Garmin (actividades, sueño y VFC) a través de la API personal oficial de Garmin Connect.": "Personal, read-only MCP server that lets an AI assistant like Claude read my own Garmin data (activities, sleep and HRV) through the official Garmin Connect Personal API.",
-"Cuatro herramientas de consulta de actividades y salud diaria, limitadas a los endpoints que documenta Garmin.": "Four tools to query activities and daily health, limited to the endpoints Garmin documents.",
-"Autorización según el estándar de MCP (OAuth), con inicio de sesión en GitHub restringido a una sola cuenta y pantalla de consentimiento.": "Authorization following the MCP standard (OAuth), with GitHub login restricted to a single account and a consent screen.",
-"Sin base de datos: tokens firmados, caché mínima en memoria y registros sin datos de salud.": "No database: signed tokens, a small in-memory cache and logs with no health data.",
-"Imagen Docker y flujos de GitHub Actions para pruebas y despliegue en Azure Container Apps. Probado con dobles de prueba; todavía sin desplegar ni usar con datos reales.": "Docker image and GitHub Actions workflows for tests and deployment to Azure Container Apps. Tested with fakes; not yet deployed or used with real data.",
-"Código en GitHub, publicado como muestra de mi trabajo. <a href=\"https://github.com/victoriacarbonell/garmin-mcp-connector\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code on GitHub, published as a sample of my work. <a href=\"https://github.com/victoriacarbonell/garmin-mcp-connector\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
-"Conectores MCP": "MCP connectors",
-"2 proyectos · servidores para que asistentes de IA usen datos propios": "2 projects · servers that let AI assistants use your own data",
-"Conector MCP para Mendeley": "MCP connector for Mendeley",
-"Proyecto de código abierto · no oficial · en curso": "Open-source project · unofficial · work in progress",
-"Servidor MCP no oficial para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar, añadir referencias, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.": "Unofficial MCP server that lets Claude, or any MCP client, work with your own Mendeley library: search it, add references, organise them in folders, attach PDFs and export BibTeX.",
-"Diez herramientas: búsqueda por palabras, autor, año o DOI; alta de referencias por DOI o a mano (leyes, informes, webs…) rechazando duplicados; carpetas, PDFs y exportación a BibTeX.": "Ten tools: search by keyword, author, year or DOI; add references by DOI or by hand (laws, reports, web pages…) while refusing duplicates; folders, PDFs and BibTeX export.",
-"Ninguna herramienta puede borrar: no hay opciones de eliminar y los archivos .bib existentes nunca se sobrescriben.": "No tool can delete anything: there are no remove options, and existing .bib files are never overwritten.",
-"Cada usuario registra su propia aplicación en Mendeley. Inicio de sesión OAuth 2.0 en local, con credenciales guardadas en el llavero del sistema y renovación automática del token.": "Each user registers their own Mendeley app. Local OAuth 2.0 login, with credentials stored in the system keyring and automatic token refresh.",
-"Probado con Claude Desktop en Windows y dos bibliotecas reales, con pruebas automáticas en pytest. Todavía sin probar con cuentas reales en macOS y Linux.": "Tested with Claude Desktop on Windows and two real libraries, with automated tests in pytest. Not yet tested with real accounts on macOS and Linux.",
-"Código y guía de instalación en GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code and installation guide on GitHub. <a href=\"https://github.com/victoriacarbonell/mendeley-mcp-connector\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
-"Skills para Claude": "Skills for Claude",
-"3 skills · repositorio abierto · licencia MIT": "3 skills · open repository · MIT license",
-"Colección de skills (instrucciones reutilizables) para Claude que creo y uso en mi trabajo, publicadas para que otros desarrolladores puedan instalarlas y adaptarlas. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "A collection of skills (reusable instructions) for Claude that I build and use in my own work, published so other developers can install and adapt them. <a href=\"https://github.com/victoriacarbonell/claude-skills\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
-"Ahorro de consumo en tareas grandes": "Saving usage on large tasks",
-"En tareas grandes, el modelo de la conversación divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes y revisa el resultado.": "On large tasks, the conversation's model splits the work, delegates each part to the cheapest model that can do it well (Haiku or Sonnet) through subagents and reviews the result.",
-"Solo se activa con tareas que se pueden dividir en partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.": "It only activates on tasks that split into self-contained parts; small, ambiguous or context-heavy tasks are done by the model itself.",
-"Cada subagente recibe un encargo autocontenido con objetivo, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.": "Each subagent gets a self-contained brief with a goal, an output format and a “done” criterion, and saves its work to files to keep the context small.",
-"Probada con un benchmark A/B documentando un repositorio: al forzarla, fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos. No llegó a activarse sola.": "Tested with an A/B benchmark on documenting a repository: when forced, it was the cheapest and fastest run ($2.66 against $3.15–4.24 for Opus alone) with complete coverage, but it missed two of four bugs that only show up when several files are read together. It never activated by itself.",
-"Subagentes": "Subagents",
-"Reintento de tareas programadas": "Retrying scheduled tasks",
-"Crea una tarea programada ligera que vuelve a lanzar las demás tareas programadas cuando fallan por haber alcanzado el límite de uso.": "Creates a lightweight scheduled task that re-runs your other scheduled tasks when they fail because the usage limit was reached.",
-"Revisa varias veces al día (por defecto 4, cada unas 4 horas) y usa el modelo más barato para gastar lo mínimo.": "Checks a few times a day (4 by default, about 4 hours apart) and runs on the cheapest model to use as little as possible.",
-"Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.": "It only re-runs recurring tasks that failed because of the usage limit in the last 24 hours; if they failed for another reason, it reports it instead of retrying in a loop.",
-"Solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.": "It only sends a message when it has re-run something or finds a different failure.",
-"Tareas programadas": "Scheduled tasks",
-"Guías de estudio a partir del temario": "Study guides from course material",
-"Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.": "Turns a course syllabus (PDFs, PPTX, notes) into an interactive study page: a detailed summary of each topic, visual explainers and small simulators, quizzes you can reshuffle, a mock exam and review flashcards.",
-"Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.": "Reads all the material and groups it into 8 to 15 topics with the same structure; flags what is beyond the syllabus and likely errata.",
-"Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.": "A question bank with three difficulty levels, a quiz per topic, a configurable mock exam and flashcards with the key figures.",
-"Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.": "Checks the page before delivering it: validates the code, runs it in jsdom and makes sure every key figure comes from the material.",
-"Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil.": "Produces a single HTML file that works offline, in light and dark mode and on phones.",
-"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/model-router\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/model-router\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
-"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
-"Código y documentación en GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide\" target=\"_blank\" rel=\"noopener\">Ver la skill ↗</a>": "Code and documentation on GitHub. <a href=\"https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide\" target=\"_blank\" rel=\"noopener\">See the skill ↗</a>",
-"Agentes de IA": "AI agents",
-"Código, memoria y diagramas UML en GitHub. <a href=\"https://github.com/victoriacarbonell/machine-vision-part-inspection\" target=\"_blank\" rel=\"noopener\">Ver el repositorio ↗</a>": "Code, report and UML diagrams on GitHub. <a href=\"https://github.com/victoriacarbonell/machine-vision-part-inspection\" target=\"_blank\" rel=\"noopener\">See the repository ↗</a>",
-"Inspección de piezas mediante visión artificial": "Inspecting parts with machine vision",
-"Trabajo final · Lenguajes de Programación · GITI, UPCT": "Final project · Programming Languages · Industrial Technology Engineering, UPCT",
-"Aplicación de escritorio en C# que inspecciona piezas mecánicas pequeñas con una cámara industrial: captura vídeo en tiempo real, separa cada pieza del fondo y la clasifica automáticamente.": "C# desktop application that inspects small mechanical parts with an industrial camera: it captures live video, separates each part from the background and classifies it automatically.",
-"Cámara industrial IDS (GigE) con óptica de 16 mm e iluminación a contraluz para obtener siluetas nítidas.": "IDS industrial camera (GigE) with a 16 mm lens and backlighting to get sharp silhouettes.",
-"Procesado con Emgu CV (OpenCV para .NET): binarización por umbral, detección de contornos y su jerarquía para distinguir piezas de agujeros.": "Processing with Emgu CV (OpenCV for .NET): threshold binarisation, contour detection and contour hierarchy to tell parts from holes.",
-"Clasificación por reglas a partir de área, perímetro, circularidad, solidez, relación de aspecto, vértices y número de agujeros: tornillos, tuercas, arandelas, llaves Allen, ganchos y placas de unión.": "Rule-based classification from area, perimeter, circularity, solidity, aspect ratio, vertices and number of holes: screws, nuts, washers, Allen keys, hooks and joining plates.",
-"Interfaz en Windows Forms con vídeo en directo, carga de imágenes, contadores por tipo de pieza y ajuste de exposición, ganancia y FPS.": "Windows Forms interface with live video, image loading, counters per part type and exposure, gain and FPS controls.",
-"Visión artificial": "Machine vision",
-
-"Aplicación web para automatizar inspecciones de máquinas recreativas (TFG)": "Web app to automate gaming machine inspections (Bachelor's thesis)",
-"Grado en Ingeniería en Tecnologías Industriales · UPCT · Laboratorio ISO 17025 · Calificación: 10, Matrícula de Honor": "Bachelor's in Industrial Technology Engineering · UPCT · ISO 17025 laboratory · Grade: 10/10 with honours",
-"Sustituye la redacción manual de informes de inspección por un formulario guiado que valida los datos, genera el informe en PDF y lo envía por correo al cliente.": "Replaces manually written inspection reports with a guided form that validates the data, generates the PDF report and emails it to the client.",
-"Frontend en Streamlit y backend en Flask con API REST, autenticación JWT y MySQL.": "Streamlit frontend and Flask backend with a REST API, JWT authentication and MySQL.",
-"Pruebas unitarias, de integración y de rendimiento, y verificación de los requisitos de la norma.": "Unit, integration and performance tests, and verification of the standard's requirements.",
-"Despliegue en Azure App Service, Azure Database for MySQL y Container Registry, con CI/CD en GitHub Actions.": "Deployed on Azure App Service, Azure Database for MySQL and Container Registry, with CI/CD on GitHub Actions.",
-"Comparativa de modelos base, instruct y de razonamiento": "Comparing base, instruct and reasoning models",
-"nov 2026": "Nov 2026",
-"Experimento propio en Hugging Face": "Personal experiment on Hugging Face",
-"Tres preguntas sencillas a tres tipos de modelo para ver en la práctica qué cambia entre preentrenar, ajustar a instrucciones y entrenar para razonar.": "Three simple prompts to three types of model, to see in practice what changes between pre-training, instruction tuning and training for reasoning.",
-"Le dije <q>Hola</q> y empezó una receta en inglés. Continúa texto, no conversa.": "I said <q>Hola</q> and it started writing a recipe in English. It continues text; it doesn't hold a conversation.",
-"Explicó un motor de combustión «para un niño de 10 años», pero con errores técnicos. Seguir instrucciones no garantiza acertar.": "It explained a combustion engine “for a 10-year-old”, but with technical mistakes. Following instructions doesn't guarantee being right.",
-"Acertó un problema de lógica con un razonamiento que partía de una suposición falsa. Una respuesta correcta no implica un razonamiento correcto.": "It solved a logic puzzle correctly, but its reasoning started from a false assumption. A correct answer doesn't imply correct reasoning.",
-"Pruebas exploratorias con ejemplos concretos, no un benchmark. <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/\" target=\"_blank\" rel=\"noopener\">Ver la publicación ↗</a>": "Exploratory tests with specific examples, not a benchmark. <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/\" target=\"_blank\" rel=\"noopener\">See the post (in Spanish) ↗</a>",
-"Máster Universitario en Ingeniería Industrial": "Master's Degree in Industrial Engineering",
-"2025 – actualidad": "2025 – present",
-"Universidad Politécnica de Cartagena": "Technical University of Cartagena (UPCT)",
-"En curso, compaginado con el trabajo a jornada completa.": "In progress, alongside a full-time job.",
-"Grado en Ingeniería en Tecnologías Industriales": "Bachelor's Degree in Industrial Technology Engineering",
-"Nota media 8,21 · 6 matrículas de honor.": "GPA 8.21/10 · 6 distinctions with honours (Matrícula de Honor).",
-"Bachillerato científico-tecnológico": "High school diploma, science and technology track",
-"Nota 10, matrícula de honor y Premio Extraordinario de Bachillerato.": "Final grade 10/10, distinction with honours and the Premio Extraordinario de Bachillerato (award for outstanding results).",
-"Certificaciones": "Certifications",
-"8 de Anthropic Academy": "8 from Anthropic Academy",
-"ago 2026": "Aug 2026",
-"jul 2026": "Jul 2026",
-"jun 2026": "Jun 2026",
-"Otras": "Other",
-"CCS-AI: Generative AI Foundations · PUE Academy y Microsoft": "CCS-AI: Generative AI Foundations · PUE Academy and Microsoft",
-"sept 2025": "Sep 2025",
-"Elements of AI · Universidad de Helsinki": "Elements of AI · University of Helsinki",
-"jul 2024": "Jul 2024",
-"nov 2021": "Nov 2021",
-"jul 2021": "Jul 2021",
-"Competencias": "Skills",
-"4 áreas": "4 areas",
-"ERP y procesos": "ERP and processes",
-"Odoo (MRP, inventario, compras, ventas, calidad)": "Odoo (MRP, inventory, purchasing, sales, quality)",
-"Análisis de procesos": "Process analysis",
-"Migración de datos": "Data migration",
-"Formación a usuarios": "User training",
-"IA aplicada": "Applied AI",
-"Agentes": "Agents",
-"Desarrollo y despliegue": "Development and deployment",
-"Ingeniería": "Engineering",
-"Idiomas y voluntariado": "Languages and volunteering",
-"Español": "Spanish",
-"Nativo": "Native",
-"Inglés": "English",
-"Francés": "French",
-"Voluntariado": "Volunteering",
-"Campamento urbano socioeducativo con menores · Fundación FADE": "Socio-educational day camp for children · Fundación FADE",
-"Recogida de alimentos, campaña de Navidad · Cáritas": "Christmas food drive · Cáritas",
-"Victoria Carbonell Sánchez · CV interactivo": "Victoria Carbonell Sánchez · Interactive CV",
-"Rev. 11 · noviembre 2026": "Rev. 11 · November 2026",
-"API REST": "REST API"
-};
-  var ATTR={"Hoy: calorías restantes, macros del día y comidas por franja": "Today: calories left, today’s macros and meals by slot", "Captura de NutriApp en el móvil. Hoy: calorías restantes, macros del día y comidas por franja": "NutriApp screenshot on a phone. Today: calories left, today’s macros and meals by slot", "Escanear: análisis de la foto de un plato con IA y lector de códigos de barras": "Scan: AI analysis of a meal photo and barcode scanner", "Captura de NutriApp en el móvil. Escanear: análisis de la foto de un plato con IA y lector de códigos de barras": "NutriApp screenshot on a phone. Scan: AI analysis of a meal photo and barcode scanner", "Alimentos: base de datos agrupada por categorías": "Foods: food database grouped by category", "Captura de NutriApp en el móvil. Alimentos: base de datos agrupada por categorías": "NutriApp screenshot on a phone. Foods: food database grouped by category", "Recetas propias con kcal y macros por ración": "Own recipes with kcal and macros per serving", "Captura de NutriApp en el móvil. Recetas propias con kcal y macros por ración": "NutriApp screenshot on a phone. Own recipes with kcal and macros per serving", "Calendario: cumplimiento diario del objetivo por colores": "Calendar: daily adherence to the goal, colour-coded", "Captura de NutriApp en el móvil. Calendario: cumplimiento diario del objetivo por colores": "NutriApp screenshot on a phone. Calendar: daily adherence to the goal, colour-coded", "Estadísticas: calorías de la semana y reparto de macros": "Statistics: calories for the week and macro split", "Captura de NutriApp en el móvil. Estadísticas: calorías de la semana y reparto de macros": "NutriApp screenshot on a phone. Statistics: calories for the week and macro split", "Progreso: evolución del peso": "Progress: weight over time", "Captura de NutriApp en el móvil. Progreso: evolución del peso": "NutriApp screenshot on a phone. Progress: weight over time", "Perfil: datos personales y objetivo calculado con Harris-Benedict": "Profile: personal data and goal calculated with Harris-Benedict", "Captura de NutriApp en el móvil. Perfil: datos personales y objetivo calculado con Harris-Benedict": "NutriApp screenshot on a phone. Profile: personal data and goal calculated with Harris-Benedict", "Dashboard completo: recepciones, entregas, stock, puntualidad y próximas llegadas": "Full dashboard: receipts, deliveries, stock, on-time rate and upcoming arrivals", "Dashboard logístico de Odoo con tarjetas de recepciones, entregas, stock, puntualidad y próximas llegadas": "Odoo logistics dashboard with receipts, deliveries, stock, on-time and upcoming arrivals cards", "Al pulsar una cifra se abren exactamente los albaranes que la forman": "Clicking a figure opens exactly the transfers behind it", "Lista de albaranes retrasados que se abre al pulsar una cifra del dashboard": "List of late transfers that opens when a dashboard figure is clicked", "Formulario de inspección con sesión iniciada": "Inspection form with an active session", "Acceso con autenticación por token JWT": "Login with JWT token authentication", "Montaje: cámara industrial IDS sobre panel de iluminación a contraluz": "Setup: IDS industrial camera over a backlight panel", "Montaje de la cámara industrial sobre el panel de luz": "Industrial camera set up over the light panel", "Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas": "Parts to classify: screws, nuts, washers, Allen keys, a hook and plates", "Piezas mecánicas usadas en las pruebas": "Mechanical parts used in the tests", "Contornos detectados sobre la imagen binarizada": "Contours detected on the binarised image", "Contornos de tornillos detectados en verde sobre la imagen binarizada": "Screw contours detected in green on the binarised image", "Identificación en tiempo real: arandela y placa de unión en L": "Real-time identification: washer and L-shaped joining plate", "Arandela y placa de unión en forma de L etiquetadas en el vídeo en directo": "Washer and L-shaped joining plate labelled in the live video", "Varias piezas a la vez: gancho, tuerca y dos tornillos": "Several parts at once: hook, nut and two screws", "Gancho, tuerca y dos tornillos etiquetados en el vídeo en directo": "Hook, nut and two screws labelled in the live video", "Placa de unión recta, tuerca y llave Allen": "Straight joining plate, nut and Allen key", "Placa de unión recta, tuerca y llave Allen etiquetadas en el vídeo en directo": "Straight joining plate, nut and Allen key labelled in the live video", "Infografía publicada en LinkedIn con las tres pruebas": "Infographic posted on LinkedIn with the three tests (in Spanish)", "Infografía del experimento: preguntas y respuestas de los modelos base, instruct y de razonamiento": "Experiment infographic: prompts and answers from the base, instruct and reasoning models", "Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL": "Architecture: Streamlit frontend, Flask backend with REST API and MySQL", "Formulario de inspección de la aplicación LEMAR": "Inspection form of the LEMAR app", "Pantalla de inicio de sesión de la aplicación": "App login screen", "Diagrama de arquitectura de la aplicación": "App architecture diagram", "Datos principales": "Key details", "Foto de Victoria Carbonell Sánchez": "Photo of Victoria Carbonell Sánchez", "Foto anterior": "Previous photo", "Foto siguiente": "Next photo"};
-  var UI={es:{expand:'Desplegar todo',collapse:'Contraer todo',close:'Cerrar',title:'Victoria Carbonell Sánchez · CV'},
-          en:{expand:'Expand all',collapse:'Collapse all',close:'Close',title:'Victoria Carbonell Sánchez · CV'}};
-  var SEL='main h2, main h3, main h4, main p, main li:not(.op), main .op strong, main .op .when, main .label, main .dates, main .org, main .cell-val, main .tag, main .cert span, main .lang span, main footer span, main .contact-row a';
-  var lang='es';
-  function T(k){return UI[lang][k];}
-  function setLang(l){
-    lang=l;
-    document.querySelectorAll(SEL).forEach(function(e){
-      if(e.dataset.es===undefined){var h=e.innerHTML.trim(); if(!(h in EN)) return; e.dataset.es=h;}
-      e.innerHTML = l==='en' ? EN[e.dataset.es] : e.dataset.es;
-    });
-    [['data-cap','.gallery button'],['alt','.gallery img, .portrait'],['aria-label','header.cajetin, .g-thumb, .g-nav']].forEach(function(a){
-      document.querySelectorAll(a[1]).forEach(function(e){
-        var k='es'+a[0].replace(/-/g,''); if(e.dataset[k]===undefined) e.dataset[k]=e.getAttribute(a[0]);
-        var es=e.dataset[k]; e.setAttribute(a[0], l==='en' && ATTR[es] ? ATTR[es] : es);
-      });
-    });
-    var ds=[].slice.call(document.querySelectorAll('details'));
-    all.textContent=T(ds.some(function(d){return !d.open;})?'expand':'collapse');
-    galleryUpdates.forEach(function(f){f();});
-    document.getElementById('viewer-close').textContent=T('close');
-    var dl=document.getElementById('cv-download');
-    if(dl){ var en=(l==='en'); dl.setAttribute('href', en?'cv-victoria-carbonell-en.pdf':'cv-victoria-carbonell.pdf'); dl.setAttribute('download', en?'CV_Victoria_Carbonell_EN.pdf':'CV_Victoria_Carbonell.pdf'); }
-    document.documentElement.lang=l;
-    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
-    try{localStorage.setItem('cv-lang',l);}catch(e){}
-  }
-  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
-  var start='es', q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='es'){start=q;}
-  else{ var saved=null; try{saved=localStorage.getItem('cv-lang');}catch(e){}
-    if(saved==='en'||saved==='es'){start=saved;} else if(!/^es\b/i.test(navigator.language||'es')){start='en';} }
-  if(start==='en') setLang('en');
-})();
-</script>
-
-<script>
+/* Analytics (GoatCounter): CV downloads, language changes, project cards and outbound links. */
 (function(){
   function gc(path){ try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:path, event:true}); }catch(e){} }
   function slug(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50); }
   document.addEventListener('click', function(e){
-    var a=e.target.closest('a, summary, .lang-switch button');
+    var a=e.target.closest('a, .lang-switch button');
     if(!a) return;
-    if(a.id==='cv-download'){ gc('descarga-cv-'+(document.documentElement.lang==='en'?'en':'es')); return; }
-    if(a.classList.contains('op-link')){ gc('ruta-'+a.getAttribute('href').slice(1)); return; }
+    if(a.dataset.gc){ gc(a.dataset.gc); return; }
     if(a.matches('.lang-switch button')){ gc('idioma-'+a.dataset.lang); return; }
-    if(a.tagName==='SUMMARY'){
-      var d=a.parentElement; if(d.open) return;
-      var h=a.querySelector('h2,h3'); gc((d.classList.contains('sec')?'seccion-':'abre-')+(d.id||slug(h&&h.textContent)));
-      return;
-    }
-    if(a.tagName==='A' && a.hostname && a.hostname!==location.hostname){ gc('enlace-'+slug(a.hostname+a.pathname)); }
+    if(a.classList.contains('card')){ gc('abre-'+slug(a.getAttribute('href'))); return; }
+    if(a.hostname && a.hostname!==location.hostname){ gc('enlace-'+slug(a.hostname+a.pathname)); }
   });
 })();
 </script>
