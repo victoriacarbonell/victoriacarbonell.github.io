@@ -25,6 +25,46 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
 <link rel="stylesheet" href="../assets/fx.css">
+<style>
+/* Claude + MCP demo: a chat that shows the question, the MCP tool call, the server's response and the answer. */
+.mcpd{border:1px solid var(--line); background:var(--paper); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px}
+.mcpd-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); background:var(--sheet)}
+.mcpd-tabs{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden}
+.mcpd-tabs button{font:500 .74rem var(--mono); letter-spacing:.06em; padding:6px 12px; border:0; background:none; color:var(--muted); cursor:pointer}
+.mcpd-tabs button + button{border-left:1px solid var(--line)}
+.mcpd-tabs button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+.mcpd-replay{font:500 .72rem var(--mono); letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--line); background:var(--sheet); color:var(--ink); padding:6px 10px; border-radius:3px; cursor:pointer}
+.mcpd-replay:hover, .mcpd-tabs button:hover{border-color:var(--ink); color:var(--ink)}
+.mcpd-tabs button[aria-pressed="true"]:hover{color:var(--on-ink)}
+.mcpd-steps{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; border-bottom:1px dashed var(--line); background:var(--sheet); font:500 .68rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.mcpd-steps i{flex:1 1 16px; min-width:16px; height:1px; background:var(--line)}
+.mcpd-steps span.on{color:var(--ink)}
+.mcpd-steps span.on::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:6px; vertical-align:1px}
+.mcpd-log{display:grid; gap:12px; padding:16px 14px 18px; min-height:430px; align-content:start}
+.msg{max-width:min(560px, 92%); animation:msg-in .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes msg-in{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.msg .who{display:block; font:500 .66rem var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+.msg.user{justify-self:end; text-align:left}
+.msg.user .bub{background:var(--ink); color:var(--on-ink); border-radius:10px 10px 2px 10px; padding:9px 13px}
+.msg.ai .bub{background:var(--sheet); border:1px solid var(--line); border-radius:10px 10px 10px 2px; padding:10px 13px}
+.msg.ai .bub ul{margin:6px 0 0; padding-left:1.1em}
+.msg.ai .bub li::marker{color:var(--accent)}
+.tool{justify-self:start; width:min(620px, 100%); border:1px solid var(--line); background:var(--sheet); border-left:3px solid var(--accent); animation:msg-in .35s cubic-bezier(.2,.8,.2,1) both}
+.tool .hd{display:flex; justify-content:space-between; gap:10px; padding:7px 11px; border-bottom:1px dashed var(--line); font:500 .68rem var(--mono); letter-spacing:.06em; color:var(--muted)}
+.tool .hd b{color:var(--ink); font-weight:500}
+.tool pre{margin:0; padding:9px 11px; font:.74rem/1.55 var(--mono); color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere}
+.tool pre .k{color:var(--muted)}
+.tool pre .s{color:var(--ink)}
+.tool.wait .hd b::after{content:" ···"; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typing{display:inline-flex; gap:4px; padding:12px 14px; background:var(--sheet); border:1px solid var(--line); border-radius:10px 10px 10px 2px; justify-self:start}
+.typing i{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3; transform:none}30%{opacity:1; transform:translateY(-3px)}}
+.mcpd-note{margin:8px 0 0}
+@media (max-width:760px){ .mcpd-log{min-height:520px} .mcpd-steps > i, .mcpd-steps > span:not(.on){display:none} }
+@media (prefers-reduced-motion:reduce){ .msg, .tool{animation:none} .typing i, .tool.wait .hd b::after{animation:none} }
+</style>
 </head>
 <body>
 
@@ -64,6 +104,26 @@
     </div>
     <figcaption class="caption"><span lang="es">Cada conector es un servidor MCP independiente. El asistente decide qué herramienta usar a partir de una pregunta en lenguaje natural.</span><span lang="en">Each connector is an independent MCP server. The assistant picks the right tool from a question in plain language.</span></figcaption>
   </figure>
+
+  <section class="panel" aria-labelledby="demo-h">
+    <div class="panel-head"><h2 id="demo-h"><span lang="es">Así funciona</span><span lang="en">How it works</span></h2><span class="label"><span lang="es">Demostración · datos de ejemplo</span><span lang="en">Demo · example data</span></span></div>
+    <div class="mcpd" id="mcpd">
+      <div class="mcpd-bar">
+        <div class="mcpd-tabs" role="group" aria-label="Elegir conector" data-label-en="Choose a connector">
+          <button type="button" data-s="garmin" aria-pressed="true">Garmin</button><button type="button" data-s="mendeley" aria-pressed="false">Mendeley</button>
+        </div>
+        <button type="button" class="mcpd-replay" id="mcpd-replay"><span lang="es">Repetir</span><span lang="en">Replay</span></button>
+      </div>
+      <div class="mcpd-steps" aria-hidden="true">
+        <span data-k="0"><span lang="es">Pregunta</span><span lang="en">Question</span></span><i></i>
+        <span data-k="1"><span lang="es">Herramienta MCP</span><span lang="en">MCP tool</span></span><i></i>
+        <span data-k="2"><span lang="es">Respuesta del servidor</span><span lang="en">Server response</span></span><i></i>
+        <span data-k="3"><span lang="es">Respuesta de Claude</span><span lang="en">Claude’s answer</span></span>
+      </div>
+      <div class="mcpd-log" id="mcpd-log" aria-live="polite"></div>
+    </div>
+    <p class="caption mcpd-note"><span lang="es">Simulación con datos inventados para ilustrar el flujo. Las herramientas y el formato de respuesta son los de los conectores reales.</span><span lang="en">A simulation with made-up data to show the flow. The tools and the response format are those of the real connectors.</span></p>
+  </section>
 
   <section class="panel" aria-labelledby="resumen">
     <div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
@@ -163,6 +223,92 @@
 
 <script src="../assets/project.js"></script>
 <script src="../assets/fx.js"></script>
+<script>
+/* Claude + MCP demo. Every scenario is a list of steps; each step appears after the previous one, as in a real conversation. */
+(function(){
+  var log=document.getElementById('mcpd-log'); if(!log) return;
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN=function(){ return document.documentElement.lang==='en'; };
+  function json(o, ind){                     // pretty JSON with muted keys; short objects stay on one line
+    ind=ind||''; var pad=ind+'  ';
+    if(o==='__MORE__') return '<span class="s">"'+(EN()?'… 5 more days':'… 5 días más')+'"</span>';
+    if(o && typeof o==='object'){
+      var flat=JSON.stringify(o);
+      if(flat.length<=46 && flat.indexOf('__MORE__')<0){
+        if(Array.isArray(o)) return '['+o.map(function(v){ return json(v); }).join(', ')+']';
+        return '{'+Object.keys(o).map(function(k){ return '<span class="k">"'+k+'":</span> '+json(o[k]); }).join(', ')+'}';
+      }
+      if(Array.isArray(o)) return o.length? '[\n'+o.map(function(v){ return pad+json(v,pad); }).join(',\n')+'\n'+ind+']' : '[]';
+      return '{\n'+Object.keys(o).map(function(k){ return pad+'<span class="k">"'+k+'":</span> '+json(o[k],pad); }).join(',\n')+'\n'+ind+'}';
+    }
+    return '<span class="s">'+JSON.stringify(o)+'</span>';
+  }
+  var S={
+    garmin:[
+      {t:'user', es:'¿Qué tal he dormido esta semana?', en:'How have I slept this week?'},
+      {t:'call', name:'get_health_range', server:'garmin-mcp-connector', args:{start_date:'2026-11-23', end_date:'2026-11-29', metrics:['sleep']}},
+      {t:'result', name:'get_health_range', body:{source:'Garmin Connect Personal API', garmin_data:{sleep:[
+          {calendarDate:'2026-11-23', sleepTimeSeconds:26100, sleepScores:{overall:{value:82}}},
+          {calendarDate:'2026-11-24', sleepTimeSeconds:24300, sleepScores:{overall:{value:76}}},
+          '__MORE__']}, own_calculations:null, warnings:[]}},
+      {t:'ai', es:'Has dormido una media de <b>7 horas</b> por noche, con una puntuación de sueño media de <b>78</b>.<ul><li>La mejor noche fue la del martes 25 (7,5 h, puntuación 85).</li><li>La peor, la del miércoles 26 (5,5 h, puntuación 58).</li></ul>¿Quieres que lo compare con la semana anterior?',
+               en:'You slept an average of <b>7 hours</b> a night, with an average sleep score of <b>78</b>.<ul><li>Your best night was Tuesday the 25th (7.5 h, score 85).</li><li>Your worst was Wednesday the 26th (5.5 h, score 58).</li></ul>Shall I compare it with the previous week?'}
+    ],
+    mendeley:[
+      {t:'user', es:'Añade 10.1038/nature14539 a mi Mendeley, en una carpeta «Deep learning».', en:'Add 10.1038/nature14539 to my Mendeley, in a folder called “Deep learning”.'},
+      {t:'call', name:'create_folder', server:'mendeley-mcp-connector', args:{name:'Deep learning'}},
+      {t:'result', name:'create_folder', body:{status:'created', folder:{id:'f3a9…', name:'Deep learning'}}},
+      {t:'call', name:'add_document_by_doi', server:'mendeley-mcp-connector', args:{doi:'10.1038/nature14539', folder_id:'f3a9…'}},
+      {t:'result', name:'add_document_by_doi', body:{status:'added', document:{id:'7c21…', title:'Deep learning', type:'journal', authors:['LeCun, Yann','Bengio, Yoshua','Hinton, Geoffrey'], year:2015, source:'Nature', doi:'10.1038/nature14539'}}},
+      {t:'ai', es:'Hecho: he creado la carpeta <b>Deep learning</b> y he añadido <i>Deep learning</i> (LeCun, Bengio y Hinton, 2015). No estaba repetido en tu biblioteca.',
+               en:'Done: I created the <b>Deep learning</b> folder and added <i>Deep learning</i> (LeCun, Bengio and Hinton, 2015). It was not already in your library.'}
+    ]
+  };
+  var steps=[].slice.call(document.querySelectorAll('.mcpd-steps > span')), current='garmin', run=0;
+  function mark(k){ steps.forEach(function(e){ e.classList.toggle('on', +e.dataset.k===k); }); }
+  function el(html, cls){ var d=document.createElement('div'); d.className=cls; d.innerHTML=html; return d; }
+  function render(step){
+    var en=EN();
+    if(step.t==='user'){ mark(0); return el('<span class="who">'+(en?'You':'Tú')+'</span><div class="bub">'+(en?step.en:step.es)+'</div>','msg user'); }
+    if(step.t==='call'){ mark(1); return el('<div class="hd"><span>'+(en?'Claude calls':'Claude llama a')+' <b>'+step.name+'</b></span><span>'+step.server+'</span></div><pre>'+json(step.args)+'</pre>','tool wait'); }
+    if(step.t==='result'){ mark(2); return el('<div class="hd"><span>'+(en?'Response from':'Respuesta de')+' <b>'+step.name+'</b></span><span>200 OK</span></div><pre>'+json(step.body)+'</pre>','tool'); }
+    mark(3); return el('<span class="who">Claude</span><div class="bub">'+(en?step.en:step.es)+'</div>','msg ai');
+  }
+  function play(name){
+    current=name; var my=++run; log.innerHTML='';
+    var list=S[name];
+    if(reduce){ list.forEach(function(st){ var n=render(st); n.classList.remove('wait'); log.appendChild(n); }); mark(3); return; }
+    var i=0;
+    (function next(){
+      if(my!==run || i>=list.length) return;
+      var st=list[i++], delay = st.t==='user'?700 : st.t==='call'?900 : st.t==='result'?1100 : 1300;
+      var waitEl=null;
+      if(st.t==='ai'){ waitEl=el('<i></i><i></i><i></i>','typing'); log.appendChild(waitEl); }
+      setTimeout(function(){
+        if(my!==run) return;
+        if(waitEl) waitEl.remove();
+        var prev=log.querySelector('.tool.wait'); if(prev && st.t==='result') prev.classList.remove('wait');
+        log.appendChild(render(st)); next();
+      }, delay);
+    })();
+  }
+  [].forEach.call(document.querySelectorAll('.mcpd-tabs button'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.mcpd-tabs button'),function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+      play(b.dataset.s);
+    });
+  });
+  document.getElementById('mcpd-replay').addEventListener('click',function(){ play(current); });
+  [].forEach.call(document.querySelectorAll('.lang-switch button'),function(b){ b.addEventListener('click',function(){ setTimeout(function(){ play(current); },0); }); });
+  // Start when the demo comes into view, so the visitor sees it from the first message.
+  if('IntersectionObserver' in window && !reduce){
+    var started=false, io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !started){ started=true; io.disconnect(); play(current); } }); },{threshold:.35});
+    io.observe(document.getElementById('mcpd'));
+    // until then, show the finished conversation so the page is complete at rest
+    S[current].forEach(function(st){ var n=render(st); n.classList.remove('wait'); n.style.animation='none'; log.appendChild(n); }); mark(3);
+  } else play(current);
+})();
+</script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
