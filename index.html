@@ -66,7 +66,7 @@ h2{font-family:var(--display); font-weight:700; font-size:1.25rem; letter-spacin
 h1{font-family:var(--display); font-weight:700; font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.02; margin:6px 0 14px; letter-spacing:-.02em; text-wrap:balance}
 .thesis{font-family:var(--display); font-size:clamp(1.1rem,2.3vw,1.35rem); line-height:1.45; max-width:62ch; margin:0}
 .thesis em{font-style:normal; font-weight:700; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
-.c-meta{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
+.c-meta{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
 .c-meta > div{padding:14px 18px; border-right:1px solid var(--line)}
 .c-meta > div:last-child{border-right:0}
 .c-val{margin-top:4px; font-weight:500}
@@ -108,7 +108,7 @@ a.card{text-decoration:none; color:inherit}
 .card.feat .ref{grid-column:1 / -1}
 .card.feat .fig{aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line)}
 .card.feat h3{font-size:1.5rem}
-.badge{align-self:flex-start; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--accent); color:var(--ink); background:var(--accent-soft); padding:2px 7px; border-radius:3px}
+.badge{align-self:flex-start; font-family:var(--mono); font-size:.72rem; letter-spacing:.02em; border:1px solid var(--accent); color:var(--ink); background:var(--accent-soft); padding:2px 7px; border-radius:3px}
 
 /* Drawn figures for projects without screenshots */
 .diagram{width:100%; height:100%; display:block}
@@ -165,6 +165,7 @@ footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; col
   .c-meta{grid-template-columns:1fr 1fr}
   .c-meta > div{border-bottom:1px solid var(--line)}
   .c-meta > div:nth-child(2n){border-right:0}
+  .c-meta > div:last-child:nth-child(odd){grid-column:1 / -1}
   .c-cta{border-left:0}
   .grid{grid-template-columns:1fr}
   .card.feat{grid-template-columns:1fr}
@@ -198,7 +199,6 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
     <div class="c-meta">
       <div><span class="label"><span lang="es">Puesto actual</span><span lang="en">Current role</span></span><div class="c-val"><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span><small>Odoo Silver Partner</small></div></div>
       <div><span class="label"><span lang="es">Formación</span><span lang="en">Education</span></span><div class="c-val"><span lang="es">Máster en Ingeniería Industrial</span><span lang="en">Master’s in Industrial Engineering</span><small><span lang="es">UPCT · en curso</span><span lang="en">UPCT · in progress</span></small></div></div>
-      <div><span class="label"><span lang="es">Ubicación</span><span lang="en">Location</span></span><div class="c-val"><span lang="es">Murcia · Cartagena</span><span lang="en">Murcia · Cartagena, Spain</span><small><span lang="es">Presencial o híbrido</span><span lang="en">On-site or hybrid</span></small></div></div>
       <div><span class="label"><span lang="es">Idiomas</span><span lang="en">Languages</span></span><div class="c-val"><span lang="es"><span class="nw">Inglés C2 ·</span> <span class="nw">Francés B1</span></span><span lang="en"><span class="nw">English C2 ·</span> <span class="nw">French B1</span></span><small>Cambridge CPE · DELF</small></div></div>
     </div>
     <div class="c-cta">
