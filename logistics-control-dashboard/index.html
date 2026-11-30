@@ -98,6 +98,23 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3re
 .demo video{display:block; width:100%; height:auto; background:#1b1a24; box-shadow:0 0 0 1px var(--line)}
 .demo figcaption{margin-top:8px}
 
+/* Scroll-driven presentation video (desktop): the video stays in view and the scroll moves it frame by frame. */
+.scrolly.on{height:330vh; position:relative}
+.scrolly.on .demo{position:sticky; top:16px}
+.scrolly.on .demo video{max-height:calc(100vh - 170px); width:auto; max-width:100%; margin:0 auto}
+.chapters{margin-top:12px}
+.rail{position:relative; height:2px; background:var(--line)}
+.rail b{position:absolute; left:0; top:0; bottom:0; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--p,0))}
+.ticks{display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); margin-top:-6px}
+.ticks button{display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:0 4px 0 0; border:0; background:none; color:var(--muted); font:500 .68rem var(--mono); letter-spacing:.04em; cursor:pointer; text-align:left}
+.ticks button i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--line); background:var(--sheet); transition:border-color .2s, background .2s}
+.ticks button.done i{border-color:var(--accent); background:var(--accent)}
+.ticks button.now{color:var(--ink)}
+.ticks button.now i{border-color:var(--accent); background:var(--sheet); box-shadow:0 0 0 3px var(--accent-soft)}
+.ticks button:hover{color:var(--ink)}
+.scrub-meta{display:flex; justify-content:space-between; gap:12px; margin-top:10px; font-size:.8rem; color:var(--muted)}
+@media (prefers-reduced-motion:reduce){ .ticks button i{transition:none} }
+
 /* Sections */
 section.panel{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
 .panel-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 14px}
@@ -251,11 +268,18 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     </div>
   </header>
 
+  <div class="scrolly" id="scrolly">
   <figure class="demo">
     <!-- Plays muted on a loop while it is on screen. With "reduce motion" it stays on the poster until the visitor presses play. -->
     <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
+    <div class="chapters" id="chapters" hidden>
+      <div class="rail"><b id="rail-fill"></b></div>
+      <div class="ticks"><button type="button" data-t="0"><i></i><span lang="es">El problema</span><span lang="en">The problem</span></button><button type="button" data-t="3.5"><i></i><span lang="es">Una pantalla</span><span lang="en">One screen</span></button><button type="button" data-t="7"><i></i><span lang="es">Lo urgente</span><span lang="en">What needs action</span></button><button type="button" data-t="10.5"><i></i><span lang="es">Desglose</span><span lang="en">Drill-down</span></button><button type="button" data-t="15"><i></i><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></button><button type="button" data-t="18.7"><i></i><span lang="es">Stock</span><span lang="en">Stock</span></button><button type="button" data-t="22"><i></i><span lang="es">Excel</span><span lang="en">Excel</span></button><button type="button" data-t="26.5"><i></i><span lang="es">Móvil</span><span lang="en">Mobile</span></button><button type="button" data-t="31"><i></i><span lang="es">App Store</span><span lang="en">App Store</span></button></div>
+      <div class="scrub-meta"><span><span lang="es">Desplázate para avanzar el vídeo</span><span lang="en">Scroll to move through the video</span></span><span class="mono" id="scrub-time">0:00 / 0:36</span></div>
+    </div>
     <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
   </figure>
+  </div>
 
   <section class="panel" aria-labelledby="que-muestra">
     <div class="panel-head"><h2 id="que-muestra"><span lang="es">Qué muestra</span><span lang="en">What it shows</span></h2><span class="label"><span lang="es">Una pantalla, todo el almacén</span><span lang="en">One screen, the whole warehouse</span></span></div>
@@ -446,12 +470,52 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   var store=document.getElementById('appstore-link');
   store.addEventListener('click',function(e){ if(store.getAttribute('aria-disabled')==='true') e.preventDefault(); });
 
-  /* Demo video: autoplay (muted) only while visible, and never when the visitor prefers reduced motion. */
+  /* Demo video. On desktop it follows the scroll frame by frame (a version with frequent keyframes, so seeking is smooth);
+     on phones, tablets and with "reduce motion" it is the normal muted video that plays while visible. */
   var vid=document.getElementById('demo-video'), still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(vid && !still && 'IntersectionObserver' in window){
+  var scrolly=document.getElementById('scrolly'), chap=document.getElementById('chapters');
+  var scrub = vid && !still && window.matchMedia && matchMedia('(min-width: 901px)').matches;
+  function autoplay(){
+    if(!vid || still || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(es){ es.forEach(function(e){
       if(e.isIntersecting){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); } else vid.pause();
     }); },{threshold:.4}).observe(vid);
+  }
+  if(!scrub){ autoplay(); }
+  else {
+    var normalSrc=vid.getAttribute('src');
+    vid.removeAttribute('controls'); vid.loop=false; vid.preload='auto';
+    vid.src='../img/logistics-dashboard/demo-scrub.mp4';
+    scrolly.classList.add('on'); chap.hidden=false;
+    var ticks=[].slice.call(chap.querySelectorAll('button')), fill=document.getElementById('rail-fill'), timeEl=document.getElementById('scrub-time');
+    var dur=36, target=0, ready=false;
+    function fmt(t){ t=Math.max(0,Math.round(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+    function range(){ var r=scrolly.getBoundingClientRect(); return {top:scrollY+r.top, len:Math.max(1, scrolly.offsetHeight-innerHeight*0.85)}; }
+    function progress(){ var g=range(); return Math.max(0, Math.min(1, (scrollY-g.top+innerHeight*0.12)/g.len)); }
+    function paint(p){
+      fill.style.setProperty('--p', p.toFixed(4));
+      var t=p*dur; timeEl.textContent=fmt(t)+' / '+fmt(dur);
+      ticks.forEach(function(b,i){
+        var a=+b.dataset.t, z=i<ticks.length-1 ? +ticks[i+1].dataset.t : dur+1;
+        b.classList.toggle('done', t>=z); b.classList.toggle('now', t>=a && t<z);
+      });
+    }
+    vid.addEventListener('loadedmetadata',function(){ if(vid.duration && isFinite(vid.duration)) dur=vid.duration; ready=true; paint(progress()); });
+    vid.addEventListener('error',function(){   // fall back to the normal video if the scroll version cannot load
+      scrolly.classList.remove('on'); chap.hidden=true; vid.src=normalSrc; vid.setAttribute('controls',''); vid.loop=true; autoplay();
+    }, {once:true});
+    (function loop(){
+      if(scrolly.classList.contains('on')){
+        var p=progress(); target=p*Math.max(0, dur-0.05); paint(p);
+        if(ready && !vid.seeking && Math.abs(vid.currentTime-target)>0.03){
+          vid.currentTime = vid.currentTime + (target-vid.currentTime)*0.35;
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+    ticks.forEach(function(b){ b.addEventListener('click',function(){
+      var g=range(); scrollTo({top:g.top-innerHeight*0.12+(+b.dataset.t/dur)*g.len+2, behavior:'smooth'});
+    }); });
   }
 
   /* Screenshot viewer */
