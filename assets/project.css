@@ -107,7 +107,7 @@ ul.list li::marker{color:var(--accent)}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
 .tag{font-family:var(--mono); font-size:.72rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
 .links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px}
-.links a{font-family:var(--mono); font-size:.8rem}
+.links a{font-family:var(--mono); font-size:.8rem; white-space:nowrap}
 
 /* Screenshot grids: each image opens large in the viewer */
 .shots{display:grid; grid-template-columns:repeat(var(--cols,3), minmax(0,1fr)); gap:16px; margin:4px 0 6px}
@@ -161,6 +161,12 @@ dialog{border:1px solid var(--line); padding:0; max-width:min(94vw, 1400px); bac
 dialog::backdrop{background:rgba(8,15,26,.7)}
 dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:auto}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
+dialog .v-stage{position:relative; touch-action:pan-y}
+.v-nav{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0}
+.v-nav:hover{border-color:var(--ink)}
+.v-nav.prev{left:10px} .v-nav.next{right:10px}
+.v-nav[hidden]{display:none}
+.v-count{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-left:auto}
 html.viewer-open{overflow:hidden; padding-right:var(--sbw,0px)}
 dialog{overscroll-behavior:contain}
 .btn{font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:6px 10px; cursor:pointer; border-radius:3px}
@@ -177,6 +183,8 @@ dialog{overscroll-behavior:contain}
   .status{grid-template-columns:1fr; gap:2px}
   .pager{grid-template-columns:1fr; gap:10px}
   .shots{--cols:2 !important}
+  .shots.duo{--cols:1 !important}
+  .tree{font-size:.74rem; padding:16px}
   .tests{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
   .facts dt{border-bottom:0; padding-bottom:0}
