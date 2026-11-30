@@ -167,6 +167,9 @@ footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; col
 
 dialog{border:1px solid var(--line); padding:0; max-width:min(94vw, 1400px); background:var(--sheet); color:var(--ink)}
 dialog::backdrop{background:rgba(8,15,26,.7)}
+/* While the image viewer is open, the page behind it does not scroll. */
+html.viewer-open{overflow:hidden; padding-right:var(--sbw,0px)}
+dialog{overscroll-behavior:contain}
 dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:auto}
 dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
 /* Viewer: previous/next over the enlarged image (same look as the CV gallery arrows) */
@@ -464,7 +467,9 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   zooms.forEach(function(b,n){
     b.addEventListener('click',function(){
       vShow(n);
-      if(dlg.showModal) dlg.showModal(); else window.open(img.src,'_blank');
+      if(!dlg.showModal){ window.open(img.src,'_blank'); return; }
+      var r=document.documentElement; r.style.setProperty('--sbw',(innerWidth-r.clientWidth)+'px');
+      dlg.showModal(); r.classList.add('viewer-open');
     });
   });
   vPrev.hidden=vNext.hidden=zooms.length<2;
@@ -481,6 +486,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vShow(vIdx+(dx<0?1:-1));
   },{passive:true});
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ document.documentElement.classList.remove('viewer-open'); });
 })();
 </script>
 
