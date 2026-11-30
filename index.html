@@ -288,7 +288,8 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
 .stage{position:relative; height:clamp(420px, 48vw, 540px); cursor:grab; touch-action:pan-y}
 .stage:active{cursor:grabbing}
 .stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
-.hint{position:absolute; left:18px; bottom:14px; font:500 .7rem var(--mono); letter-spacing:.08em; color:var(--muted); display:flex; gap:14px; align-items:center}
+.hint{position:absolute; left:18px; right:18px; bottom:14px; font:500 .7rem var(--mono); letter-spacing:.08em; color:var(--muted); display:flex; gap:14px; align-items:center}
+.hint button{flex:none}
 .hint button{font:500 .7rem var(--mono); letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--sheet); color:var(--ink); padding:5px 10px; border-radius:3px; cursor:pointer}
 .hint button:hover{border-color:var(--ink)}
 .parts{display:none; list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
