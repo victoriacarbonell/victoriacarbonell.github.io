@@ -35,6 +35,7 @@
   --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3;
   --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08); --grid-hot:rgba(232,76,136,.22);
   --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --accent-glow:rgba(232,76,136,.16); --chip:#F0F1F4; --on-ink:#F5F6F8;
+  --face:#FFFFFF; --face-top:#F3F4F7; --hidden:rgba(27,36,51,.28);
   --shadow:0 18px 40px -24px rgba(27,36,51,.35);
   --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --body:"Inter","Segoe UI",system-ui,sans-serif;
@@ -43,12 +44,12 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B;
   --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065); --grid-hot:rgba(232,76,136,.32);
-  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433;
+  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433; --face:#1B2433; --face-top:#222C3D; --hidden:rgba(245,246,248,.28);
   --shadow:0 18px 40px -20px rgba(0,0,0,.6); color-scheme:dark } }
 :root[data-theme="dark"]{
   --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B;
   --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065); --grid-hot:rgba(232,76,136,.32);
-  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433;
+  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433; --face:#1B2433; --face-top:#222C3D; --hidden:rgba(245,246,248,.28);
   --shadow:0 18px 40px -20px rgba(0,0,0,.6); color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -279,6 +280,40 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
 .lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
 @media (max-width:380px){ .c-main > .label{letter-spacing:.05em; font-size:.66rem} }
 
+/* ---------- Drawing sheet (lámina): exploded view on top, personal title block below ---------- */
+.lamina{position:relative; background:var(--sheet); border:1.5px solid var(--ink); box-shadow:var(--shadow)}
+.lamina .cajetin{border:0; border-top:1.5px solid var(--ink); box-shadow:none}
+.lamina .trace{z-index:3}
+.sheet-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line)}
+.stage{position:relative; height:clamp(420px, 48vw, 540px); cursor:grab; touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hint{position:absolute; left:18px; bottom:14px; font:500 .7rem var(--mono); letter-spacing:.08em; color:var(--muted); display:flex; gap:14px; align-items:center}
+.hint button{font:500 .7rem var(--mono); letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--sheet); color:var(--ink); padding:5px 10px; border-radius:3px; cursor:pointer}
+.hint button:hover{border-color:var(--ink)}
+.parts{display:none; list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.parts li{display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:start; padding:9px 16px; border-bottom:1px dashed var(--line); cursor:pointer}
+.parts li:last-child{border-bottom:0}
+.parts li b{display:grid; place-items:center; width:24px; height:24px; border:1.2px solid var(--ink); border-radius:50%; font:500 .66rem var(--mono)}
+.parts li strong{display:block; font-family:var(--display); font-size:.98rem; line-height:1.2}
+.parts li span{color:var(--muted); font-size:.84rem}
+.parts li.on b{border-color:var(--accent); color:var(--accent)}
+.parts li.on strong{color:var(--accent)}
+.tblock{display:grid; grid-template-columns:repeat(5, auto) 1fr; border-top:1px solid var(--line); font-family:var(--mono); font-size:.68rem; letter-spacing:.06em}
+.tblock > div{padding:7px 14px; border-right:1px solid var(--line); white-space:nowrap}
+.tblock > div:last-child{border-right:0; text-align:right}
+.tblock b{display:block; font-weight:500; color:var(--ink); font-size:.74rem}
+.tblock span{color:var(--muted); text-transform:uppercase}
+@media (max-width:900px){
+  .parts{display:block}
+}
+@media (max-width:700px){
+  .stage{height:430px}
+  .tblock{grid-template-columns:1fr 1fr}
+  .tblock > div:nth-child(n+3){display:none}
+  .tblock > div:nth-child(2){border-right:0; text-align:right}
+}
+
 </style>
 </head>
 <body>
@@ -292,8 +327,20 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
     <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </nav>
 
-  <header class="cajetin" aria-label="Datos principales" data-label-en="Key facts">
+  <section class="lamina" aria-label="Plano de conjunto del perfil profesional" data-label-en="Assembly drawing of the professional profile">
     <svg class="trace" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%"/></svg>
+    <div class="sheet-head"><span class="label"><span lang="es">Plano PL-00 · Conjunto · Vista explosionada</span><span lang="en">Drawing PL-00 · Assembly · Exploded view</span></span><span class="label" id="angle">α 38° · β 31°</span></div>
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="hint"><span><span lang="es">Arrastra para girar · desplázate para montar el conjunto</span><span lang="en">Drag to turn · scroll to put the assembly back together</span></span><button type="button" id="replay"><span lang="es">Repetir</span><span lang="en">Replay</span></button></div>
+    </div>
+    <ol class="parts" id="parts" aria-label="Lista de piezas" data-label-en="Parts list">
+      <li data-i="3"><b>04</b><span><span lang="es"><strong>IA aplicada</strong>Claude · skills · agentes</span><span lang="en"><strong>Applied AI</strong>Claude · skills · agents</span></span></li>
+      <li data-i="2"><b>03</b><span><span lang="es"><strong>MCP</strong>Conectores: Odoo · Garmin · Mendeley</span><span lang="en"><strong>MCP</strong>Connectors: Odoo · Garmin · Mendeley</span></span></li>
+      <li data-i="1"><b>02</b><span><span lang="es"><strong>Odoo / ERP</strong>Consultora ERP en Mirandir</span><span lang="en"><strong>Odoo / ERP</strong>ERP consultant at Mirandir</span></span></li>
+      <li data-i="0"><b>01</b><span><span lang="es"><strong>Ingeniería industrial</strong>Grado GITI · Máster en curso · UPCT</span><span lang="en"><strong>Industrial engineering</strong>Bachelor’s degree · Master’s in progress · UPCT</span></span></li>
+    </ol>
+  <header class="cajetin" aria-label="Datos principales" data-label-en="Key facts">
     <div class="c-main">
       <img class="portrait" src="img/foto.jpg" alt="Foto de Victoria Carbonell Sánchez" data-alt-en="Photo of Victoria Carbonell Sánchez" width="480" height="600">
       <span class="label"><span lang="es">Ingeniería industrial · ERP + IA</span><span lang="en">Industrial engineering · ERP + AI</span></span>
@@ -310,6 +357,15 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
       <div class="links"><a class="btn magnet" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn magnet" href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </header>
+    <div class="tblock" aria-hidden="true">
+      <div><span><span lang="es">Plano</span><span lang="en">Drawing</span></span><b>PL-00</b></div>
+      <div><span><span lang="es">Escala</span><span lang="en">Scale</span></span><b>1:1</b></div>
+      <div><span><span lang="es">Unidades</span><span lang="en">Units</span></span><b>mm</b></div>
+      <div><span><span lang="es">Proyección</span><span lang="en">Projection</span></span><b><span lang="es">Axonométrica</span><span lang="en">Axonometric</span></b></div>
+      <div><span>Rev.</span><b>14</b></div>
+      <div><span><span lang="es">Autora</span><span lang="en">Author</span></span><b>V. Carbonell Sánchez</b></div>
+    </div>
+  </section>
 
   <section class="stats" aria-label="En cifras" data-label-en="In numbers"><div class="stat"><b data-count="7">7</b><span lang="es">proyectos publicados</span><span lang="en">published projects</span></div><div class="stat"><b data-count="10">10</b><span lang="es">en el TFG, con Matrícula de Honor</span><span lang="en">on my bachelor’s thesis, with honours</span></div><div class="stat"><b data-count="12">12</b><span lang="es">certificados, 8 de Anthropic Academy</span><span lang="en">certificates, 8 from Anthropic Academy</span></div><div class="stat"><b data-count="2">2</b><span lang="es">idiomas además del español: inglés C2 y francés B1</span><span lang="en">languages besides Spanish: English C2 and French B1</span></div></section>
 
@@ -442,7 +498,7 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
     </div>
   </section>
 
-  <footer><span class="mono">Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span class="mono"><span lang="es">Rev. 13 · noviembre 2026</span><span lang="en">Rev. 13 · November 2026</span></span></footer>
+  <footer><span class="mono">Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span class="mono"><span lang="es">Rev. 14 · noviembre 2026</span><span lang="en">Rev. 14 · November 2026</span></span></footer>
 </main>
 
 <script src="assets/project.js"></script>
@@ -456,7 +512,7 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
 
   /* 1. Load sequence: the title block is traced like a plotter pass, the name decodes, the key phrase is underlined. */
   if(!reduce){
-    var rect=$('.trace rect'), caj=$('.cajetin');
+    var rect=$('.trace rect'), caj=$('.lamina');
     var per=2*(caj.offsetWidth+caj.offsetHeight);
     rect.style.strokeDasharray=per; rect.style.strokeDashoffset=per;
     rect.animate([{strokeDashoffset:per},{strokeDashoffset:0}],{duration:2800,delay:200,easing:'cubic-bezier(.55,0,.25,1)',fill:'both'})
@@ -671,6 +727,230 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
   });
 
   onScroll();
+})();
+
+</script>
+<script>
+/* Exploded view of the profile (drawing PL-00). */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), stage = document.getElementById('stage');
+  var W=0, H=0, DPR=1, mobile=false;
+  function EN(){ return document.documentElement.lang==='en' ? 1 : 0; }
+  function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var C={};
+  function readColors(){ ['--ink','--muted','--line','--face','--face-top','--hidden','--accent','--accent-soft','--sheet'].forEach(function(k){ C[k]=tok(k); }); }
+
+  /* ---- The assembly: four layers, bottom to top ---- */
+  var LAYERS=[
+    {n:'01', title:['Ingeniería industrial','Industrial engineering'], sub:['Grado GITI · Máster en curso · UPCT','Bachelor’s degree · Master’s in progress · UPCT'], w:250, d:250, h:26, kind:'base'},
+    {n:'02', title:['Odoo / ERP','Odoo / ERP'], sub:['Consultora ERP en Mirandir','ERP consultant at Mirandir'], w:226, d:226, h:20, kind:'erp'},
+    {n:'03', title:['MCP','MCP'], sub:['Conectores: Odoo · Garmin · Mendeley','Connectors: Odoo · Garmin · Mendeley'], w:206, d:206, h:10, kind:'mcp'},
+    {n:'04', title:['IA aplicada','Applied AI'], sub:['Claude · skills · agentes','Claude · skills · agents'], w:120, d:120, h:34, kind:'ia'}
+  ];
+  var GAP=70;            // max distance between layers when exploded (mm of the drawing)
+  var explode=0, target=0, yaw=0.66, pitch=0.54, yawT=0.66, pitchT=0.54, scale=1, t0=performance.now(), hover=-1;
+  var labelAlpha=0, loadStart=performance.now();
+
+  /* ---- Projection (orthographic axonometric) ---- */
+  function P(x,y,z){
+    var cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    var x1=x*cy - z*sy, z1=x*sy + z*cy;
+    var y2=y*cp - z1*sp, z2=y*sp + z1*cp;
+    return [W*(mobile?0.47:0.42) + x1*scale, H*(mobile?0.67:0.73) - y2*scale, z2];
+  }
+  function facing(nx,ny,nz){ // is a face with this normal turned towards the viewer?
+    var cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+    var z1=nx*sy + nz*cy; return (ny*sp + z1*cp) > 0.0001;
+  }
+  function poly(pts, fill, stroke, lw, dash){
+    ctx.beginPath(); pts.forEach(function(p,i){ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.closePath();
+    if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+    if(stroke){ ctx.setLineDash(dash||[]); ctx.lineWidth=lw||1; ctx.strokeStyle=stroke; ctx.stroke(); ctx.setLineDash([]); }
+  }
+  function line(a,b,color,lw,dash){ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.setLineDash(dash||[]); ctx.lineWidth=lw||1; ctx.strokeStyle=color; ctx.stroke(); ctx.setLineDash([]); }
+
+  /* A box drawn like a technical drawing: visible edges solid, hidden edges dashed. */
+  function box(cx,cz,w,d,y0,h,opt){
+    opt=opt||{};
+    var x0=cx-w/2, x1=cx+w/2, z0=cz-d/2, z1=cz+d/2, y1=y0+h;
+    var v=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]].map(function(p){ return P(p[0],p[1],p[2]); });
+    var faces=[ {i:[0,1,2,3],n:[0,-1,0]}, {i:[4,5,6,7],n:[0,1,0],top:1}, {i:[0,1,5,4],n:[0,0,-1]}, {i:[3,2,6,7],n:[0,0,1]}, {i:[0,3,7,4],n:[-1,0,0]}, {i:[1,2,6,5],n:[1,0,0]} ];
+    faces.forEach(function(f){ f.vis=facing(f.n[0],f.n[1],f.n[2]); });
+    var edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    var col=opt.hl?C['--accent']:C['--ink'];
+    // hidden edges first, faint and dashed (x-ray, like a drawing's hidden lines)
+    edges.forEach(function(e){
+      var vis=faces.some(function(f){ return f.vis && f.i.indexOf(e[0])>-1 && f.i.indexOf(e[1])>-1; });
+      if(!vis && !opt.noHidden) line(v[e[0]],v[e[1]],opt.hl?C['--accent']:C['--hidden'],1,[4,4]);
+    });
+    faces.forEach(function(f){ if(f.vis) poly(f.i.map(function(k){ return v[k]; }), f.top?(opt.hl?C['--accent-soft']:C['--face-top']):C['--face']); });
+    if(opt.hl){ faces.forEach(function(f){ if(f.vis && f.top) poly(f.i.map(function(k){ return v[k]; }), C['--accent-soft']); }); }
+    edges.forEach(function(e){
+      var vis=faces.some(function(f){ return f.vis && f.i.indexOf(e[0])>-1 && f.i.indexOf(e[1])>-1; });
+      if(vis) line(v[e[0]],v[e[1]],col,opt.lw||1.4);
+    });
+    return {top:y1, v:v};
+  }
+  function circleOnTop(cx,cz,y,r,n){ var pts=[]; for(var i=0;i<n;i++){ var a=i/n*Math.PI*2; pts.push(P(cx+Math.cos(a)*r,y,cz+Math.sin(a)*r)); } return pts; }
+  function gearOnTop(cx,cz,y,r,teeth){ var pts=[]; for(var i=0;i<teeth*4;i++){ var a=i/(teeth*4)*Math.PI*2, rr=(i%4<2)?r:r*0.82; pts.push(P(cx+Math.cos(a)*rr,y,cz+Math.sin(a)*rr)); } return pts; }
+
+  /* Layer details on their top faces */
+  function details(L, y, t, hl){
+    var ink=hl?C['--accent']:C['--ink'], mut=hl?C['--accent']:C['--muted'];
+    if(L.kind==='base'){
+      for(var g=-100; g<=100; g+=25){ line(P(g,y,-112),P(g,y,112),C['--line'],1); line(P(-112,y,g),P(112,y,g),C['--line'],1); }
+      poly(gearOnTop(-55,45,y,34,10), null, ink, 1.2);
+      poly(circleOnTop(-55,45,y,11,24), null, ink, 1.2);
+      poly(circleOnTop(60,-50,y,20,28), null, mut, 1, [3,3]);
+      line(P(60-28,y,-50),P(60+28,y,-50),mut,.8,[6,2,1,2]); line(P(60,y,-78),P(60,y,-22),mut,.8,[6,2,1,2]); // centre lines
+    }
+    if(L.kind==='erp'){
+      var mods=[[-62,-62],[0,-62],[62,-62],[-62,0],[0,0],[62,0],[-62,62],[0,62],[62,62]];
+      mods.forEach(function(m,i){ var hh=8+((i*7)%3)*6; box(m[0],m[1],46,46,y,hh,{hl:hl,lw:1.1,noHidden:true}); });
+    }
+    if(L.kind==='mcp'){
+      var hub=[0,0], nodes=[[-74,-74],[74,-74],[74,74],[-74,74]];
+      nodes.forEach(function(n,i){
+        line(P(hub[0],y,hub[1]),P(n[0],y,n[1]),mut,1,[5,4]);
+        var k=((t/1600)+(i*.25))%1; var p=P(hub[0]+(n[0]-hub[0])*k,y,hub[1]+(n[1]-hub[1])*k);
+        ctx.beginPath(); ctx.arc(p[0],p[1],2.6,0,Math.PI*2); ctx.fillStyle=C['--accent']; ctx.fill();
+        poly(circleOnTop(n[0],n[1],y,10,20), C['--face-top'], ink, 1.2);
+      });
+      poly(circleOnTop(0,0,y,16,24), C['--face-top'], ink, 1.4);
+    }
+    if(L.kind==='ia'){
+      var pulse=0.5+0.5*Math.sin(t/520);
+      poly(circleOnTop(0,0,y,14+pulse*16,32), null, C['--accent'], 1.2);
+      poly(circleOnTop(0,0,y,8,24), C['--accent'], null);
+      line(P(0,y,0),P(0,y+40+pulse*8,0),C['--accent'],1.4);
+      var tip=P(0,y+40+pulse*8,0); ctx.beginPath(); ctx.arc(tip[0],tip[1],3,0,Math.PI*2); ctx.fillStyle=C['--accent']; ctx.fill();
+    }
+  }
+
+  /* ---- Callouts (leader lines + labels) and the live dimension line ---- */
+  function callouts(anchors){
+    if(labelAlpha<=0.01) return;
+    ctx.save(); ctx.globalAlpha=labelAlpha;
+    var lx = mobile ? W-24 : W-262, minGap = mobile? 40 : 58;
+    if(!mobile){                                   // keep the longest label inside the sheet
+      var mw=0;
+      ctx.font='700 17px "Space Grotesk", sans-serif'; LAYERS.forEach(function(L){ mw=Math.max(mw, ctx.measureText(L.title[EN()]).width); });
+      ctx.font='400 12px "Inter", sans-serif'; LAYERS.forEach(function(L){ mw=Math.max(mw, ctx.measureText(L.sub[EN()]).width); });
+      lx=Math.min(lx, W-18-10-mw);
+    }
+    var ys = anchors.map(function(a){ return a.p[1]; });
+    for(var i=anchors.length-2;i>=0;i--){ if(ys[i]-ys[i+1]<minGap) ys[i]=ys[i+1]+minGap; } // keep labels apart (bottom layer lowest)
+    anchors.forEach(function(a,i){
+      var y=ys[i], hl=(hover===i), col=hl?C['--accent']:C['--ink'];
+      ctx.beginPath(); ctx.arc(a.p[0],a.p[1],3,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+      ctx.textBaseline='alphabetic';
+      if(mobile){
+        line(a.p, [lx-12, y], col, 1);
+        ctx.beginPath(); ctx.arc(lx, y, 12, 0, Math.PI*2); ctx.fillStyle=C['--sheet']; ctx.fill(); ctx.lineWidth=1.2; ctx.strokeStyle=col; ctx.stroke();
+        ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='500 10px "JetBrains Mono", monospace'; ctx.fillStyle=col; ctx.fillText(LAYERS[i].n, lx, y+.5);
+        a.hit=[lx-16, y-16, lx+16, y+16];
+      } else {
+        var elbow=[lx-40, y];
+        line(a.p, elbow, col, 1); line(elbow, [lx, y], col, 1);
+        ctx.textAlign='left';
+        ctx.font='500 11px "JetBrains Mono", monospace'; ctx.fillStyle=hl?C['--accent']:C['--muted']; ctx.fillText(LAYERS[i].n+' ·', lx+10, y-12);
+        ctx.font='700 17px "Space Grotesk", sans-serif'; ctx.fillStyle=col; ctx.fillText(LAYERS[i].title[EN()], lx+10, y+6);
+        ctx.font='400 12px "Inter", sans-serif'; ctx.fillStyle=C['--muted']; ctx.fillText(LAYERS[i].sub[EN()], lx+10, y+24);
+        a.hit=[a.p[0]-10, y-26, W, y+30];
+      }
+    });
+    ctx.restore();
+  }
+  function cota(baseTop, topBottom){
+    if(labelAlpha<=0.01 || mobile) return;
+    var pa=P(-125,baseTop,125), pb=P(-60,topBottom,60);           // front-left corners of base top and top layer bottom
+    var x=Math.min(pa[0],pb[0])-34, a=[x,pa[1]], b=[x,pb[1]];
+    ctx.save(); ctx.globalAlpha=labelAlpha;
+    line(pa,[x-6,pa[1]],C['--muted'],.8,[2,3]); line(pb,[x-6,pb[1]],C['--muted'],.8,[2,3]);
+    line(a,b,C['--muted'],1);
+    [a,b].forEach(function(p,i){ ctx.beginPath(); var dir=i?1:-1; ctx.moveTo(p[0],p[1]); ctx.lineTo(p[0]-4,p[1]+dir*8); ctx.lineTo(p[0]+4,p[1]+dir*8); ctx.closePath(); ctx.fillStyle=C['--muted']; ctx.fill(); });
+    var mm=Math.round(topBottom-baseTop);
+    ctx.font='500 11px "JetBrains Mono", monospace'; ctx.fillStyle=C['--muted']; ctx.textAlign='right';
+    ctx.save(); ctx.translate(x-8,(a[1]+b[1])/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center'; ctx.fillText(mm+' mm',0,0); ctx.restore();
+    ctx.restore();
+  }
+
+  /* ---- Frame ---- */
+  var anchors=[];
+  function frame(t){
+    var dt=Math.min(64, t-(frame.last||t)); frame.last=t;
+    // load sequence: assembled → exploded (2.6 s), labels fade in once apart
+    var since=t-loadStart, intro=reduce?1:Math.min(1,Math.max(0,(since-500)/2600));
+    var ease=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;
+    var r=stage.getBoundingClientRect(), outOfView=Math.min(1,Math.max(0,-r.top/(r.height*0.9)));
+    target = ease*(1-0.85*outOfView);                 // scrolling down re-assembles the part
+    explode += (target-explode)*(reduce?1:Math.min(1,dt/120));
+    labelAlpha += (((explode>0.55)?1:0)-labelAlpha)*(reduce?1:Math.min(1,dt/220));
+    var drift = (dragging||reduce) ? 0 : Math.sin(t/5200)*0.09;   // gentle sway around the chosen angle
+    yaw += (yawT+drift-yaw)*(reduce?1:Math.min(1,dt/140)); pitch += (pitchT-pitch)*(reduce?1:Math.min(1,dt/140));
+
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    var y=0; anchors=[]; var baseTop=0, topBottom=0;
+    LAYERS.forEach(function(L,i){
+      var y0=y + i*GAP*explode, hl=(hover===i);
+      var b=box(0,0,L.w,L.d,y0,L.h,{hl:hl});
+      details(L, y0+L.h, t, hl);
+      if(i===0) baseTop=y0+L.h; if(i===LAYERS.length-1) topBottom=y0;
+      // anchor: right-hand corner of the layer, mid-height
+      var cands=[P(L.w/2,y0+L.h/2,-L.d/2),P(L.w/2,y0+L.h/2,L.d/2),P(-L.w/2,y0+L.h/2,L.d/2),P(-L.w/2,y0+L.h/2,-L.d/2)];
+      cands.sort(function(a,c){ return c[0]-a[0]; });
+      anchors.push({p:cands[0]});
+      y+=L.h;
+    });
+    cota(baseTop, topBottom);
+    callouts(anchors);
+    document.getElementById('angle').textContent='α '+Math.round(yaw*57.3)+'° · β '+Math.round(pitch*57.3)+'°';
+    if(!reduce) requestAnimationFrame(frame);
+  }
+
+  /* ---- Size and input ---- */
+  function resize(){
+    var r=stage.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    mobile = !matchMedia("(min-width: 901px)").matches; scale = mobile ? Math.min(0.9, W/470) : Math.min(0.98, W/1080);
+    readColors(); if(reduce) frame(performance.now());
+  }
+  var dragging=false, lx=0, ly=0;
+  stage.addEventListener('pointerdown',function(e){ dragging=true; lx=e.clientX; ly=e.clientY; });
+  addEventListener('pointerup',function(){ dragging=false; });
+  addEventListener('pointermove',function(e){
+    if(dragging){
+      yawT += (e.clientX-lx)*0.006; pitchT=Math.max(0.2,Math.min(1.1,pitchT+(e.clientY-ly)*0.004)); lx=e.clientX; ly=e.clientY;
+      if(reduce) frame(performance.now()); return;
+    }
+    var r=stage.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, h=-1;
+    if(x>=0 && y>=0 && x<=r.width && y<=r.height){
+      anchors.forEach(function(a,i){ if(a.hit && x>=a.hit[0] && x<=a.hit[2] && y>=a.hit[1] && y<=a.hit[3]) h=i; });
+    }
+    if(h!==hover){ setHover(h); }
+  });
+  function setHover(h){
+    hover=h; stage.style.cursor=h>-1?'pointer':'';
+    [].forEach.call(document.querySelectorAll('#parts li'),function(li){ li.classList.toggle('on', +li.dataset.i===h); });
+    if(reduce) frame(performance.now());
+  }
+  [].forEach.call(document.querySelectorAll('#parts li'),function(li){
+    li.addEventListener('click',function(){ setHover(hover===+li.dataset.i ? -1 : +li.dataset.i); });
+  });
+  stage.addEventListener('click',function(e){
+    var r=stage.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, h=-1;
+    anchors.forEach(function(a,i){ if(a.hit && x>=a.hit[0] && x<=a.hit[2] && y>=a.hit[1] && y<=a.hit[3]) h=i; });
+    if(h>-1) setHover(hover===h?-1:h);
+  });
+  document.getElementById('replay').addEventListener('click',function(){ loadStart=performance.now(); explode=0; labelAlpha=0; if(reduce) frame(performance.now()); });
+  if(matchMedia){ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ readColors(); }); }
+  new MutationObserver(readColors).observe(document.documentElement,{attributes:true, attributeFilter:['data-theme']});
+  addEventListener('resize',resize);
+  [].forEach.call(document.querySelectorAll('.lang-switch button'),function(b){ b.addEventListener('click',function(){ if(reduce) setTimeout(function(){ frame(performance.now()); },0); }); });
+  addEventListener('scroll',function(){ if(reduce) frame(performance.now()); },{passive:true});
+  resize();
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ if(!reduce) requestAnimationFrame(frame); else frame(performance.now()); });
 })();
 
 </script>
