@@ -6,7 +6,7 @@
   data-desc-en="Portfolio of Victoria Carbonell Sánchez, ERP consultant at Mirandir. Odoo, AI applied to business processes and industrial engineering: projects with screenshots, code and a PDF CV.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Victoria Carbonell Sánchez · Portfolio</title>
 <meta name="description" content="Portfolio de Victoria Carbonell Sánchez, consultora ERP en Mirandir. Odoo, IA aplicada a procesos de negocio e ingeniería industrial: proyectos con capturas, código y CV en PDF.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/">
@@ -28,137 +28,220 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
-/* Portfolio home: same drawing-sheet language as the project pages. Title block on top, projects as numbered drawings (PL-01…), the routing as a short career line. */
+/* Portfolio home. Layout: a technical drawing being plotted. Title block traced on load, projects as numbered drawings (PL-01…),
+   a live grid that reacts to the cursor like a CAD sheet, and the career routing traced as you scroll. */
 :root{
-  --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3; --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --chip:#F0F1F4; --on-ink:#F5F6F8;
-  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* Brand: grafito #1B2433, blanco roto #F5F6F8, frambuesa #E84C88 (accent, max ~10%, never for small text), gris pizarra #5B6475 */
+  --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3;
+  --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08); --grid-hot:rgba(232,76,136,.22);
+  --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --accent-glow:rgba(232,76,136,.16); --chip:#F0F1F4; --on-ink:#F5F6F8;
+  --shadow:0 18px 40px -24px rgba(27,36,51,.35);
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark } }
+  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B;
+  --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065); --grid-hot:rgba(232,76,136,.32);
+  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.6); color-scheme:dark } }
 :root[data-theme="dark"]{
-  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark }
+  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B;
+  --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065); --grid-hot:rgba(232,76,136,.32);
+  --accent-soft:rgba(232,76,136,.12); --accent-glow:rgba(232,76,136,.22); --chip:#232D3E; --on-ink:#1B2433;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.6); color-scheme:dark }
 
 *{box-sizing:border-box}
-body{margin:0; background-color:var(--paper);
-  background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background-color:var(--paper);
+  background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6; padding:40px 16px 64px}
-a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
-.sheet{max-width:1040px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
-.mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
-.label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
-h2{font-family:var(--display); font-weight:700; font-size:1.25rem; letter-spacing:-.01em; margin:0}
+  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:36px 72px; overflow-x:hidden;
+}
+/* Live grid: a brighter copy of the grid, visible only around the cursor */
+.hotgrid{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity .4s;
+  background-image:linear-gradient(var(--grid-hot) 1px,transparent 1px),linear-gradient(90deg,var(--grid-hot) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(180px circle at var(--cx,50%) var(--cy,50%),#000 0%,transparent 70%);
+          mask-image:radial-gradient(180px circle at var(--cx,50%) var(--cy,50%),#000 0%,transparent 70%)}
+.hotgrid.on{opacity:1}
+.readout{position:fixed; z-index:30; pointer-events:none; font:500 .66rem var(--mono); letter-spacing:.06em; color:var(--muted);
+  background:var(--sheet); border:1px solid var(--line); padding:2px 6px; border-radius:2px; opacity:0; transition:opacity .25s; white-space:nowrap}
+.readout.on{opacity:1}
+.progress{position:fixed; top:0; left:0; right:0; height:calc(2px + env(safe-area-inset-top, 0px)); z-index:40; pointer-events:none}
+.progress i{display:block; height:2px; margin-top:env(safe-area-inset-top, 0px); background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--p,0))}
 
-/* Title block */
-.cajetin{background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:1fr auto}
+a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+.sheet{position:relative; z-index:1; max-width:1080px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:32px}
+.label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
+h2{font-family:var(--display); font-weight:700; font-size:1.35rem; letter-spacing:-.01em; margin:0}
+.sec-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 16px; margin-bottom:16px}
+
+/* ---------- Title block ---------- */
+.cajetin{position:relative; background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:1fr auto; box-shadow:var(--shadow)}
+.trace{position:absolute; inset:-1.5px; width:calc(100% + 3px); height:calc(100% + 3px); pointer-events:none; overflow:visible}
+.trace rect{fill:none; stroke:var(--accent); stroke-width:2.5}
 .c-main{grid-column:1 / -1; display:grid; grid-template-columns:132px 1fr; column-gap:26px; align-items:center; padding:26px 18px 22px; border-bottom:1px solid var(--line); position:relative}
 .portrait{grid-row:1 / span 3; width:132px; height:auto; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line); display:block; align-self:center}
-.c-main > :not(.portrait):not(.lang-switch){grid-column:2}
-.lang-switch{position:absolute; top:14px; right:14px; display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden}
-.lang-switch button{font:500 .72rem var(--mono); letter-spacing:.08em; padding:5px 9px; border:0; background:none; color:var(--muted); cursor:pointer}
-.lang-switch button + button{border-left:1px solid var(--line)}
-.lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
-h1{font-family:var(--display); font-weight:700; font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.02; margin:6px 0 14px; letter-spacing:-.02em; text-wrap:balance}
+.c-main > :not(.portrait){grid-column:2}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(2rem,5.2vw,3.5rem); line-height:1.02; margin:6px 0 14px; letter-spacing:-.02em; text-wrap:balance}
+h1 .sc{color:var(--accent)}
 .thesis{font-family:var(--display); font-size:clamp(1.1rem,2.3vw,1.35rem); line-height:1.45; max-width:62ch; margin:0}
-.thesis em{font-style:normal; font-weight:700; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
+.thesis em{font-style:normal; font-weight:700; background:linear-gradient(var(--accent-soft),var(--accent-soft)) no-repeat 0 100% / var(--u,100%) 38%; box-shadow:none; position:relative}
+.thesis em::after{content:""; position:absolute; left:0; bottom:0; height:2px; width:var(--u,100%); background:var(--accent)}
 .c-meta{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
 .c-meta > div{padding:14px 18px; border-right:1px solid var(--line)}
 .c-meta > div:last-child{border-right:0}
 .c-val{margin-top:4px; font-weight:500}
-.nw{white-space:nowrap}
 .c-val small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
 .c-cta{display:flex; flex-direction:column; justify-content:center; gap:8px; padding:14px 18px; border-left:1px solid var(--line)}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:8px 12px; border-radius:3px; text-decoration:none; white-space:nowrap}
+.btn{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:8px 12px; border-radius:3px; text-decoration:none; white-space:nowrap; cursor:pointer; transition:border-color .15s, transform .2s cubic-bezier(.2,.8,.2,1)}
 .btn:hover{border-color:var(--ink)}
 .btn.primary{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
 .btn.primary:hover{box-shadow:inset 0 -2px 0 var(--accent)}
 .links{display:flex; gap:8px}
 .links .btn{flex:1}
+.spark{position:fixed; z-index:50; width:2px; height:10px; border-radius:1px; pointer-events:none}
 
-/* Projects */
-.sec-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin-bottom:14px}
-.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
-.card{background:var(--sheet); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; transition:border-color .15s, transform .15s}
-.card:hover{border-color:var(--ink)}
+/* ---------- Counters ---------- */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--sheet); border:1px solid var(--line)}
+.stat{padding:16px 18px; border-right:1px solid var(--line); min-width:0}
+.stat:last-child{border-right:0}
+.stat b{display:block; font-family:var(--display); font-weight:700; font-size:clamp(1.8rem,4vw,2.4rem); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.stat b small{font-size:.45em; color:var(--muted); font-weight:500; margin-left:3px; letter-spacing:0}
+.stat span{display:block; margin-top:8px; font-size:.86rem; color:var(--muted)}
+
+/* ---------- Projects toolbar ---------- */
+.toolbar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-bottom:16px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font:500 .76rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--sheet); color:var(--muted); padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .18s}
+.chip:hover{color:var(--ink); border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
+.chip .n{opacity:.6; margin-left:4px}
+.views{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
+.views button{font:500 .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:6px 11px; border:0; background:none; color:var(--muted); cursor:pointer}
+.views button + button{border-left:1px solid var(--line)}
+.views button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+
+/* ---------- Project cards ---------- */
+.grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px}
+.card{--mx:50%; --my:50%; position:relative; grid-column:span 2; background:var(--sheet); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; text-decoration:none; color:inherit;
+  transition:border-color .2s, box-shadow .3s, transform .35s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; will-change:transform}
+.card.wide{grid-column:span 3}
+.card.feat{grid-column:1 / -1; display:grid; grid-template-columns:1.45fr 1fr}
+.card:hover{border-color:var(--ink); box-shadow:var(--shadow)}
 .card:hover h3{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
-.ref{display:flex; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.ref{display:flex; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid var(--line); font:.7rem var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .ref b{color:var(--ink); font-weight:500}
+.card.feat .ref{grid-column:1 / -1}
 .fig{position:relative; aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line); background:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px}
-.fig img{width:100%; height:100%; object-fit:cover; object-position:top; display:block}
-.fig.inset img{position:absolute; inset:16px 0 0; margin:0 auto; width:auto; height:calc(100% + 40px); max-width:none; object-fit:cover; object-position:top; box-shadow:0 0 0 1px var(--line); background:#fff}
+.fig img{width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .fig img{transform:scale(1.04)}
+.fig.inset img{position:absolute; inset:16px 0 0; margin:0 auto; width:auto; height:calc(100% + 40px); object-fit:cover; object-position:top; box-shadow:0 0 0 1px var(--line); background:#fff}
+.card:hover .fig.inset img{transform:translateY(-10px)}
 .fig.pos-c img{object-position:center}
+.card.feat .fig{aspect-ratio:auto; min-height:320px; border-bottom:0; border-right:1px solid var(--line)}
 .body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1}
 h3{font-family:var(--display); font-weight:700; font-size:1.15rem; line-height:1.25; margin:0}
-.body p{margin:0; color:var(--ink)}
+.card.feat h3{font-size:1.6rem}
+.body p{margin:0}
 .meta{font-size:.86rem; color:var(--muted)}
+.badge{align-self:flex-start; font:.72rem var(--mono); letter-spacing:.02em; border:1px solid var(--accent); color:var(--ink); background:var(--accent-soft); padding:2px 7px; border-radius:3px}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px}
-.tag{font-family:var(--mono); font-size:.7rem; background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
-.more{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; text-decoration:none; padding-top:4px}
-.more::after{content:" →"; color:var(--accent)}
-a.card{text-decoration:none; color:inherit}
-
-/* Featured project: image beside the text */
-.card.feat{grid-column:1 / -1; display:grid; grid-template-columns:1.45fr 1fr}
-.card.feat .ref{grid-column:1 / -1}
-.card.feat .fig{aspect-ratio:auto; min-height:300px; border-bottom:0; border-right:1px solid var(--line)}
-.card.feat h3{font-size:1.5rem}
-.badge{align-self:flex-start; font-family:var(--mono); font-size:.72rem; letter-spacing:.02em; border:1px solid var(--accent); color:var(--ink); background:var(--accent-soft); padding:2px 7px; border-radius:3px}
-
-/* Drawn figures for projects without screenshots */
+.tag{font:.7rem var(--mono); background:var(--chip); border:1px solid var(--line); padding:3px 8px; border-radius:3px}
+.more{font:.76rem var(--mono); letter-spacing:.03em; padding-top:4px}
+.more::after{content:" →"; color:var(--accent); display:inline-block; transition:transform .25s}
+.card:hover .more::after{transform:translateX(5px)}
 .diagram{width:100%; height:100%; display:block}
 .diagram .box{fill:var(--sheet); stroke:var(--ink); stroke-width:1.5}
 .diagram .boxm{fill:var(--sheet); stroke:var(--line); stroke-width:1.2}
-.diagram .ln{stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 4}
+.diagram .ln{stroke:var(--muted); stroke-width:1.2; fill:none; stroke-dasharray:4 4; animation:flow 1.2s linear infinite}
 .diagram .acc{stroke:var(--accent); stroke-width:2; fill:none}
+.diagram .pkt{fill:var(--accent)}
 .diagram text{font-family:var(--mono); font-size:11px; fill:var(--ink); letter-spacing:.04em}
 .diagram .t-mut{fill:var(--muted); font-size:9.5px}
 .diagram .t-big{font-family:var(--display); font-weight:700; font-size:15px}
-.tree{font-family:var(--mono); font-size:.8rem; line-height:1.75; color:var(--muted); padding:22px 24px; width:100%; height:100%; margin:0; white-space:pre}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.tree{font:.8rem/1.75 var(--mono); color:var(--muted); padding:22px 24px; width:100%; height:100%; margin:0; white-space:pre; overflow:hidden}
 .tree b{color:var(--ink); font-weight:500}
 .tree i{font-style:normal; color:var(--accent)}
+.tree .cur{display:inline-block; width:.55em; height:1em; vertical-align:-2px; background:var(--accent); animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* Routing */
+/* ---------- Ring (3D carousel) ---------- */
+.ring-wrap{position:relative; height:520px; perspective:1600px; overflow:hidden; background:var(--sheet); border:1px solid var(--line); cursor:grab; touch-action:pan-y; user-select:none}
+.ring-wrap:active{cursor:grabbing}
+.ring{position:absolute; left:50%; top:46%; width:0; height:0; transform-style:preserve-3d}
+.rcard{position:absolute; width:var(--w,250px); left:calc(var(--w,250px) / -2); top:-150px; background:var(--sheet); border:1px solid var(--line); text-decoration:none; color:inherit; box-shadow:var(--shadow); transition:border-color .2s}
+.rcard .ref{font-size:.6rem; letter-spacing:.06em; padding:6px 10px}
+.rcard .ref > span:not(:first-child){display:none}
+.rcard .fig{aspect-ratio:4/3}
+.rcard .body{padding:10px 12px 12px; gap:4px}
+.rcard h3{font-size:.98rem}
+.rcard.front{border-color:var(--ink)}
+.ring-hud{position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-top:1px solid var(--line); background:var(--sheet)}
+.ring-hud .label b{color:var(--ink); font-weight:500}
+.ring-nav{position:absolute; inset:0 0 54px; display:flex; justify-content:space-between; align-items:center; padding:0 14px; pointer-events:none; z-index:500}
+.ring-nav button{pointer-events:auto; width:44px; height:44px; font-size:1.2rem; box-shadow:var(--shadow); border:1px solid var(--line); border-radius:50%; background:var(--sheet); color:var(--ink); cursor:pointer; display:grid; place-items:center}
+.ring-nav button:hover{border-color:var(--ink)}
+
+/* ---------- Routing ---------- */
 .routing{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
-.ops{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr))}
-.op{position:relative; padding:0 14px 0 0}
-.op::before{content:""; position:absolute; left:0; right:0; top:11px; height:1.5px; background:var(--line)}
-.op:last-child::before{right:auto; width:30%}
-.dot{position:relative; width:24px; height:24px; border:1.5px solid var(--ink); background:var(--sheet); border-radius:50%; display:grid; place-items:center}
+.ops{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:relative}
+.ops::before{content:""; position:absolute; left:0; right:6%; top:11px; height:1.5px; background:var(--line)}
+.ops::after{content:""; position:absolute; left:0; right:6%; top:11px; height:1.5px; background:var(--ink); transform-origin:0 50%; transform:scaleX(var(--r,1))}
+.op{position:relative; padding:0 14px 0 0; z-index:1}
+.dot{position:relative; width:24px; height:24px; border:1.5px solid var(--ink); background:var(--sheet); border-radius:50%; display:grid; place-items:center; transition:transform .35s cubic-bezier(.3,1.6,.5,1), background .3s}
+.op.lit .dot{transform:scale(1.12)}
 .op.now .dot{border-color:var(--accent); background:var(--accent)}
 .op.now .dot::after{content:""; width:8px; height:8px; border-radius:50%; background:var(--sheet)}
+.op.now .dot::before{content:""; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--accent); animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6); opacity:.9}100%{transform:scale(1.5); opacity:0}}
 .op .mono{display:block; margin-top:10px; color:var(--muted)}
 .op strong{display:block; font-family:var(--display); font-size:.98rem; line-height:1.3; margin-top:2px}
 .op .when{display:block; font-size:.82rem; color:var(--muted)}
 .routing-foot{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
 .routing-foot p{margin:0; color:var(--muted); font-size:.9rem}
 
-/* Certifications */
+/* ---------- Certifications ---------- */
 .certs{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 18px}
 .cert-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px}
 .cert-h{font-family:var(--display); font-size:1rem; margin:0 0 6px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .cert-h .mono{color:var(--muted); font-weight:400; font-size:.72rem}
-.certs ul{list-style:none; margin:0; padding:0}
 .cert-h2{margin-top:22px}
-.certs li{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.92rem}
+.certs ul{list-style:none; margin:0; padding:0}
+.certs li{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.92rem; transition:padding .2s}
+.certs li:hover{padding-left:6px}
 .certs li:last-child{border-bottom:0}
 .certs li small{display:block; color:var(--muted); font-size:.8rem}
 .certs li .mono{color:var(--muted); white-space:nowrap}
 
 footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted)}
+.note{font:.72rem var(--mono); color:var(--muted); text-align:center}
 
-@media (max-width:760px){
-  .cert-cols{grid-template-columns:1fr}
-  .cert-cols > div + div{margin-top:18px}
-  body{padding-top:20px}
+/* Enter animation: elements stay visible at rest; JS adds a small lift when they come into view */
+.lift{animation:lift .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lift{from{transform:translateY(14px)}to{transform:none}}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr 1fr}
+  .card, .card.wide{grid-column:span 1}
+  .card.feat{grid-column:1 / -1; grid-template-columns:1fr}
+  .card.feat .fig{min-height:0; aspect-ratio:16/10; border-right:0; border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{padding-block:20px 56px}
   .cajetin{grid-template-columns:1fr}
   .c-main{grid-template-columns:88px 1fr; column-gap:16px}
-  .c-main > .label{grid-column:1 / -1 !important; grid-row:1; margin-bottom:12px; padding-right:96px}
+  .c-main > .label{grid-column:1 / -1 !important; grid-row:1; margin-bottom:12px}
   .portrait{width:88px; grid-row:2; grid-column:1}
   .c-main > h1{grid-row:2; margin:0}
   .c-main > .thesis{grid-column:1 / -1 !important; grid-row:3; margin-top:16px}
@@ -167,50 +250,78 @@ footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; col
   .c-meta > div:nth-child(2n){border-right:0}
   .c-meta > div:last-child:nth-child(odd){grid-column:1 / -1}
   .c-cta{border-left:0}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .grid{grid-template-columns:1fr}
-  .card.feat{grid-template-columns:1fr}
-  .card.feat .fig{min-height:0; aspect-ratio:16/10; border-right:0; border-bottom:1px solid var(--line)}
+  .ring-wrap{height:440px}
   .ops{grid-template-columns:1fr; gap:14px}
+  .ops::before,.ops::after{left:11px; right:auto; top:12px; bottom:12px; width:1.5px; height:auto; transform-origin:50% 0; transform:scaleY(var(--r,1))}
   .op{padding:0; display:grid; grid-template-columns:24px 1fr; gap:0 12px}
   .op > *:not(.dot){grid-column:2}
   .op .dot{grid-row:1 / span 3}
   .op .mono{margin-top:3px}
-  .op::before{left:11px; right:auto; top:24px; bottom:-14px; width:1.5px; height:auto}
-  .op:last-child::before{display:none}
+  .cert-cols{grid-template-columns:1fr}
+  .cert-cols > div + div{margin-top:18px}
 }
-@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+
 /* Bilingual: both languages live in the HTML; the one not in use is hidden. */
 html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important}
+.topbar{display:flex; justify-content:flex-end; margin-bottom:-14px}
+.lang-switch{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
+.lang-switch button{font:500 .72rem var(--mono); letter-spacing:.08em; padding:5px 9px; border:0; background:none; color:var(--muted); cursor:pointer}
+.lang-switch button + button{border-left:1px solid var(--line)}
+.lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
 .lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
+@media (max-width:380px){ .c-main > .label{letter-spacing:.05em; font-size:.66rem} }
 
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="hotgrid" aria-hidden="true"></div>
+<div class="readout" aria-hidden="true"></div>
+
 <main class="sheet">
 
+  <nav class="topbar" aria-label="Idioma" data-label-en="Language">
+    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+
   <header class="cajetin" aria-label="Datos principales" data-label-en="Key facts">
+    <svg class="trace" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%"/></svg>
     <div class="c-main">
-      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <img class="portrait" src="img/foto.jpg" alt="Foto de Victoria Carbonell Sánchez" data-alt-en="Photo of Victoria Carbonell Sánchez" width="480" height="600">
-      <span class="label"><span lang="es"><i>Portfolio</i> · Ingeniería industrial · ERP + IA</span><span lang="en">Portfolio · Industrial engineering · ERP + AI</span></span>
-      <h1>Victoria Carbonell Sánchez</h1>
+      <span class="label"><span lang="es">Ingeniería industrial · ERP + IA</span><span lang="en">Industrial engineering · ERP + AI</span></span>
+      <h1 id="name" aria-label="Victoria Carbonell Sánchez">Victoria Carbonell Sánchez</h1>
       <p class="thesis" lang="es">Implanto Odoo en empresas industriales y de distribución, y conecto sus sistemas con <em>IA aplicada a procesos de negocio</em>.</p><p class="thesis" lang="en">I implement Odoo for manufacturing and distribution companies, and connect their systems with <em>AI applied to business processes</em>.</p>
     </div>
     <div class="c-meta">
       <div><span class="label"><span lang="es">Puesto actual</span><span lang="en">Current role</span></span><div class="c-val"><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span><small>Odoo Silver Partner</small></div></div>
       <div><span class="label"><span lang="es">Formación</span><span lang="en">Education</span></span><div class="c-val"><span lang="es">Máster en Ingeniería Industrial</span><span lang="en">Master’s in Industrial Engineering</span><small><span lang="es">UPCT · en curso</span><span lang="en">UPCT · in progress</span></small></div></div>
-      <div><span class="label"><span lang="es">Idiomas</span><span lang="en">Languages</span></span><div class="c-val"><span lang="es"><span class="nw">Inglés C2 ·</span> <span class="nw">Francés B1</span></span><span lang="en"><span class="nw">English C2 ·</span> <span class="nw">French B1</span></span><small>Cambridge CPE · DELF</small></div></div>
+      <div><span class="label"><span lang="es">Idiomas</span><span lang="en">Languages</span></span><div class="c-val"><span lang="es">Inglés C2 · Francés B1</span><span lang="en">English C2 · French B1</span><small>Cambridge CPE · DELF</small></div></div>
     </div>
     <div class="c-cta">
-      <a class="btn primary" lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary" lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a>
-      <div class="links"><a class="btn" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <a class="btn primary magnet" data-spark lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary magnet" data-spark lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a>
+      <div class="links"><a class="btn magnet" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn magnet" href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </header>
 
+  <section class="stats" aria-label="En cifras" data-label-en="In numbers"><div class="stat"><b data-count="7">7</b><span lang="es">proyectos publicados</span><span lang="en">published projects</span></div><div class="stat"><b data-count="10">10</b><span lang="es">en el TFG, con Matrícula de Honor</span><span lang="en">on my bachelor’s thesis, with honours</span></div><div class="stat"><b data-count="12">12</b><span lang="es">certificados, 8 de Anthropic Academy</span><span lang="en">certificates, 8 from Anthropic Academy</span></div><div class="stat"><b data-count="2">2</b><span lang="es">idiomas además del español: inglés C2 y francés B1</span><span lang="en">languages besides Spanish: English C2 and French B1</span></div></section>
+
   <section id="proyectos" aria-labelledby="proyectos-h">
-    <div class="sec-head"><h2 id="proyectos-h"><span lang="es">Proyectos</span><span lang="en">Projects</span></h2><span class="label"><span lang="es">7 planos · del más reciente al más antiguo</span><span lang="en">7 drawings · newest first</span></span></div>
-    <div class="grid">
-      <a class="card feat" href="logistics-control-dashboard/">
+    <div class="sec-head"><h2 id="proyectos-h"><span lang="es">Proyectos</span><span lang="en">Projects</span></h2><span class="label" id="count-label">7 planos</span></div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtrar proyectos" data-label-en="Filter projects"><button class="chip" type="button" data-f="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span><span class="n">7</span></button><button class="chip" type="button" data-f="odoo" aria-pressed="false"><span lang="es">Odoo y ERP</span><span lang="en">Odoo &amp; ERP</span><span class="n">1</span></button><button class="chip" type="button" data-f="ia" aria-pressed="false"><span lang="es">IA aplicada</span><span lang="en">Applied AI</span><span class="n">3</span></button><button class="chip" type="button" data-f="web" aria-pressed="false"><span lang="es">Apps web</span><span lang="en">Web apps</span><span class="n">2</span></button><button class="chip" type="button" data-f="ing" aria-pressed="false"><span lang="es">Ingeniería</span><span lang="en">Engineering</span><span class="n">2</span></button></div>
+      <div class="views" role="group" aria-label="Vista" data-label-en="View"><button type="button" data-v="grid" aria-pressed="true"><span lang="es">Rejilla</span><span lang="en">Grid</span></button><button type="button" data-v="ring" aria-pressed="false"><span lang="es">Anillo 3D</span><span lang="en">3D ring</span></button></div>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card feat" data-cat="odoo" href="logistics-control-dashboard/">
         <div class="ref"><span><b>PL-01</b> · <span lang="es">Odoo</span><span lang="en">Odoo</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
         <div class="fig"><img src="img/logistics-dashboard/dashboard.webp" alt="Dashboard logístico en Odoo" data-alt-en="Logistics dashboard in Odoo" width="1440" height="1030" loading="lazy"></div>
         <div class="body">
@@ -221,13 +332,15 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
           <span class="more"><span lang="es">Ver la página del módulo</span><span lang="en">See the module page</span></span>
         </div>
       </a>
-      <a class="card" href="mcp-connectors/">
+      <a class="card wide" data-cat="ia" href="mcp-connectors/">
         <div class="ref"><span><b>PL-02</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
         <div class="fig"><svg class="diagram" viewBox="0 0 400 250" role="img" aria-label="Esquema: Claude se conecta mediante MCP con Garmin y con Mendeley" data-label-en="Diagram: Claude connects through MCP to Garmin and Mendeley">
             <rect class="box" x="30" y="100" width="92" height="50" rx="3"/><text x="76" y="129" text-anchor="middle" class="t-big">Claude</text>
             <rect class="boxm" x="160" y="108" width="70" height="34" rx="17"/><text x="195" y="129" text-anchor="middle">MCP</text>
             <path class="acc" d="M122 125 H160"/>
-            <path class="ln" d="M230 125 C255 125 255 72 280 72"/><path class="ln" d="M230 125 C255 125 255 178 280 178"/>
+            <path id="p1" class="ln" d="M230 125 C255 125 255 72 280 72"/><path id="p2" class="ln" d="M230 125 C255 125 255 178 280 178"/>
+            <circle class="pkt" r="3"><animateMotion dur="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+            <circle class="pkt" r="3"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p2"/></animateMotion></circle>
             <rect class="box" x="280" y="50" width="100" height="44" rx="3"/><text x="330" y="70" text-anchor="middle">Garmin</text><text x="330" y="85" text-anchor="middle" class="t-mut"><tspan lang="es">solo lectura</tspan><tspan lang="en">read-only</tspan></text>
             <rect class="box" x="280" y="156" width="100" height="44" rx="3"/><text x="330" y="176" text-anchor="middle">Mendeley</text><text x="330" y="191" text-anchor="middle" class="t-mut"><tspan lang="es">sin borrado</tspan><tspan lang="en">no deletion</tspan></text>
             <text x="30" y="226" class="t-mut"><tspan lang="es">OAuth · credenciales fuera del código · Python</tspan><tspan lang="en">OAuth · credentials outside the code · Python</tspan></text>
@@ -240,14 +353,14 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
           <span class="more"><span lang="es">Ver los conectores</span><span lang="en">See the connectors</span></span>
         </div>
       </a>
-      <a class="card" href="claude-skills/">
+      <a class="card wide" data-cat="ia" href="claude-skills/">
         <div class="ref"><span><b>PL-03</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
         <div class="fig"><pre class="tree"><b>claude-skills/</b>
 ├── <b>model-router</b>  <i>●</i> <span lang="es">benchmark A/B</span><span lang="en">A/B benchmark</span>
 ├── <b>scheduled-task-watchdog</b>
 └── <b>interactive-study-guide</b>
     ├── SKILL.md
-    └── README.md</pre></div>
+    └── README.md <span class="cur"></span></pre></div>
         <div class="body">
           <h3><span lang="es">Skills para Claude</span><span lang="en">Skills for Claude</span></h3>
           <p lang="es">Instrucciones reutilizables que creo y uso en mi trabajo: delegar en modelos más baratos, reintentar tareas programadas y generar guías de estudio.</p><p lang="en">Reusable instructions I build and use in my work: delegating to cheaper models, retrying scheduled tasks and building study guides.</p>
@@ -256,57 +369,69 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
           <span class="more"><span lang="es">Ver las skills</span><span lang="en">See the skills</span></span>
         </div>
       </a>
-      <a class="card" href="nutri-app/">
+      <a class="card" data-cat="web" href="nutri-app/">
         <div class="ref"><span><b>PL-04</b> · <span lang="es">App web</span><span lang="en">Web app</span></span><span lang="es">2026 – hoy</span><span lang="en">2026 – present</span></div>
         <div class="fig inset"><img src="img/nutri-app/hoy.webp" alt="Pantalla Hoy de NutriApp" data-alt-en="NutriApp Today screen" width="780" height="1688" loading="lazy"></div>
         <div class="body">
           <h3><span lang="es">NutriApp</span><span lang="en">NutriApp</span></h3>
           <p lang="es">PWA para el móvil que registra comidas, ejercicio y peso, y estima calorías y macros a partir de la foto de un plato.</p><p lang="en">A mobile PWA that logs meals, exercise and weight, and estimates calories and macros from a photo of a meal.</p>
-          <p class="meta"><span lang="es">Proyecto personal · en curso</span><span lang="en">Personal project · in progress</span></p>
-          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI API</span></div>
+          
+          <div class="tags"><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI API</span></div>
           <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
         </div>
       </a>
-      <a class="card" href="inspection-app/">
+      <a class="card" data-cat="web ing" href="inspection-app/">
         <div class="ref"><span><b>PL-05</b> · <span lang="es">TFG</span><span lang="en">Bachelor’s thesis</span></span><span lang="es">2024 – 2025</span><span lang="en">2024 – 2025</span></div>
         <div class="fig inset"><img src="img/tfg_formulario.jpg" alt="Formulario de inspección de la aplicación" data-alt-en="Inspection form of the app" width="820" height="1100" loading="lazy"></div>
         <div class="body">
           <span class="badge"><span lang="es">10 · Matrícula de Honor</span><span lang="en">10/10 with honours</span></span><h3><span lang="es">Inspecciones automatizadas en un laboratorio ISO 17025</span><span lang="en">Automated inspections in an ISO 17025 laboratory</span></h3>
-          <p lang="es">Aplicación web que sustituye la redacción manual de informes por un formulario guiado que genera el PDF y lo envía al cliente.</p><p lang="en">A web app that replaces manually written reports with a guided form that generates the PDF and emails it to the client.</p>
+          <p lang="es">Formulario guiado que genera el informe en PDF y lo envía al cliente.</p><p lang="en">A guided form that generates the PDF report and emails it to the client.</p>
           
-          <div class="tags"><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">MySQL</span><span class="tag">Azure</span></div>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">Azure</span></div>
           <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
         </div>
       </a>
-      <a class="card" href="machine-vision/">
+      <a class="card" data-cat="ing" href="machine-vision/">
         <div class="ref"><span><b>PL-06</b> · <span lang="es">Visión artificial</span><span lang="en">Machine vision</span></span><span lang="es">2025</span><span lang="en">2025</span></div>
         <div class="fig pos-c"><img src="img/vision_piezas.jpg" alt="Piezas mecánicas clasificadas por la aplicación" data-alt-en="Mechanical parts classified by the app" width="1050" height="1400" loading="lazy"></div>
         <div class="body">
-          <h3><span lang="es">Inspección de piezas mediante visión artificial</span><span lang="en">Machine vision part inspection</span></h3>
-          <p lang="es">Aplicación de escritorio que detecta y clasifica piezas mecánicas en tiempo real con una cámara industrial.</p><p lang="en">A desktop app that detects and classifies mechanical parts in real time with an industrial camera.</p>
+          <h3><span lang="es">Inspección de piezas con visión artificial</span><span lang="en">Machine vision part inspection</span></h3>
+          <p lang="es">Detecta y clasifica piezas mecánicas en tiempo real con una cámara industrial.</p><p lang="en">Detects and classifies mechanical parts in real time with an industrial camera.</p>
           
           <div class="tags"><span class="tag">C#</span><span class="tag">Emgu CV</span><span class="tag">OpenCV</span></div>
           <span class="more"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></span>
         </div>
       </a>
-      <a class="card" href="llm-comparison/">
+      <a class="card" data-cat="ia" href="llm-comparison/">
         <div class="ref"><span><b>PL-07</b> · <span lang="es">Experimento</span><span lang="en">Experiment</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
         <div class="fig"><img src="img/hf_infografia.jpg" alt="Infografía del experimento" data-alt-en="Infographic of the experiment" width="1620" height="2025" loading="lazy"></div>
         <div class="body">
           <h3><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></h3>
-          <p lang="es">Tres preguntas a tres tipos de modelo en Hugging Face para ver qué cambia en la práctica entre ellos.</p><p lang="en">Three prompts to three types of model on Hugging Face to see what changes between them in practice.</p>
+          <p lang="es">Tres preguntas a tres tipos de modelo en Hugging Face para ver qué cambia en la práctica.</p><p lang="en">Three prompts to three types of model on Hugging Face to see what changes in practice.</p>
           
           <div class="tags"><span class="tag">Hugging Face</span><span class="tag">LLM</span></div>
           <span class="more"><span lang="es">Ver el experimento</span><span lang="en">See the experiment</span></span>
         </div>
       </a>
     </div>
+
+    <div class="ring-wrap" id="ringwrap" hidden aria-label="Proyectos en anillo 3D: arrastra o usa las flechas" data-label-en="Projects in a 3D ring: drag or use the arrows">
+      <div class="ring" id="ring"></div>
+      <div class="ring-nav"><button type="button" id="ring-prev" aria-label="Proyecto anterior" data-label-en="Previous project">‹</button><button type="button" id="ring-next" aria-label="Proyecto siguiente" data-label-en="Next project">›</button></div>
+      <div class="ring-hud"><span class="label" id="ring-cap"><span lang="es">Arrastra para girar · pulsa el de delante para abrirlo</span><span lang="en">Drag to turn · tap the front card to open it</span></span></div>
+    </div>
   </section>
 
-  <section class="routing" aria-labelledby="ruta">
+  <section class="routing" id="routing" aria-labelledby="ruta">
     <div class="sec-head"><h2 id="ruta"><span lang="es">Trayectoria</span><span lang="en">Career</span></h2><span class="label"><span lang="es">Hoja de ruta</span><span lang="en">Routing</span></span></div>
-    <ol class="ops"><li class="op"><div class="dot"></div><span class="mono">OP 10</span><strong><span lang="es">Prácticas en LEMAR</span><span lang="en">Internship at LEMAR</span></strong><span class="when"><span lang="es">jun – ago 2024</span><span lang="en">Jun – Aug 2024</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 20</span><strong><span lang="es">Beca de colaboración UPCT</span><span lang="en">Research grant at UPCT</span></strong><span class="when"><span lang="es">nov 2024 – jun 2025</span><span lang="en">Nov 2024 – Jun 2025</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 30</span><strong><span lang="es">TFG y fin del Grado (GITI)</span><span lang="en">Bachelor’s thesis and degree</span></strong><span class="when"><span lang="es">jul 2025</span><span lang="en">Jul 2025</span></span></li><li class="op"><div class="dot"></div><span class="mono">OP 40</span><strong><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span></strong><span class="when"><span lang="es">jul 2025 – hoy</span><span lang="en">Jul 2025 – present</span></span></li><li class="op now"><div class="dot"></div><span class="mono">OP 50</span><strong><span lang="es">ERP + IA: integraciones vía MCP</span><span lang="en">ERP + AI: integrations via MCP</span></strong><span class="when"><span lang="es">en Mirandir · en curso</span><span lang="en">at Mirandir · ongoing</span></span></li></ol>
-    <div class="routing-foot"><p lang="es">Experiencia y formación, en detalle en el CV.</p><p lang="en">Experience and education, in detail in the CV.</p><a class="btn primary" lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary" lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a></div>
+    <ol class="ops">
+      <li class="op"><div class="dot"></div><span class="mono">OP 10</span><strong><span lang="es">Prácticas en LEMAR</span><span lang="en">Internship at LEMAR</span></strong><span class="when"><span lang="es">jun – ago 2024</span><span lang="en">Jun – Aug 2024</span></span></li>
+      <li class="op"><div class="dot"></div><span class="mono">OP 20</span><strong><span lang="es">Beca de colaboración UPCT</span><span lang="en">Research grant at UPCT</span></strong><span class="when"><span lang="es">nov 2024 – jun 2025</span><span lang="en">Nov 2024 – Jun 2025</span></span></li>
+      <li class="op"><div class="dot"></div><span class="mono">OP 30</span><strong><span lang="es">TFG y fin del Grado (GITI)</span><span lang="en">Bachelor’s thesis and degree</span></strong><span class="when"><span lang="es">jul 2025</span><span lang="en">Jul 2025</span></span></li>
+      <li class="op"><div class="dot"></div><span class="mono">OP 40</span><strong><span lang="es">Consultora ERP en Mirandir</span><span lang="en">ERP consultant at Mirandir</span></strong><span class="when"><span lang="es">jul 2025 – hoy</span><span lang="en">Jul 2025 – present</span></span></li>
+      <li class="op now"><div class="dot"></div><span class="mono">OP 50</span><strong><span lang="es">ERP + IA: integraciones vía MCP</span><span lang="en">ERP + AI: integrations via MCP</span></strong><span class="when"><span lang="es">en Mirandir · en curso</span><span lang="en">at Mirandir · ongoing</span></span></li>
+    </ol>
+    <div class="routing-foot"><p lang="es">Experiencia y formación, en detalle en el CV.</p><p lang="en">Experience and education, in detail in the CV.</p><a class="btn primary magnet" data-spark lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary magnet" data-spark lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a></div>
   </section>
 
   <section class="certs" aria-labelledby="certs">
@@ -317,24 +442,237 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
     </div>
   </section>
 
-  <footer><span class="mono">Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span class="mono"><span lang="es">Rev. 12 · noviembre 2026</span><span lang="en">Rev. 12 · November 2026</span></span></footer>
+  <footer><span class="mono">Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span class="mono"><span lang="es">Rev. 13 · noviembre 2026</span><span lang="en">Rev. 13 · November 2026</span></span></footer>
 </main>
 
 <script src="assets/project.js"></script>
 <script>
-/* Analytics (GoatCounter): CV downloads, language changes, project cards and outbound links. */
 (function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  var $ = function(s,c){ return (c||document).querySelector(s); }, $$ = function(s,c){ return [].slice.call((c||document).querySelectorAll(s)); };
+
+  if(window.CSS && CSS.registerProperty){ try{ CSS.registerProperty({name:'--u',syntax:'<percentage>',inherits:false,initialValue:'100%'}); }catch(e){} }
+
+  /* 1. Load sequence: the title block is traced like a plotter pass, the name decodes, the key phrase is underlined. */
+  if(!reduce){
+    var rect=$('.trace rect'), caj=$('.cajetin');
+    var per=2*(caj.offsetWidth+caj.offsetHeight);
+    rect.style.strokeDasharray=per; rect.style.strokeDashoffset=per;
+    rect.animate([{strokeDashoffset:per},{strokeDashoffset:0}],{duration:2800,delay:200,easing:'cubic-bezier(.55,0,.25,1)',fill:'both'})
+      .finished.then(function(){ rect.animate([{opacity:1},{opacity:0}],{duration:1200,delay:600,fill:'forwards'}); });
+
+    var h=$('#name'), final=h.textContent, glyphs='ABCDEFGHJKLMNPRSTVXZ#/<>=+0123456789', start=performance.now()+400, dur=2600;
+    h.textContent='';
+    var spans=final.split('').map(function(ch){ var s=document.createElement('span'); s.setAttribute('aria-hidden','true'); s.textContent=ch; h.appendChild(s); return s; });
+    (function tick(t){
+      var p=Math.max(0,Math.min(1,(t-start)/dur));
+      spans.forEach(function(s,i){
+        var settle=i/spans.length;
+        if(final[i]===' '){ s.textContent=' '; return; }
+        if(p>=settle+.12){ s.textContent=final[i]; s.className=''; }
+        else { s.textContent=glyphs[(Math.random()*glyphs.length)|0]; s.className='sc'; }
+      });
+      if(p<1) requestAnimationFrame(tick);
+      else spans.forEach(function(s,i){ s.textContent=final[i]; s.className=''; });
+    })(start);
+
+    $$('.thesis em').forEach(function(em){ em.animate([{'--u':'0%'},{'--u':'100%'}],{duration:1400,delay:3000,easing:'cubic-bezier(.55,0,.25,1)',fill:'both'}); });
+  }
+
+  /* 2. Live grid and CAD readout around the cursor (desktop only). */
+  /* Only over the drawing sheet itself: never over text, cards or images. */
+  var EMPTY='html, body, main.sheet, .topbar, #proyectos, .grid, .toolbar, .chips, .sec-head';
+  var hot=$('.hotgrid'), ro=$('.readout');
+  if(fine && !reduce){
+    addEventListener('pointermove',function(e){
+      hot.style.setProperty('--cx',e.clientX+'px'); hot.style.setProperty('--cy',e.clientY+'px');
+      var bare=e.target.matches(EMPTY);
+      hot.classList.toggle('on',bare); ro.classList.toggle('on',bare);
+      if(!bare) return;
+      ro.textContent='X '+String(Math.round(e.pageX/4)).padStart(4,'0')+' · Y '+String(Math.round(e.pageY/4)).padStart(4,'0')+' mm';
+      var ox=e.clientX>innerWidth-170?-150:14; ro.style.transform='translate('+(e.clientX+ox)+'px,'+(e.clientY+16)+'px)';
+    },{passive:true});
+    document.addEventListener('pointerleave',function(){ hot.classList.remove('on'); ro.classList.remove('on'); });
+  }
+
+  /* 3. Reading progress bar. */
+  var bar=$('.progress i');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.setProperty('--p', max>0 ? (scrollY/max).toFixed(4) : 0);
+    routingProgress();
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+
+  /* 4. Counters: the final number is in the HTML; when the band comes into view it counts up from zero. */
+  function countUp(el){
+    var to=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), small=el.querySelector('small'), suffix=small?small.outerHTML:'', t0=performance.now(), d=2600;
+    (function step(t){
+      var p=Math.min(1,(t-t0)/d), v=to*(1-Math.pow(1-p,3));
+      el.innerHTML=v.toFixed(dec).replace('.',',')+suffix;
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(!e.isIntersecting) return; io.unobserve(e.target);
+      if(e.target.classList.contains('stats')) $$('[data-count]',e.target).forEach(countUp);
+      else e.target.classList.add('lift');
+    }); },{threshold:.35});
+    io.observe($('.stats'));
+    $$('.card, .routing, .certs').forEach(function(el){ io.observe(el); });
+  }
+
+  /* 5. Cards: spotlight that follows the cursor and a slight 3D tilt. */
+  if(fine && !reduce){
+    $$('.card').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        c.style.setProperty('--mx',x+'px'); c.style.setProperty('--my',y+'px');
+        var rx=((y/r.height)-.5)*-4, ry=((x/r.width)-.5)*5;
+        c.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)';
+      });
+      c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+    });
+  }
+
+  /* 6. Filters with FLIP: cards slide to their new places instead of jumping. */
+  var grid=$('#grid'), cards=$$('.card',grid), current='all';
+  function applyFilter(f){
+    current=f;
+    var first=new Map(); cards.forEach(function(c){ if(!c.hidden) first.set(c,c.getBoundingClientRect()); });
+    cards.forEach(function(c){ c.hidden = !(f==='all' || c.dataset.cat.split(' ').indexOf(f)>-1); });
+    var shown=cards.filter(function(c){ return !c.hidden; });
+    countLabel();
+    if(reduce) return;
+    shown.forEach(function(c,i){
+      var last=c.getBoundingClientRect(), f0=first.get(c);
+      if(f0){ c.animate([{transform:'translate('+(f0.left-last.left)+'px,'+(f0.top-last.top)+'px)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+      else { c.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,delay:i*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}); }
+    });
+    if(ringOn) buildRing();
+  }
+  $$('.chip').forEach(function(b){ b.addEventListener('click',function(){
+    $$('.chip').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+    applyFilter(b.dataset.f);
+  }); });
+
+  /* 7. Ring view: a 3D carousel built from the same cards. Drag, arrows or keys to turn; the front card opens. */
+  var wrap=$('#ringwrap'), ring=$('#ring'), ringOn=false, angle=0, target=0, step=0, items=[], dragging=false, lastX=0, moved=0, idle=0, raf=0;
+  function buildRing(){
+    ring.innerHTML=''; items=[];
+    var src=cards.filter(function(c){ return !c.hidden; }), n=src.length;
+    var w=innerWidth<640?190:250; wrap.style.setProperty('--w',w+'px');
+    step=360/Math.max(n,1);
+    var radius=n<3? w*0.9 : Math.round((w/2)/Math.tan(Math.PI/n))+ (innerWidth<640?40:90);
+    src.forEach(function(c,i){
+      var r=document.createElement('a'); r.className='rcard'; r.href=c.getAttribute('href');
+      var img=c.querySelector('.fig img'), fig=c.querySelector('.fig');
+      r.innerHTML='<div class="ref">'+c.querySelector('.ref').innerHTML+'</div>'+
+        '<div class="fig'+(fig.classList.contains('inset')?' inset':'')+(fig.classList.contains('pos-c')?' pos-c':'')+'">'+(img?'<img src="'+img.getAttribute('src')+'" alt="">':fig.innerHTML)+'</div>'+
+        '<div class="body"><h3>'+c.querySelector('h3').innerHTML+'</h3></div>';
+      r.dataset.a=i*step; r.dataset.r=radius;
+      r.addEventListener('click',function(e){
+        if(moved>6){ e.preventDefault(); return; }
+        if(!r.classList.contains('front')){ e.preventDefault(); target=-i*step; idle=performance.now(); }
+      });
+      ring.appendChild(r); items.push(r);
+    });
+    target=Math.round(target/step)*step; render();
+  }
+  function render(){
+    ring.style.transform='translateZ(-'+(items[0]?items[0].dataset.r:0)+'px) rotateX(-7deg) rotateY('+angle+'deg)';
+    var best=null, bestD=999;
+    items.forEach(function(r){
+      var a=+r.dataset.a, rel=((a+angle)%360+540)%360-180, d=Math.abs(rel);
+      r.style.transform='rotateY('+a+'deg) translateZ('+r.dataset.r+'px)';
+      r.style.opacity=(1-Math.min(d,180)/180*0.82).toFixed(3); r.style.zIndex=String(200-Math.round(d)); r.style.pointerEvents=d>100?'none':'';
+      if(d<bestD){ bestD=d; best=r; }
+    });
+    items.forEach(function(r){ r.classList.toggle('front',r===best); });
+    if(best) $('#ring-cap').innerHTML='<b>'+best.querySelector('.ref b').textContent+'</b> · '+best.querySelector('h3').innerHTML;
+  }
+  function loop(t){
+    if(!ringOn) return;
+    if(!dragging && !reduce && t-idle>3500) target-=0.06;   // slow drift when idle
+    angle+= (target-angle)*0.12;
+    render(); raf=requestAnimationFrame(loop);
+  }
+  function setView(v){
+    ringOn = v==='ring';
+    $$('.views button').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.v===v)); });
+    grid.hidden=ringOn; wrap.hidden=!ringOn;
+    cancelAnimationFrame(raf);
+    if(ringOn){ buildRing(); idle=performance.now(); raf=requestAnimationFrame(loop); }
+  }
+  $$('.views button').forEach(function(b){ b.addEventListener('click',function(){ setView(b.dataset.v); }); });
+  $('#ring-prev').addEventListener('click',function(){ target=Math.round(target/step)*step+step; idle=performance.now(); });
+  $('#ring-next').addEventListener('click',function(){ target=Math.round(target/step)*step-step; idle=performance.now(); });
+  wrap.addEventListener('pointerdown',function(e){ if(e.target.closest('.ring-nav button')) return; dragging=true; moved=0; lastX=e.clientX; idle=performance.now(); });
+  addEventListener('pointermove',function(e){ if(!dragging) return; var dx=e.clientX-lastX; lastX=e.clientX; moved+=Math.abs(dx); target+=dx*0.35; angle=target; });
+  addEventListener('pointerup',function(){ if(!dragging) return; dragging=false; target=Math.round(target/step)*step; idle=performance.now(); });
+  wrap.tabIndex=0;
+  wrap.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ $('#ring-prev').click(); e.preventDefault(); }
+    if(e.key==='ArrowRight'){ $('#ring-next').click(); e.preventDefault(); }
+    if(e.key==='Enter'){ var f=$('.rcard.front'); if(f) location.href=f.href; }
+  });
+  addEventListener('resize',function(){ if(ringOn) buildRing(); });
+
+  /* 8. Routing traced with the scroll: the line grows and each operation lights up as it is passed. */
+  var routing=$('#routing'), ops=$$('.op'), opsList=$('.ops');
+  function routingProgress(){
+    if(reduce) return;
+    var r=routing.getBoundingClientRect(), p=(innerHeight*0.85-r.top)/(r.height*0.9);
+    p=Math.max(0,Math.min(1,p));
+    opsList.style.setProperty('--r',p.toFixed(3));
+    ops.forEach(function(o,i){ o.classList.toggle('lit', p>=i/(ops.length-1)-0.02); });
+  }
+  if(!reduce) routingProgress();
+
+  /* 9. Magnetic buttons and sparks on the CV download. */
+  if(fine && !reduce){
+    $$('.magnet').forEach(function(b){
+      b.addEventListener('pointermove',function(e){ var r=b.getBoundingClientRect(); b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'; });
+      b.addEventListener('pointerleave',function(){ b.style.transform=''; });
+    });
+  }
+  $$('[data-spark]').forEach(function(b){ b.addEventListener('click',function(e){
+    if(reduce) return;
+    var cs=getComputedStyle(document.documentElement), cols=[cs.getPropertyValue('--accent'),cs.getPropertyValue('--ink')];
+    for(var i=0;i<12;i++){
+      var s=document.createElement('i'); s.className='spark'; s.style.background=cols[i%2];
+      s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px'; document.body.appendChild(s);
+      var a=(i/12)*Math.PI*2, d=34+Math.random()*22;
+      s.animate([{transform:'rotate('+(a*57.3+90)+'deg) translateY(0)',opacity:1},{transform:'rotate('+(a*57.3+90)+'deg) translateY(-'+d+'px)',opacity:0}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(el){ return function(){ el.remove(); }; })(s);
+    }
+  }); });
+
+  /* Language: the visible counts follow the language chosen in the switch (assets/project.js does the rest). */
+  function countLabel(){
+    var n=cards.filter(function(c){ return !c.hidden; }).length, en=document.documentElement.lang==='en';
+    $('#count-label').textContent=n+(en?(n===1?' drawing':' drawings'):(n===1?' plano':' planos'));
+  }
+  $$('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ countLabel(); if(ringOn) render(); }); });
+  countLabel();
+
+  /* Analytics (GoatCounter): CV downloads, language changes, filters, views, project cards and outbound links. */
   function gc(path){ try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:path, event:true}); }catch(e){} }
   function slug(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50); }
-  document.addEventListener('click', function(e){
-    var a=e.target.closest('a, .lang-switch button');
-    if(!a) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a, button'); if(!a) return;
     if(a.dataset.gc){ gc(a.dataset.gc); return; }
     if(a.matches('.lang-switch button')){ gc('idioma-'+a.dataset.lang); return; }
-    if(a.classList.contains('card')){ gc('abre-'+slug(a.getAttribute('href'))); return; }
+    if(a.matches('.chip')){ gc('filtro-'+a.dataset.f); return; }
+    if(a.matches('.views button')){ gc('vista-'+a.dataset.v); return; }
+    if(a.matches('.card, .rcard')){ gc('abre-'+slug(a.getAttribute('href'))); return; }
     if(a.hostname && a.hostname!==location.hostname){ gc('enlace-'+slug(a.hostname+a.pathname)); }
   });
+
+  onScroll();
 })();
+
 </script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
