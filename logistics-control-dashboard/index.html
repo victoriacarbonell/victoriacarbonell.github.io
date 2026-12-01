@@ -99,7 +99,7 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3re
 .demo figcaption{margin-top:8px}
 
 /* Scroll-driven presentation video (desktop): the video stays in view and the scroll moves it frame by frame. */
-.scrolly.on{height:330vh; position:relative}
+.scrolly.on{height:820vh; position:relative}
 .scrolly.on .demo{position:sticky; top:16px}
 .scrolly.on .demo video{max-height:calc(100vh - 170px); width:auto; max-width:100%; margin:0 auto}
 .chapters{margin-top:12px}
@@ -335,7 +335,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
     <div class="chapters" id="chapters" hidden>
       <div class="rail"><b id="rail-fill"></b></div>
-      <div class="ticks"><button type="button" data-t="0"><i></i><span lang="es">El problema</span><span lang="en">The problem</span></button><button type="button" data-t="3.5"><i></i><span lang="es">Una pantalla</span><span lang="en">One screen</span></button><button type="button" data-t="7"><i></i><span lang="es">Lo urgente</span><span lang="en">What needs action</span></button><button type="button" data-t="10.5"><i></i><span lang="es">Desglose</span><span lang="en">Drill-down</span></button><button type="button" data-t="15"><i></i><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></button><button type="button" data-t="18.7"><i></i><span lang="es">Stock</span><span lang="en">Stock</span></button><button type="button" data-t="22"><i></i><span lang="es">Excel</span><span lang="en">Excel</span></button><button type="button" data-t="26.5"><i></i><span lang="es">Móvil</span><span lang="en">Mobile</span></button><button type="button" data-t="31"><i></i><span lang="es">App Store</span><span lang="en">App Store</span></button></div>
+      <div class="ticks"><button type="button" data-t="0" data-k="2.2"><i></i><span lang="es">El problema</span><span lang="en">The problem</span></button><button type="button" data-t="3.5" data-k="5.3"><i></i><span lang="es">Una pantalla</span><span lang="en">One screen</span></button><button type="button" data-t="7" data-k="9.2"><i></i><span lang="es">Lo urgente</span><span lang="en">What needs action</span></button><button type="button" data-t="10.5" data-k="13.6"><i></i><span lang="es">Desglose</span><span lang="en">Drill-down</span></button><button type="button" data-t="15" data-k="17.4"><i></i><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></button><button type="button" data-t="18.7" data-k="20.6"><i></i><span lang="es">Stock</span><span lang="en">Stock</span></button><button type="button" data-t="22" data-k="25.2"><i></i><span lang="es">Excel</span><span lang="en">Excel</span></button><button type="button" data-t="26.5" data-k="29.2"><i></i><span lang="es">Móvil</span><span lang="en">Mobile</span></button><button type="button" data-t="31" data-k="34"><i></i><span lang="es">App Store</span><span lang="en">App Store</span></button></div>
       <div class="scrub-meta"><span><span lang="es">Desplázate para avanzar el vídeo</span><span lang="en">Scroll to move through the video</span></span><span class="mono" id="scrub-time">0:00 / 0:36</span></div>
     </div>
     <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
@@ -690,9 +690,21 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     function fmt(t){ t=Math.max(0,Math.round(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
     function range(){ var r=scrolly.getBoundingClientRect(); return {top:scrollY+r.top, len:Math.max(1, scrolly.offsetHeight-innerHeight*0.85)}; }
     function progress(){ var g=range(); return Math.max(0, Math.min(1, (scrollY-g.top+innerHeight*0.12)/g.len)); }
+    /* Stepped timeline: the scroll track is split into one segment per chapter. In each segment the video plays to the
+       chapter's key frame, holds there for the middle part of the segment, then plays on to the next chapter. */
+    var N=ticks.length, START=ticks.map(function(b){ return +b.dataset.t; }), KEY=ticks.map(function(b){ return +b.dataset.k; });
+    var IN=0.28, HOLD=0.72;                        // share of each segment: play in · hold · play out
+    function ease(x){ return x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2; }
+    function timeAt(p){
+      var f=Math.min(N-1e-6, p*N), i=Math.floor(f), u=f-i;
+      var a=START[i], k=KEY[i], z=i<N-1 ? START[i+1] : Math.max(k, dur-0.05);
+      if(u<IN) return a+(k-a)*ease(u/IN);
+      if(u<HOLD || i===N-1) return k;
+      return k+(z-k)*ease((u-HOLD)/(1-HOLD));
+    }
     function paint(p){
       fill.style.setProperty('--p', p.toFixed(4));
-      var t=p*dur; timeEl.textContent=fmt(t)+' / '+fmt(dur);
+      var t=timeAt(p); timeEl.textContent=fmt(t)+' / '+fmt(dur);
       ticks.forEach(function(b,i){
         var a=+b.dataset.t, z=i<ticks.length-1 ? +ticks[i+1].dataset.t : dur+1;
         b.classList.toggle('done', t>=z); b.classList.toggle('now', t>=a && t<z);
@@ -704,15 +716,15 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     }, {once:true});
     (function loop(){
       if(scrolly.classList.contains('on')){
-        var p=progress(); target=p*Math.max(0, dur-0.05); paint(p);
+        var p=progress(); target=Math.min(timeAt(p), Math.max(0, dur-0.05)); paint(p);
         if(ready && !vid.seeking && Math.abs(vid.currentTime-target)>0.03){
           vid.currentTime = vid.currentTime + (target-vid.currentTime)*0.35;
         }
         requestAnimationFrame(loop);
       }
     })();
-    ticks.forEach(function(b){ b.addEventListener('click',function(){
-      var g=range(); scrollTo({top:g.top-innerHeight*0.12+(+b.dataset.t/dur)*g.len+2, behavior:'smooth'});
+    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // jump to the middle of the chapter's pause
+      var g=range(); scrollTo({top:g.top-innerHeight*0.12+((i+(IN+HOLD)/2)/N)*g.len, behavior:'smooth'});
     }); });
   }
 
