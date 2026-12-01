@@ -714,15 +714,19 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     vid.addEventListener('error',function(){   // fall back to the normal video if the scroll version cannot load
       scrolly.classList.remove('on'); chap.hidden=true; vid.src=normalSrc; vid.setAttribute('controls',''); vid.loop=true; autoplay();
     }, {once:true});
-    (function loop(){
+    /* Speed limit: however fast the visitor scrolls, the video never moves faster than MAX_RATE seconds of video
+       per second; it catches up with the scroll position at that pace. */
+    var MAX_RATE=1, shown=0, last=0;
+    (function loop(now){
       if(scrolly.classList.contains('on')){
+        var dt=last? Math.min(0.1,(now-last)/1000) : 0; last=now||0;
         var p=progress(); target=Math.min(timeAt(p), Math.max(0, dur-0.05)); paint(p);
-        if(ready && !vid.seeking && Math.abs(vid.currentTime-target)>0.03){
-          vid.currentTime = vid.currentTime + (target-vid.currentTime)*0.35;
-        }
+        var step=MAX_RATE*dt, diff=target-shown;
+        shown += Math.abs(diff)<=step ? diff : (diff>0?step:-step);
+        if(ready && !vid.seeking && Math.abs(vid.currentTime-shown)>0.02) vid.currentTime=shown;
         requestAnimationFrame(loop);
       }
-    })();
+    })(0);
     ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // jump to the middle of the chapter's pause
       var g=range(); scrollTo({top:g.top-innerHeight*0.12+((i+(IN+HOLD)/2)/N)*g.len, behavior:'smooth'});
     }); });
