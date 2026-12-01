@@ -723,16 +723,18 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     function inRegion(){ var y=scrollY; return y>=posOf(0)-2 && y<=posOf(1)+2; }
     function sceneOf(q){ return Math.max(0, Math.min(N-1, Math.floor(q*N))); }
     function busy(){ return TR || performance.now()<holdUntil; }
-    addEventListener('wheel',function(e){ if(busy() && inRegion()) e.preventDefault(); },{passive:false});
-    addEventListener('touchmove',function(e){ if(busy() && inRegion()) e.preventDefault(); },{passive:false});
+    var lastInput=0; function felt(){ lastInput=performance.now(); }   // scenes react only to scrolling by hand, not to links or jumps
+    addEventListener('wheel',function(e){ felt(); if(busy() && inRegion()) e.preventDefault(); },{passive:false});
+    addEventListener('touchmove',function(e){ felt(); if(busy() && inRegion()) e.preventDefault(); },{passive:false});
     addEventListener('keydown',function(e){
+      if(/^(ArrowDown|ArrowUp|PageDown|PageUp| |Spacebar)$/.test(e.key)) felt();
       if(busy() && inRegion() && /^(ArrowDown|ArrowUp|PageDown|PageUp| |Spacebar|Home|End)$/.test(e.key)) e.preventDefault();
     });
     (function loop(now){
       if(scrolly.classList.contains('on')){
         var dt=last? Math.min(0.1,(now-last)/1000) : 0; last=now||0;
         var p=progress();
-        if(ready && !TR && inRegion()){
+        if(ready && !TR && inRegion() && performance.now()-lastInput<400 && Math.abs(p-pShown)<1.5/N){
           var c=sceneOf(pShown);
           if(p>he(c)+0.0008 && c<N-1) TR={to:hm(c+1)};
           else if(p<hs(c)-0.0008 && c>0) TR={to:hm(c-1)};
@@ -749,6 +751,10 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
           if(pShown===TR.to){ TR=null; holdUntil=performance.now()+450; }
         } else if(!busy() || !inRegion()) { pShown=p; }
         else { scrollTo(0, posOf(pShown)); }     // swallow inertia right after a transition
+        /* Keep the background grid still while the video section is pinned: the grid moves with the scroll
+           everywhere else, so its offset is the scroll distance travelled inside this section (no jump on entry or exit). */
+        var a0=posOf(0), a1=posOf(1), off=Math.min(Math.max(scrollY,a0),a1)-a0;
+        document.body.style.backgroundPosition='0 '+off.toFixed(1)+'px';
         target=Math.min(timeAt(pShown), Math.max(0, dur-0.05)); paint(pShown);
         var step=MAX_RATE*dt, diff=target-shown;
         shown += Math.abs(diff)<=step ? diff : (diff>0?step:-step);
