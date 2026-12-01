@@ -714,21 +714,50 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     vid.addEventListener('error',function(){   // fall back to the normal video if the scroll version cannot load
       scrolly.classList.remove('on'); chap.hidden=true; vid.src=normalSrc; vid.setAttribute('controls',''); vid.loop=true; autoplay();
     }, {once:true});
-    /* Speed limit: however fast the visitor scrolls, the video never moves faster than MAX_RATE seconds of video
-       per second; it catches up with the scroll position at that pace. */
-    var MAX_RATE=1, shown=0, last=0;
+    /* Scene by scene. In each pause the visitor scrolls freely. Scrolling past the end of a pause starts a transition:
+       the video plays at normal speed to the next (or previous) headline and the page moves with it, while scroll
+       input is held until it arrives. The video never moves faster than MAX_RATE seconds per second. */
+    var MAX_RATE=1, shown=0, last=0, pShown=0, TR=null, holdUntil=0;
+    function hs(i){ return (i+IN)/N; } function he(i){ return (i+HOLD)/N; } function hm(i){ return (i+(IN+HOLD)/2)/N; }
+    function posOf(q){ var g=range(); return g.top-innerHeight*0.12+q*g.len; }
+    function inRegion(){ var y=scrollY; return y>=posOf(0)-2 && y<=posOf(1)+2; }
+    function sceneOf(q){ return Math.max(0, Math.min(N-1, Math.floor(q*N))); }
+    function busy(){ return TR || performance.now()<holdUntil; }
+    addEventListener('wheel',function(e){ if(busy() && inRegion()) e.preventDefault(); },{passive:false});
+    addEventListener('touchmove',function(e){ if(busy() && inRegion()) e.preventDefault(); },{passive:false});
+    addEventListener('keydown',function(e){
+      if(busy() && inRegion() && /^(ArrowDown|ArrowUp|PageDown|PageUp| |Spacebar|Home|End)$/.test(e.key)) e.preventDefault();
+    });
     (function loop(now){
       if(scrolly.classList.contains('on')){
         var dt=last? Math.min(0.1,(now-last)/1000) : 0; last=now||0;
-        var p=progress(); target=Math.min(timeAt(p), Math.max(0, dur-0.05)); paint(p);
+        var p=progress();
+        if(ready && !TR && inRegion()){
+          var c=sceneOf(pShown);
+          if(p>he(c)+0.0008 && c<N-1) TR={to:hm(c+1)};
+          else if(p<hs(c)-0.0008 && c>0) TR={to:hm(c-1)};
+        }
+        if(TR){
+          var budget=MAX_RATE*dt, q=pShown, dir=TR.to>q?1:-1;
+          while((TR.to-q)*dir>0 && budget>1e-6){        // walk along the timeline spending at most `budget` seconds of video
+            var nq=q+dir*0.0004; if((TR.to-nq)*dir<0) nq=TR.to;
+            var cost=Math.abs(timeAt(nq)-timeAt(q));
+            if(cost<=budget){ budget-=cost; q=nq; }
+            else { q+= (nq-q)*(budget/cost); budget=0; }
+          }
+          pShown=q; scrollTo(0, posOf(pShown));
+          if(pShown===TR.to){ TR=null; holdUntil=performance.now()+450; }
+        } else if(!busy() || !inRegion()) { pShown=p; }
+        else { scrollTo(0, posOf(pShown)); }     // swallow inertia right after a transition
+        target=Math.min(timeAt(pShown), Math.max(0, dur-0.05)); paint(pShown);
         var step=MAX_RATE*dt, diff=target-shown;
         shown += Math.abs(diff)<=step ? diff : (diff>0?step:-step);
         if(ready && !vid.seeking && Math.abs(vid.currentTime-shown)>0.02) vid.currentTime=shown;
         requestAnimationFrame(loop);
       }
     })(0);
-    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // jump to the middle of the chapter's pause
-      var g=range(); scrollTo({top:g.top-innerHeight*0.12+((i+(IN+HOLD)/2)/N)*g.len, behavior:'smooth'});
+    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // jump straight to the chapter's pause
+      TR=null; holdUntil=0; pShown=hm(i); shown=timeAt(pShown); scrollTo(0, posOf(pShown));
     }); });
   }
 
