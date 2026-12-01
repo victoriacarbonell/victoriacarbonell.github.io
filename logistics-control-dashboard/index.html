@@ -115,6 +115,67 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3re
 .scrub-meta{display:flex; justify-content:space-between; gap:12px; margin-top:10px; font-size:.8rem; color:var(--muted)}
 @media (prefers-reduced-motion:reduce){ .ticks button i{transition:none} }
 
+/* Mini dashboard (Try it): every figure comes from one list of example transfers; clicking a figure lists them. */
+.md{border:1px solid var(--line); background:var(--paper)}
+.md-bar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; background:var(--sheet); border-bottom:1px solid var(--line)}
+.md-bar strong{font-family:var(--display); font-size:1rem}
+.md-filters{display:flex; flex-wrap:wrap; gap:8px}
+.md-seg{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
+.md-seg button{font:500 .72rem var(--mono); letter-spacing:.04em; padding:6px 10px; border:0; background:none; color:var(--muted); cursor:pointer}
+.md-seg button + button{border-left:1px solid var(--line)}
+.md-seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+.md-seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.md-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; padding:12px}
+.md-card{display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; background:var(--sheet); border:1px solid var(--line); border-radius:4px; padding:12px 14px; color:var(--ink); font:inherit; min-width:0}
+button.md-card{cursor:pointer; transition:border-color .2s, transform .2s}
+button.md-card:hover{border-color:var(--ink); transform:translateY(-2px)}
+.md-card.on, .md-ring.on{outline:2px solid var(--accent); outline-offset:-2px}
+.md-l{font:500 .7rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.md-card > b{font-family:var(--display); font-size:2.2rem; line-height:1.05; font-variant-numeric:tabular-nums}
+.md-sub{font-size:.84rem; color:var(--muted)}
+.md-sub[data-q]{cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
+.md-sub[data-q]:hover{color:var(--ink); text-decoration-color:var(--accent)}
+.md-ontime, .md-stock{grid-column:span 3}
+.md-ontime{display:grid; grid-template-columns:1fr; gap:8px}
+.md-rings{display:flex; flex-wrap:wrap; gap:12px 28px}
+.md-ring{display:grid; grid-template-columns:64px auto; grid-template-rows:auto auto; column-gap:12px; align-items:center; background:none; border:0; padding:4px; color:var(--ink); font:inherit; cursor:pointer; border-radius:4px; text-align:left}
+.md-ring svg{grid-row:1 / span 2; width:64px; height:64px; transform:rotate(-90deg)}
+.md-ring circle{fill:none; stroke-width:7}
+.md-ring .trk{stroke:var(--line)}
+.md-ring .arc{stroke:var(--ink); stroke-linecap:round; stroke-dasharray:163.4; stroke-dashoffset:163.4; transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.md-ring:hover .arc{stroke:var(--accent)}
+.md-ring b{font-family:var(--display); font-size:1.5rem; line-height:1; font-variant-numeric:tabular-nums}
+.md-ring > span{font-size:.84rem; color:var(--muted)}
+.md-bars{display:grid; gap:8px; width:100%; margin:4px 0 2px}
+.md-bars div{display:grid; grid-template-columns:44px 1fr auto; gap:10px; align-items:center; font:500 .74rem var(--mono)}
+.md-bars i{display:block; height:12px; background:var(--ink); border-radius:2px; transform-origin:0 50%; transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.md-bars em{font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums}
+.md-list{margin:0 12px 12px; background:var(--sheet); border:1px solid var(--ink)}
+.md-list-hd{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-bottom:1px solid var(--line)}
+.md-list-hd strong{font-family:var(--display)}
+.md-list-hd button{font:500 .72rem var(--mono); text-transform:uppercase; letter-spacing:.06em; border:1px solid var(--line); background:var(--sheet); color:var(--ink); padding:5px 9px; border-radius:3px; cursor:pointer}
+.md-table-wrap{overflow-x:auto}
+.md-list table{width:100%; border-collapse:collapse; font-size:.86rem}
+.md-list th{font:500 .66rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:left; padding:7px 12px; border-bottom:1px solid var(--line); white-space:nowrap}
+.md-list td{padding:7px 12px; border-bottom:1px dashed var(--line); white-space:nowrap; font-variant-numeric:tabular-nums}
+.md-list td:first-child{font-family:var(--mono); font-size:.8rem}
+.md-list tr:last-child td{border-bottom:0}
+.md-tag{font:500 .66rem var(--mono); letter-spacing:.04em; padding:2px 6px; border-radius:3px; border:1px solid var(--line); color:var(--muted)}
+.md-tag.late{border-color:var(--accent); color:var(--ink); background:var(--accent-soft)}
+.md-tag.ok{border-color:var(--ink); color:var(--ink)}
+.md-list tr{animation:md-row .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes md-row{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+@media (max-width:760px){ .md-grid{grid-template-columns:1fr} .md-ontime, .md-stock{grid-column:auto} .md-list thead{display:none} .md-list table, .md-list tbody{display:block}
+  .md-list tr{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:9px 12px; border-bottom:1px dashed var(--line)}
+  .md-list tr:last-child{border-bottom:0}
+  .md-list td{padding:0; border:0; white-space:normal; min-width:0}
+  .md-list td:nth-child(1){grid-column:1; grid-row:1}
+  .md-list td:nth-child(5){grid-column:2; grid-row:1; text-align:right}
+  .md-list td:nth-child(2){grid-column:1; grid-row:2; color:var(--muted)}
+  .md-list td:nth-child(4){grid-column:2; grid-row:2; text-align:right; color:var(--muted)}
+  .md-list td:nth-child(3){display:none} }
+@media (prefers-reduced-motion:reduce){ .md-ring .arc, .md-bars i, button.md-card{transition:none} .md-list tr{animation:none} button.md-card:hover{transform:none} }
+
 /* Sections */
 section.panel{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
 .panel-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 14px}
@@ -280,6 +341,46 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
   </figure>
   </div>
+
+  <section class="panel" aria-labelledby="pruebalo">
+    <div class="panel-head"><h2 id="pruebalo"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2><span class="label"><span lang="es">Versión reducida · datos de ejemplo</span><span lang="en">Mini version · example data</span></span></div>
+    <p class="lead" lang="es">Cambia el periodo o el almacén y pulsa cualquier cifra: se abre la lista exacta de albaranes que la forman, como en Odoo.</p>
+    <p class="lead" lang="en">Change the period or the warehouse and click any figure: the exact list of transfers behind it opens, just as in Odoo.</p>
+    <div class="md" id="md">
+      <div class="md-bar">
+        <strong><span lang="es">Dashboard logístico</span><span lang="en">Logistics dashboard</span></strong>
+        <div class="md-filters">
+          <div class="md-seg" role="group" aria-label="Periodo" data-label-en="Period">
+            <button type="button" data-period="month" aria-pressed="true"><span lang="es">Este mes</span><span lang="en">This month</span></button><button type="button" data-period="quarter" aria-pressed="false"><span lang="es">Este trimestre</span><span lang="en">This quarter</span></button>
+          </div>
+          <div class="md-seg" role="group" aria-label="Almacén" data-label-en="Warehouse">
+            <button type="button" data-wh="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button><button type="button" data-wh="WH" aria-pressed="false">WH</button><button type="button" data-wh="HUB" aria-pressed="false">HUB</button>
+          </div>
+        </div>
+      </div>
+      <div class="md-grid">
+        <button type="button" class="md-card" data-q="rec_pending"><span class="md-l"><span lang="es">Recepciones pendientes</span><span lang="en">Pending receipts</span></span><b data-v="rec_pending">8</b><span class="md-sub" data-q="rec_late"><span data-v="rec_late">6</span> <span lang="es">con retraso</span><span lang="en">late</span></span></button>
+        <button type="button" class="md-card" data-q="del_pending"><span class="md-l"><span lang="es">Entregas pendientes</span><span lang="en">Pending deliveries</span></span><b data-v="del_pending">15</b><span class="md-sub" data-q="del_late"><span data-v="del_late">8</span> <span lang="es">con retraso</span><span lang="en">late</span></span></button>
+        <button type="button" class="md-card" data-q="arrivals"><span class="md-l"><span lang="es">Llegadas esta semana</span><span lang="en">Arrivals this week</span></span><b data-v="arrivals">5</b><span class="md-sub"><span lang="es">Próxima:</span><span lang="en">Next:</span> <span data-v="next">26 nov</span></span></button>
+        <div class="md-card md-ontime">
+          <span class="md-l"><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></span>
+          <div class="md-rings">
+            <button type="button" class="md-ring" data-q="del_done"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="arc" data-arc="del" style="stroke-dashoffset:32.7"/></svg><b data-v="del_pct">80 %</b><span><span lang="es">Entregas</span><span lang="en">Deliveries</span> · <span data-v="del_frac">8 / 10</span></span></button>
+            <button type="button" class="md-ring" data-q="rec_done"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="arc" data-arc="rec" style="stroke-dashoffset:40.9"/></svg><b data-v="rec_pct">75 %</b><span><span lang="es">Recepciones</span><span lang="en">Receipts</span> · <span data-v="rec_frac">3 / 4</span></span></button>
+          </div>
+        </div>
+        <div class="md-card md-stock">
+          <span class="md-l"><span lang="es">Stock por almacén</span><span lang="en">Stock by warehouse</span></span>
+          <div class="md-bars" id="md-bars"></div>
+          <span class="md-sub"><span data-v="stock_total">5.653</span> <span lang="es">unidades</span><span lang="en">units</span></span>
+        </div>
+      </div>
+      <div class="md-list" id="md-list" hidden>
+        <div class="md-list-hd"><strong id="md-list-title"></strong><button type="button" id="md-close"><span lang="es">Cerrar</span><span lang="en">Close</span></button></div>
+        <div class="md-table-wrap"><table><thead><tr><th><span lang="es">Referencia</span><span lang="en">Reference</span></th><th><span lang="es">Contacto</span><span lang="en">Contact</span></th><th><span lang="es">Fecha prevista</span><span lang="en">Scheduled</span></th><th><span lang="es">Fecha límite</span><span lang="en">Deadline</span></th><th><span lang="es">Estado</span><span lang="en">Status</span></th></tr></thead><tbody id="md-rows"></tbody></table></div>
+      </div>
+    </div>
+  </section>
 
   <section class="panel" aria-labelledby="que-muestra">
     <div class="panel-head"><h2 id="que-muestra"><span lang="es">Qué muestra</span><span lang="en">What it shows</span></h2><span class="label"><span lang="es">Una pantalla, todo el almacén</span><span lang="en">One screen, the whole warehouse</span></span></div>
@@ -469,6 +570,103 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   /* Disabled App Store button while the module isn't published. */
   var store=document.getElementById('appstore-link');
   store.addEventListener('click',function(e){ if(store.getAttribute('aria-disabled')==='true') e.preventDefault(); });
+
+  /* Mini dashboard (Try it). Example transfers; "today" is 25 Nov 2026. Pending figures follow the warehouse filter;
+     done figures (on-time rate) follow the period too. Every figure is a filter over the same list. */
+  (function(){
+    var md=document.getElementById('md'); if(!md) return;
+    var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var TODAY='2026-11-25', WEEK=['2026-11-23','2026-11-29'], PERIOD={month:['2026-11-01','2026-11-30'], quarter:['2026-10-01','2026-12-31']};
+    var P=['Wood Corner','Gemini Furniture','The Jackson Group','Azure Interior','Deco Addict','Ready Mat','Lumber Inc'];
+    var R=[];
+    function add(ref,partner,type,wh,sched,deadline,done){ R.push({ref:ref,partner:partner,type:type,wh:wh,sched:sched,deadline:deadline,done:done||null}); }
+    // Pending receipts: 8 (6 late), 5 scheduled this week
+    add('WH/IN/00010','Wood Corner','in','WH','2026-11-18','2026-11-20');
+    add('WH/IN/00012','Ready Mat','in','WH','2026-11-19','2026-11-21');
+    add('WH/IN/00014','Azure Interior','in','WH','2026-11-23','2026-11-24');
+    add('WH/IN/00015','Deco Addict','in','WH','2026-11-24','2026-11-24');
+    add('WH/IN/00017','Wood Corner','in','WH','2026-11-26','2026-11-28');
+    add('HUB/IN/00003','Gemini Furniture','in','HUB','2026-11-17','2026-11-19');
+    add('HUB/IN/00004','Lumber Inc','in','HUB','2026-11-24','2026-11-24');
+    add('HUB/IN/00005','The Jackson Group','in','HUB','2026-11-28','2026-12-01');
+    // Pending deliveries: 15 (8 late): WH 10 (5 late), HUB 5 (3 late)
+    function seq(prefix,start,n,wh,type,lateN,mk){ for(var i=0;i<n;i++){ var late=i<lateN; var d1=late? '2026-11-'+String(12+i).padStart(2,'0') : '2026-11-'+String(25+(i%5)).padStart(2,'0');
+      var dl=late? '2026-11-'+String(14+i).padStart(2,'0') : '2026-11-'+String(27+(i%4)).padStart(2,'0'); add(prefix+String(start+i).padStart(5,'0'),P[(start+i)%P.length],type,wh,d1,dl, mk?mk(i):null); } }
+    seq('WH/OUT/',31,10,'WH','out',5); seq('HUB/OUT/',12,5,'HUB','out',3);
+    // Done in the period: day of completion vs deadline decides on-time
+    function done(prefix,start,n,wh,type,onTime,month){ for(var i=0;i<n;i++){ var day=String(3+i*2).padStart(2,'0'), mm=month; var dl=mm+'-'+day, dn=i<onTime? dl : mm+'-'+String(4+i*2).padStart(2,'0');
+      add(prefix+String(start+i).padStart(5,'0'),P[(start+i+3)%P.length],type,wh,dl,dl,dn); } }
+    done('WH/OUT/',11,7,'WH','out',6,'2026-11'); done('HUB/OUT/',2,3,'HUB','out',2,'2026-11');
+    done('WH/IN/',6,3,'WH','in',2,'2026-11');    done('HUB/IN/',1,1,'HUB','in',1,'2026-11');
+    done('WH/OUT/',1,9,'WH','out',7,'2026-10');  done('HUB/OUT/',101,5,'HUB','out',4,'2026-10');
+    done('WH/IN/',1,5,'WH','in',4,'2026-10');    done('HUB/IN/',101,3,'HUB','in',2,'2026-10');
+    var STOCK={WH:4000, HUB:1653};
+    var state={period:'month', wh:'all'}, open=null;
+    var en=function(){ return document.documentElement.lang==='en'; };
+    function inWh(r){ return state.wh==='all' || r.wh===state.wh; }
+    function inPeriod(r){ var p=PERIOD[state.period]; return r.done && r.done>=p[0] && r.done<=p[1]; }
+    var Q={
+      rec_pending:function(r){ return r.type==='in' && !r.done; },
+      rec_late:function(r){ return r.type==='in' && !r.done && r.deadline<TODAY; },
+      del_pending:function(r){ return r.type==='out' && !r.done; },
+      del_late:function(r){ return r.type==='out' && !r.done && r.deadline<TODAY; },
+      arrivals:function(r){ return r.type==='in' && !r.done && r.sched>=WEEK[0] && r.sched<=WEEK[1]; },
+      del_done:function(r){ return r.type==='out' && inPeriod(r); },
+      rec_done:function(r){ return r.type==='in' && inPeriod(r); }
+    };
+    var TITLE={rec_pending:['Recepciones pendientes','Pending receipts'], rec_late:['Recepciones con retraso','Late receipts'], del_pending:['Entregas pendientes','Pending deliveries'],
+      del_late:['Entregas con retraso','Late deliveries'], arrivals:['Llegadas esta semana','Arrivals this week'], del_done:['Entregas realizadas en el periodo','Deliveries done in the period'], rec_done:['Recepciones realizadas en el periodo','Receipts done in the period']};
+    function rows(q){ return R.filter(function(r){ return inWh(r) && Q[q](r); }); }
+    function fmtDate(d){ var m=+d.slice(5,7), day=+d.slice(8,10); var es=['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic'], e=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return en()? e[m-1]+' '+day : day+' '+es[m-1]; }
+    function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en()? ',' : '.'); }
+    function tween(el, to, suffix){
+      var from=parseFloat(el.dataset.n||to); el.dataset.n=to; if(reduce || from===to){ el.textContent=num(to)+(suffix||''); return; }
+      var t0=performance.now(), d=600; (function st(t){ var p=Math.min(1,(t-t0)/d), v=Math.round(from+(to-from)*(1-Math.pow(1-p,3))); el.textContent=num(v)+(suffix||''); if(p<1) requestAnimationFrame(st); })(t0);
+    }
+    function set(key, val, suffix){ [].forEach.call(md.querySelectorAll('[data-v="'+key+'"]'), function(el){ if(typeof val==='number') tween(el,val,suffix); else el.textContent=val; }); }
+    function update(){
+      ['rec_pending','rec_late','del_pending','del_late','arrivals'].forEach(function(k){ set(k, rows(k).length); });
+      var next=rows('arrivals').filter(function(r){ return r.sched>=TODAY; }).sort(function(a,b){ return a.sched<b.sched?-1:1; })[0];
+      set('next', next? fmtDate(next.sched) : '—');
+      ['del','rec'].forEach(function(k){
+        var all=rows(k+'_done'), ok=all.filter(function(r){ return r.done<=r.deadline; }).length, pct=all.length? Math.round(ok/all.length*100) : 0;
+        set(k+'_pct', pct, ' %'); set(k+'_frac', ok+' / '+all.length);
+        md.querySelector('[data-arc="'+k+'"]').style.strokeDashoffset=(163.4*(1-pct/100)).toFixed(1);
+      });
+      var whs=state.wh==='all'? ['WH','HUB'] : [state.wh], max=Math.max(STOCK.WH,STOCK.HUB), bars=document.getElementById('md-bars');
+      bars.innerHTML=whs.map(function(w){ return '<div><span>'+w+'</span><i style="transform:scaleX('+(STOCK[w]/max).toFixed(3)+')"></i><em>'+num(STOCK[w])+'</em></div>'; }).join('');
+      set('stock_total', whs.reduce(function(s,w){ return s+STOCK[w]; },0));
+      if(open) show(open);
+    }
+    function show(q){
+      open=q; var list=rows(q), isDone=q.indexOf('_done')>-1;
+      document.getElementById('md-list-title').textContent=TITLE[q][en()?1:0]+' · '+list.length;
+      document.getElementById('md-rows').innerHTML=list.map(function(r){
+        var tag;
+        if(isDone){ var ok=r.done<=r.deadline; tag='<span class="md-tag '+(ok?'ok':'late')+'">'+(ok?(en()?'On time':'A tiempo'):(en()?'Late':'Con retraso'))+'</span>'; }
+        else { var late=r.deadline<TODAY; tag='<span class="md-tag'+(late?' late':'')+'">'+(late?(en()?'Late':'Con retraso'):(en()?'Ready':'Preparado'))+'</span>'; }
+        return '<tr><td>'+r.ref+'</td><td>'+r.partner+'</td><td>'+fmtDate(isDone?r.done:r.sched)+'</td><td>'+fmtDate(r.deadline)+'</td><td>'+tag+'</td></tr>';
+      }).join('');
+      [].forEach.call(md.querySelectorAll('.md-card, .md-ring'),function(c){ c.classList.toggle('on', c.dataset.q===q); });
+      var box=document.getElementById('md-list'); var wasHidden=box.hidden; box.hidden=false;
+      if(wasHidden && box.getBoundingClientRect().top>innerHeight-80) box.scrollIntoView({behavior:reduce?'auto':'smooth', block:'nearest'});
+    }
+    md.addEventListener('click',function(e){
+      var sub=e.target.closest('.md-sub[data-q]'); if(sub){ e.stopPropagation(); show(sub.dataset.q); return; }
+      var c=e.target.closest('[data-q]'); if(c && md.contains(c)) show(c.dataset.q);
+    });
+    document.getElementById('md-close').addEventListener('click',function(){ open=null; document.getElementById('md-list').hidden=true; [].forEach.call(md.querySelectorAll('.on'),function(c){ c.classList.remove('on'); }); });
+    [].forEach.call(md.querySelectorAll('.md-seg button'),function(b){ b.addEventListener('click',function(){
+      var grp=b.parentNode; [].forEach.call(grp.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+      if(b.dataset.period) state.period=b.dataset.period; if(b.dataset.wh) state.wh=b.dataset.wh; update();
+    }); });
+    [].forEach.call(document.querySelectorAll('.lang-switch button'),function(b){ b.addEventListener('click',function(){ setTimeout(update,0); }); });
+    // Fill the rings when the dashboard comes into view (they show their values at rest without JS too).
+    if('IntersectionObserver' in window && !reduce){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); update(); } }); },{threshold:.3}); io.observe(md);
+    } else update();
+  })();
 
   /* Demo video. On desktop it follows the scroll frame by frame (a version with frequent keyframes, so seeking is smooth);
      on phones, tablets and with "reduce motion" it is the normal muted video that plays while visible. */
