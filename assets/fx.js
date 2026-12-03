@@ -51,10 +51,138 @@
   /* Panels lift into view as you scroll */
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){
-      if(e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('fx-lift'); }
+      if(e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('fx-lift'); e.target.addEventListener('animationend',function(){ e.target.classList.remove('fx-lift'); },{once:true}); }
     }); }, {threshold:.15});
     $$('section.panel, .hero, .demo, .shots .shot, .feature').forEach(function(el){
       if(el.getBoundingClientRect().top > innerHeight) io.observe(el);
     });
   }
+})();
+
+/* Second motion layer: title decode, section underlines, staggered entrances, tilt, magnetic buttons,
+   and one moment per page (typed file tree, benchmark bars, process flow, scan line, typed answers).
+   Content is complete at rest; only elements that start below the fold are hidden until they come in. */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  if(reduce) return;
+  var $$ = function(s,c){ return [].slice.call((c||document).querySelectorAll(s)); };
+  var IO = 'IntersectionObserver' in window;
+  function seen(el, fn, margin){
+    if(!IO){ fn(); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); fn(); } }); },{rootMargin:margin||'0px 0px -12% 0px'});
+    io.observe(el);
+  }
+  function below(el){ return el.getBoundingClientRect().top > innerHeight*0.92; }
+  function visible(el){ return el.offsetParent!==null || getComputedStyle(el).display!=='none'; }
+
+  /* Title decode: the visible text settles character by character. */
+  var h1=document.querySelector('h1');
+  if(h1){
+    var nodes=[]; (function walk(n){ [].forEach.call(n.childNodes,function(c){
+      if(c.nodeType===3 && c.nodeValue.trim()) nodes.push(c);
+      else if(c.nodeType===1 && getComputedStyle(c).display!=='none') walk(c);
+    }); })(h1);
+    var G='ABCDEFGHJKLMNPRSTVXZ#/<>=+0123456789', t0=performance.now()+250, D=1500;
+    nodes.forEach(function(n){ n.fx=n.nodeValue; });
+    (function tick(t){
+      var p=Math.max(0,Math.min(1,(t-t0)/D));
+      nodes.forEach(function(n){
+        var f=n.fx, out='';
+        for(var i=0;i<f.length;i++){ out += (f[i]===' ' || p>=i/f.length+.1) ? f[i] : G[(Math.random()*G.length)|0]; }
+        n.nodeValue = p<1 ? out : f;
+      });
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* Section headings: a short accent underline is drawn when the section comes in. */
+  $$('.panel-head h2').forEach(function(h){ seen(h,function(){ h.classList.add('fx-on'); }); });
+
+  /* Staggered entrances for the items of lists, grids and cards. */
+  ['ul.list','.checks','.steps','.shots','.tests','.summary','.zones','.features','.facts','.md-grid'].forEach(function(sel){
+    $$(sel).forEach(function(box){
+      if(!visible(box) || !below(box)) return;
+      var items=[].slice.call(box.children).filter(function(c){ return c.nodeType===1; });
+      items.forEach(function(c){ c.classList.add('fx-pre'); });
+      seen(box,function(){
+        items.forEach(function(c,i){
+          c.style.setProperty('--d', Math.min(i,10)*70+'ms');
+          c.classList.remove('fx-pre'); c.classList.add('fx-in');
+          c.addEventListener('animationend',function(){ c.classList.remove('fx-in'); },{once:true});
+        });
+      });
+    });
+  });
+
+  /* Tilt on hover for screenshots and cards; magnetic main buttons. */
+  if(fine){
+    $$('.shot, .test, .feature').forEach(function(c){
+      c.classList.add('fx-tilt');
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg) translateY(-3px)';
+        c.classList.add('fx-hover');
+      });
+      c.addEventListener('pointerleave',function(){ c.style.transform=''; c.classList.remove('fx-hover'); });
+    });
+    $$('.btn-main:not([aria-disabled="true"]), .links a').forEach(function(b){
+      b.classList.add('fx-mag');
+      b.addEventListener('pointermove',function(e){ var r=b.getBoundingClientRect(); b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'; });
+      b.addEventListener('pointerleave',function(){ b.style.transform=''; });
+    });
+  }
+
+  /* Skills: the file tree types itself line by line. */
+  $$('.hero .tree').forEach(function(tr){
+    tr.innerHTML = tr.innerHTML.split('\n').map(function(l,i){ return '<span class="fx-line" style="--d:'+(300+i*170)+'ms">'+l+'</span>'; }).join('\n');
+    tr.classList.add('fx-typing');
+  });
+
+  /* Skills: benchmark bars grow when they come in. */
+  $$('.fx-bench').forEach(function(b){ if(!below(b)) return; b.classList.add('fx-pre-bars'); seen(b,function(){ requestAnimationFrame(function(){ b.classList.remove('fx-pre-bars'); }); }); });
+
+  /* Machine vision: a scan line sweeps the images once they are on screen. */
+  $$('.fx-scan').forEach(function(s){
+    $$('.zoom',s).forEach(function(z,i){ z.style.setProperty('--d', (i*450)+'ms'); });
+    seen(s,function(){ s.classList.add('fx-live'); },'0px');
+  });
+
+  /* TFG: the process lights up step by step, then starts again. */
+  $$('.fx-flow').forEach(function(f){
+    var st=[].slice.call(f.children);
+    seen(f,function(){
+      var i=0;
+      (function next(){
+        st.forEach(function(s,k){ s.classList.toggle('on', k<=i); });
+        f.style.setProperty('--f', (i/(st.length-1)).toFixed(3));
+        i++;
+        if(i<st.length) setTimeout(next, 800);
+        else setTimeout(function(){ i=0; st.forEach(function(s){ s.classList.remove('on'); }); f.style.setProperty('--f',0); setTimeout(next,700); }, 3200);
+      })();
+    });
+  });
+
+  /* LLM comparison: each model's answer is typed when the tests come in. */
+  $$('.tests').forEach(function(box){
+    var typers=[];
+    seen(box,function(){
+      $$('.test',box).forEach(function(card,ci){
+        $$('p',card).forEach(function(p){
+          if(getComputedStyle(p).display==='none') return;
+          var html=p.innerHTML, text=p.textContent, k=0, done=false;
+          p.style.minHeight=p.offsetHeight+'px'; p.textContent=''; p.classList.add('fx-typed');
+          var caret=document.createElement('span'); caret.className='fx-caret';
+          function finish(){ if(done) return; done=true; p.innerHTML=html; p.style.minHeight=''; }
+          typers.push(finish);
+          setTimeout(function step(){
+            if(done) return;
+            k+=2; p.textContent=text.slice(0,k); p.appendChild(caret);
+            if(k<text.length) setTimeout(step, 24); else finish();
+          }, 400+ci*700);
+        });
+      });
+    }, '0px 0px -20% 0px');
+    $$('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ typers.forEach(function(f){ f(); }); }); });
+  });
 })();

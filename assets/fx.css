@@ -45,3 +45,66 @@ main.sheet{position:relative; z-index:1}
   .pager a, .pager .label{transition:none}
   .pager a:hover, .pager .prev:hover .label, .pager .next:hover .label{transform:none}
 }
+
+/* ---------- Second motion layer: shared across project pages ---------- */
+/* Title decode (characters settle one by one) */
+h1 .fx-sc{color:var(--accent)}
+/* Section heading underline drawn when the section comes into view */
+.panel-head h2{position:relative}
+.panel-head h2::after{content:""; position:absolute; left:0; bottom:-4px; height:2px; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0); transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+.panel-head h2.fx-on::after{transform:scaleX(.28)}
+/* Staggered entrance (only for elements that start below the fold) */
+.fx-pre{opacity:0; transform:translateY(16px)}
+.fx-in{animation:fx-in .65s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d,0ms)}
+@keyframes fx-in{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+/* Tilt on hover */
+.fx-tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .3s; will-change:transform}
+.fx-tilt.fx-hover{box-shadow:0 18px 40px -24px rgba(27,36,51,.35)}
+/* Magnetic buttons */
+.fx-mag{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- Page moments ---------- */
+/* Skills: the file tree types itself, line by line */
+.tree .fx-line{display:inline-block}
+.tree.fx-typing .fx-line{animation:fx-type .5s steps(18,end) both; animation-delay:var(--d,0ms)}
+@keyframes fx-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* Skills: benchmark bars */
+.fx-bench{display:grid; gap:7px; margin:10px 0 4px; max-width:520px}
+.fx-bench div{display:grid; grid-template-columns:minmax(0,210px) 1fr auto; gap:10px; align-items:center; font:500 .74rem var(--mono)}
+.fx-bench i{display:block; height:12px; border-radius:2px; background:var(--ink); transform-origin:0 50%; transform:scaleX(var(--w)); transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fx-bench .win i{background:var(--accent)}
+.fx-bench.fx-pre-bars i{transform:scaleX(0)}
+.fx-bench em{font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums}
+/* Machine vision: a scan line sweeps each image, like the camera */
+.fx-scan .zoom{position:relative}
+.fx-scan .zoom::after{content:""; position:absolute; left:0; right:0; top:0; height:22%; pointer-events:none;
+  background:linear-gradient(to bottom, transparent, rgba(232,76,136,.16) 70%, rgba(232,76,136,.85) 98%, transparent);
+  animation:fx-scan 3.2s cubic-bezier(.45,0,.55,1) infinite; animation-delay:var(--d,0ms); opacity:0}
+.fx-scan.fx-live .zoom::after{opacity:1}
+@keyframes fx-scan{0%{transform:translateY(-100%)}100%{transform:translateY(460%)}}
+/* TFG: process flow */
+.fx-flow{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0; margin:4px 0 2px; position:relative}
+.fx-flow::before{content:""; position:absolute; left:12%; right:12%; top:21px; height:1.5px; background:var(--line)}
+.fx-flow::after{content:""; position:absolute; left:12%; right:12%; top:21px; height:1.5px; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--f,0)); transition:transform .5s linear}
+.fx-flow div{position:relative; z-index:1; display:grid; justify-items:center; text-align:center; gap:8px; padding:0 6px}
+.fx-flow b{display:grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1.5px solid var(--ink); background:var(--sheet); font:500 .72rem var(--mono); transition:background .3s, border-color .3s, color .3s, transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fx-flow .on b{border-color:var(--accent); background:var(--accent); color:#fff; transform:scale(1.08)}
+.fx-flow strong{font-family:var(--display); font-size:.95rem; line-height:1.2}
+.fx-flow span{font-size:.8rem; color:var(--muted)}
+/* LLM comparison: answers are typed */
+.test p.fx-typed{min-height:4.8em}
+.fx-caret{display:inline-block; width:.5em; height:1em; vertical-align:-2px; background:var(--accent); animation:fx-blink 1s steps(1) infinite}
+@keyframes fx-blink{50%{opacity:0}}
+@media (max-width:760px){ .fx-flow{grid-template-columns:1fr 1fr; row-gap:16px} .fx-flow::before, .fx-flow::after{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .fx-pre{opacity:1; transform:none} .fx-in{animation:none}
+  .panel-head h2::after{transition:none}
+  .tree .fx-line{clip-path:none} .tree.fx-typing .fx-line{animation:none}
+  .fx-scan .zoom::after{display:none}
+  .fx-bench i, .fx-flow::after, .fx-flow b{transition:none}
+  .fx-caret{animation:none}
+}
+.diagram .pkt{fill:var(--accent)}
+.diagram .ln{animation:fx-flowln 1.2s linear infinite}
+@keyframes fx-flowln{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){ .diagram .ln{animation:none} .diagram .pkt{display:none} }
