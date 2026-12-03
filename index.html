@@ -198,10 +198,11 @@ h3{font-family:var(--display); font-weight:700; font-size:1.15rem; line-height:1
 .routing{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
 .ops{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:relative}
 .ops::before{content:""; position:absolute; left:0; right:6%; top:11px; height:1.5px; background:var(--line)}
-.ops::after{content:""; position:absolute; left:0; right:6%; top:11px; height:1.5px; background:var(--ink); transform-origin:0 50%; transform:scaleX(var(--r,1))}
+.ops::after{content:""; position:absolute; left:0; right:6%; top:11px; height:1.5px; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--r,1))}
 .op{position:relative; padding:0 14px 0 0; z-index:1}
 .dot{position:relative; width:24px; height:24px; border:1.5px solid var(--ink); background:var(--sheet); border-radius:50%; display:grid; place-items:center; transition:transform .35s cubic-bezier(.3,1.6,.5,1), background .3s}
-.op.lit .dot{transform:scale(1.12)}
+.op.lit .dot{transform:scale(1.12); border-color:var(--accent); box-shadow:0 0 0 5px var(--accent-soft)}
+.ops::after{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .op.now .dot{border-color:var(--accent); background:var(--accent)}
 .op.now .dot::after{content:""; width:8px; height:8px; border-radius:50%; background:var(--sheet)}
 .op.now .dot::before{content:""; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--accent); animation:ping 2s ease-out infinite}
@@ -503,6 +504,7 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
 </main>
 
 <script src="assets/project.js"></script>
+<script src="assets/cotas.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -677,16 +679,28 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
   });
   addEventListener('resize',function(){ if(ringOn) buildRing(); });
 
-  /* 8. Routing traced with the scroll: the line grows and each operation lights up as it is passed. */
+  /* 8. Routing lit step by step (like the process flow on the thesis page): when the routing comes into view,
+     each operation lights up in turn and the line follows; after a pause it starts again. */
   var routing=$('#routing'), ops=$$('.op'), opsList=$('.ops');
-  function routingProgress(){
-    if(reduce) return;
-    var r=routing.getBoundingClientRect(), p=(innerHeight*0.85-r.top)/(r.height*0.9);
-    p=Math.max(0,Math.min(1,p));
-    opsList.style.setProperty('--r',p.toFixed(3));
-    ops.forEach(function(o,i){ o.classList.toggle('lit', p>=i/(ops.length-1)-0.02); });
+  function routingProgress(){}                      // kept so the scroll handler can call it
+  if(!reduce){
+    opsList.style.setProperty('--r',0);
+    var started=false;
+    function runRouting(){
+      var i=0;
+      (function next(){
+        ops.forEach(function(o,k){ o.classList.toggle('lit', k<=i); });
+        opsList.style.setProperty('--r', (i/(ops.length-1)).toFixed(3));
+        i++;
+        if(i<ops.length) setTimeout(next, 750);
+        else setTimeout(function(){ ops.forEach(function(o){ o.classList.remove('lit'); }); opsList.style.setProperty('--r',0); setTimeout(runRouting, 700); }, 3600);
+      })();
+    }
+    if('IntersectionObserver' in window){
+      var rio=new IntersectionObserver(function(es){ if(es[0].isIntersecting && !started){ started=true; rio.disconnect(); runRouting(); } },{rootMargin:'0px 0px -15% 0px'});
+      rio.observe(routing);
+    } else runRouting();
   }
-  if(!reduce) routingProgress();
 
   /* 9. Magnetic buttons and sparks on the CV download. */
   if(fine && !reduce){
@@ -955,6 +969,6 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
 })();
 
 </script>
-<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

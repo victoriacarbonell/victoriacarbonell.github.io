@@ -88,7 +88,7 @@ h1 .fx-sc{color:var(--accent)}
 .fx-flow::after{content:""; position:absolute; left:12%; right:12%; top:21px; height:1.5px; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--f,0)); transition:transform .5s linear}
 .fx-flow div{position:relative; z-index:1; display:grid; justify-items:center; text-align:center; gap:8px; padding:0 6px}
 .fx-flow b{display:grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1.5px solid var(--ink); background:var(--sheet); font:500 .72rem var(--mono); transition:background .3s, border-color .3s, color .3s, transform .35s cubic-bezier(.3,1.6,.5,1)}
-.fx-flow .on b{border-color:var(--accent); background:var(--accent); color:#fff; transform:scale(1.08)}
+.fx-flow .on b{border-color:var(--accent); background:var(--sheet); color:var(--ink); box-shadow:0 0 0 5px var(--accent-soft); transform:scale(1.08)}
 .fx-flow strong{font-family:var(--display); font-size:.95rem; line-height:1.2}
 .fx-flow span{font-size:.8rem; color:var(--muted)}
 /* LLM comparison: answers are typed */
@@ -108,3 +108,5 @@ h1 .fx-sc{color:var(--accent)}
 .diagram .ln{animation:fx-flowln 1.2s linear infinite}
 @keyframes fx-flowln{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){ .diagram .ln{animation:none} .diagram .pkt{display:none} }
+
+.fx-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}

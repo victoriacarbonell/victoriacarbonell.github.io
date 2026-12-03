@@ -12,12 +12,13 @@
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://victoriacarbonell.github.io/logistics-control-dashboard/">
-<meta property="og:title" content="Logistics Control Dashboard · Odoo 18">
-<meta property="og:description" content="Logistics dashboard for Odoo 18: receipts, deliveries, stock, on-time rate and upcoming arrivals on one screen.">
-<meta property="og:image" content="https://victoriacarbonell.github.io/img/logistics-dashboard/banner.png">
-<meta property="og:image:width" content="1120">
-<meta property="og:image:height" content="560">
-<meta property="og:image:alt" content="Banner del módulo Logistics Control Dashboard para Odoo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Logistics Control Dashboard · Módulo para Odoo 18">
+<meta property="og:description" content="Dashboard logístico para Odoo 18 Community y Enterprise: recepciones, entregas, stock, puntualidad y próximas llegadas en una pantalla. Cada cifra abre los registros que la forman.">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/pl-01.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logistics Control Dashboard · Módulo para Odoo 18">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -683,7 +684,12 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   else {
     var normalSrc=vid.getAttribute('src');
     vid.removeAttribute('controls'); vid.loop=false; vid.preload='auto';
-    vid.src='../img/logistics-dashboard/demo-scrub.mp4';
+    vid.removeAttribute('src'); vid.load();          // the poster shows until the visitor gets near the video
+    function loadScrub(){ if(!vid.getAttribute('src')) vid.src='../img/logistics-dashboard/demo-scrub.mp4'; }
+    if('IntersectionObserver' in window){
+      var near=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ near.disconnect(); loadScrub(); } },{rootMargin:'150% 0px'});
+      near.observe(scrolly);
+    } else loadScrub();
     scrolly.classList.add('on'); chap.hidden=false;
     var ticks=[].slice.call(chap.querySelectorAll('button')), fill=document.getElementById('rail-fill'), timeEl=document.getElementById('scrub-time');
     var dur=36, target=0, ready=false;
@@ -817,6 +823,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
 })();
 </script>
 <script src="../assets/fx.js"></script>
-<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assets/cotas.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
