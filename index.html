@@ -30,7 +30,7 @@
 <style>
 /* Portfolio home. Layout: a technical drawing being plotted. Title block traced on load, projects as numbered drawings (PL-01…),
    a live grid that reacts to the cursor like a CAD sheet, and the career routing traced as you scroll. */
-:root{
+:root{interpolate-size:allow-keywords;
   /* Brand: grafito #1B2433, blanco roto #F5F6F8, frambuesa #E84C88 (accent, max ~10%, never for small text), gris pizarra #5B6475 */
   --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3;
   --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08); --grid-hot:rgba(232,76,136,.22);
@@ -213,7 +213,34 @@ h3{font-family:var(--display); font-weight:700; font-size:1.15rem; line-height:1
 .routing-foot{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
 .routing-foot p{margin:0; color:var(--muted); font-size:.9rem}
 
-/* ---------- Certifications ---------- */
+/* ---------- Section numbers (01, 02, 03) ---------- */
+.sec-head h2{display:flex; align-items:baseline; gap:14px}
+.secnum{font-family:var(--display); font-weight:500; font-size:clamp(2.2rem,4.4vw,3rem); line-height:.9; letter-spacing:-.03em; color:var(--ink); padding-right:14px; border-right:1.5px solid var(--ink)}
+/* ---------- Certifications: plan chest (planero), one drawer per group ---------- */
+.planero .cajones{display:grid; gap:10px}
+.cajon{background:var(--sheet); border:1.5px solid var(--ink)}
+.cajon::details-content{block-size:0; overflow:hidden; transition:block-size .4s cubic-bezier(.2,.7,.2,1), content-visibility .4s allow-discrete}
+.cajon[open]::details-content{block-size:auto}
+.frente{list-style:none; cursor:pointer; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:4px 16px; padding:12px 16px 20px; position:relative}
+.frente::-webkit-details-marker{display:none}
+.c-n{color:var(--muted)}
+.portaet{display:flex; flex-direction:column; gap:1px; border:1px solid var(--line); background:var(--paper); padding:6px 12px; border-radius:2px; justify-self:start; max-width:100%}
+.portaet b{font-family:var(--display); font-weight:500; font-size:1.02rem; line-height:1.25}
+.c-meta-d{color:var(--muted); text-align:right}
+.tirador{position:absolute; left:50%; bottom:7px; width:64px; height:7px; margin-left:-32px; border:1.5px solid var(--ink); border-radius:4px; transition:transform .3s}
+.frente:hover .tirador{transform:translateY(2px)}
+.frente:hover .portaet{border-color:var(--ink)}
+.cajon[open] .tirador{border-color:var(--accent)}
+.planero .fichas{list-style:none; margin:0; padding:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; border-top:1px dashed var(--line); background:var(--paper)}
+.planero .ficha{background:var(--sheet); border:1px solid var(--line); padding:10px 12px 12px; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:3px; font-size:1rem; transition:transform .2s, border-color .2s}
+.planero .ficha:last-child{border-bottom:1px solid var(--line)}
+.planero .ficha:hover{border-color:var(--ink); transform:translateY(-2px); padding-left:12px}
+.ficha .mono{color:var(--muted)}
+.ficha strong{font-family:var(--display); font-weight:500; font-size:.98rem; line-height:1.3}
+.ficha small{color:var(--muted); font-size:.8rem}
+@media (max-width:760px){ .planero .fichas{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px} .planero .ficha{padding:8px 10px 10px} .planero .ficha strong{font-size:.9rem} .frente{grid-template-columns:auto minmax(0,1fr)} .c-meta-d{grid-column:2; text-align:left} .secnum{padding-right:10px} .sec-head h2{gap:10px} }
+@media (prefers-reduced-motion:reduce){ .cajon::details-content{transition:none} }
+/* ---------- Certifications (legacy list styles) ---------- */
 .certs{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 18px}
 .cert-cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px}
 .cert-h{font-family:var(--display); font-size:1rem; margin:0 0 6px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
@@ -372,7 +399,7 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
   <section class="stats" aria-label="En cifras" data-label-en="In numbers"><div class="stat"><b data-count="7">7</b><span lang="es">proyectos publicados</span><span lang="en">published projects</span></div><div class="stat"><b data-count="10">10</b><span lang="es">en el TFG, con Matrícula de Honor</span><span lang="en">on my bachelor’s thesis, with honours</span></div><div class="stat"><b data-count="12">12</b><span lang="es">certificados, 8 de Anthropic Academy</span><span lang="en">certificates, 8 from Anthropic Academy</span></div><div class="stat"><b data-count="2">2</b><span lang="es">idiomas además del español: inglés C2 y francés B1</span><span lang="en">languages besides Spanish: English C2 and French B1</span></div></section>
 
   <section id="proyectos" aria-labelledby="proyectos-h">
-    <div class="sec-head"><h2 id="proyectos-h"><span lang="es">Proyectos</span><span lang="en">Projects</span></h2><span class="label" id="count-label">7 planos</span></div>
+    <div class="sec-head"><h2 id="proyectos-h"><span class="secnum" aria-hidden="true">01</span><span lang="es">Proyectos</span><span lang="en">Projects</span></h2><span class="label" id="count-label">7 planos</span></div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="Filtrar proyectos" data-label-en="Filter projects"><button class="chip" type="button" data-f="all" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span><span class="n">7</span></button><button class="chip" type="button" data-f="odoo" aria-pressed="false"><span lang="es">Odoo y ERP</span><span lang="en">Odoo &amp; ERP</span><span class="n">1</span></button><button class="chip" type="button" data-f="ia" aria-pressed="false"><span lang="es">IA aplicada</span><span lang="en">Applied AI</span><span class="n">3</span></button><button class="chip" type="button" data-f="web" aria-pressed="false"><span lang="es">Apps web</span><span lang="en">Web apps</span><span class="n">2</span></button><button class="chip" type="button" data-f="ing" aria-pressed="false"><span lang="es">Ingeniería</span><span lang="en">Engineering</span><span class="n">2</span></button></div>
       <div class="views" role="group" aria-label="Vista" data-label-en="View"><button type="button" data-v="grid" aria-pressed="true"><span lang="es">Rejilla</span><span lang="en">Grid</span></button><button type="button" data-v="ring" aria-pressed="false"><span lang="es">Anillo 3D</span><span lang="en">3D ring</span></button></div>
@@ -481,7 +508,7 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
   </section>
 
   <section class="routing" id="routing" aria-labelledby="ruta">
-    <div class="sec-head"><h2 id="ruta"><span lang="es">Trayectoria</span><span lang="en">Career</span></h2><span class="label"><span lang="es">Hoja de ruta</span><span lang="en">Routing</span></span></div>
+    <div class="sec-head"><h2 id="ruta"><span class="secnum" aria-hidden="true">02</span><span lang="es">Trayectoria</span><span lang="en">Career</span></h2><span class="label"><span lang="es">Hoja de ruta</span><span lang="en">Routing</span></span></div>
     <ol class="ops">
       <li class="op"><div class="dot"></div><span class="mono">OP 10</span><strong><span lang="es">Prácticas en LEMAR</span><span lang="en">Internship at LEMAR</span></strong><span class="when"><span lang="es">jun – ago 2024</span><span lang="en">Jun – Aug 2024</span></span></li>
       <li class="op"><div class="dot"></div><span class="mono">OP 20</span><strong><span lang="es">Beca de colaboración UPCT</span><span lang="en">Research grant at UPCT</span></strong><span class="when"><span lang="es">nov 2024 – jun 2025</span><span lang="en">Nov 2024 – Jun 2025</span></span></li>
@@ -492,11 +519,25 @@ html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important
     <div class="routing-foot"><p lang="es">Experiencia y formación, en detalle en el CV.</p><p lang="en">Experience and education, in detail in the CV.</p><a class="btn primary magnet" data-spark lang="es" href="cv-victoria-carbonell.pdf" download="CV_Victoria_Carbonell.pdf" data-gc="descarga-cv-es">Descargar CV (PDF) ↘</a><a class="btn primary magnet" data-spark lang="en" href="cv-victoria-carbonell-en.pdf" download="CV_Victoria_Carbonell_EN.pdf" data-gc="descarga-cv-en">Download CV (PDF) ↘</a></div>
   </section>
 
-  <section class="certs" aria-labelledby="certs">
-    <div class="sec-head"><h2 id="certs"><span lang="es">Certificaciones y voluntariado</span><span lang="en">Certifications and volunteering</span></h2><span class="label"><span lang="es">12 certificados</span><span lang="en">12 certificates</span></span></div>
-    <div class="cert-cols">
-      <div><h3 class="cert-h">Anthropic Academy <span class="mono"><span lang="es">8 cursos · 2026</span><span lang="en">8 courses · 2026</span></span></h3><ul><li><span><span lang="es">Introduction to Agent Skills</span><span lang="en">Introduction to Agent Skills</span></span><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span></li><li><span><span lang="es">Claude Platform 101</span><span lang="en">Claude Platform 101</span></span><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span></li><li><span><span lang="es">Claude Code in Action</span><span lang="en">Claude Code in Action</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Claude Code 101</span><span lang="en">Claude Code 101</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Introduction to Claude Cowork</span><span lang="en">Introduction to Claude Cowork</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">AI Capabilities and Limitations</span><span lang="en">AI Capabilities and Limitations</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">AI Fluency: Framework &amp; Foundations</span><span lang="en">AI Fluency: Framework &amp; Foundations</span></span><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span></li><li><span><span lang="es">Claude 101</span><span lang="en">Claude 101</span></span><span class="mono"><span lang="es">jun 2026</span><span lang="en">Jun 2026</span></span></li></ul></div>
-      <div><h3 class="cert-h"><span lang="es">Otras certificaciones de IA</span><span lang="en">Other AI certifications</span></h3><ul><li><span><span lang="es">CCS-AI: Generative AI Foundations</span><span lang="en">CCS-AI: Generative AI Foundations</span><small><span lang="es">PUE Academy y Microsoft</span><span lang="en">PUE Academy and Microsoft</span></small></span><span class="mono"><span lang="es">sept 2025</span><span lang="en">Sep 2025</span></span></li><li><span><span lang="es">Elements of AI</span><span lang="en">Elements of AI</span><small><span lang="es">Universidad de Helsinki</span><span lang="en">University of Helsinki</span></small></span><span class="mono"><span lang="es">jul 2024</span><span lang="en">Jul 2024</span></span></li></ul><h3 class="cert-h cert-h2"><span lang="es">Idiomas</span><span lang="en">Languages</span></h3><ul><li><span><span lang="es">Cambridge C2 Proficiency (CPE)</span><span lang="en">Cambridge C2 Proficiency (CPE)</span><small><span lang="es">Inglés · Cambridge English</span><span lang="en">English · Cambridge English</span></small></span><span class="mono"><span lang="es">nov 2021</span><span lang="en">Nov 2021</span></span></li><li><span><span lang="es">DELF B1</span><span lang="en">DELF B1</span><small><span lang="es">Francés · France Éducation international</span><span lang="en">French · France Éducation international</span></small></span><span class="mono"><span lang="es">jul 2021</span><span lang="en">Jul 2021</span></span></li></ul><h3 class="cert-h cert-h2"><span lang="es">Voluntariado</span><span lang="en">Volunteering</span></h3><ul><li><span><span lang="es">Campamento urbano socioeducativo con menores</span><span lang="en">Socio-educational day camp for children</span><small><span lang="es">Fundación FADE</span><span lang="en">Fundación FADE</span></small></span><span class="mono"><span lang="es">2022</span><span lang="en">2022</span></span></li><li><span><span lang="es">Recogida de alimentos, campaña de Navidad</span><span lang="en">Christmas food drive</span><small><span lang="es">Cáritas</span><span lang="en">Cáritas</span></small></span><span class="mono"><span lang="es">2022</span><span lang="en">2022</span></span></li></ul></div>
+  <section class="certs planero" aria-labelledby="certs">
+    <div class="sec-head"><h2 id="certs"><span class="secnum" aria-hidden="true">03</span><span lang="es">Certificaciones y voluntariado</span><span lang="en">Certifications and volunteering</span></h2><span class="label"><span lang="es">Planero · 4 cajones · 14 fichas</span><span lang="en">Plan chest · 4 drawers · 14 records</span></span></div>
+    <div class="cajones">
+      <details class="cajon" open>
+        <summary class="frente"><span class="c-n mono">01</span><span class="portaet"><span class="label"><span lang="es">Cajón</span><span lang="en">Drawer</span> 01</span><b>Anthropic Academy</b></span><span class="c-meta-d mono"><span lang="es">8 cursos · 2026</span><span lang="en">8 courses · 2026</span></span><span class="tirador" aria-hidden="true"></span></summary>
+        <ul class="fichas"><li class="ficha"><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span><strong>Introduction to Agent Skills</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">ago 2026</span><span lang="en">Aug 2026</span></span><strong>Claude Platform 101</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span><strong>Claude Code in Action</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span><strong>Claude Code 101</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span><strong>Introduction to Claude Cowork</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span><strong>AI Capabilities and Limitations</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jul 2026</span><span lang="en">Jul 2026</span></span><strong>AI Fluency: Framework &amp; Foundations</strong><small>Anthropic Academy</small></li><li class="ficha"><span class="mono"><span lang="es">jun 2026</span><span lang="en">Jun 2026</span></span><strong>Claude 101</strong><small>Anthropic Academy</small></li></ul>
+      </details>
+      <details class="cajon">
+        <summary class="frente"><span class="c-n mono">02</span><span class="portaet"><span class="label"><span lang="es">Cajón</span><span lang="en">Drawer</span> 02</span><b><span lang="es">Otras certificaciones de IA</span><span lang="en">Other AI certifications</span></b></span><span class="c-meta-d mono"><span lang="es">2 certificados</span><span lang="en">2 certificates</span></span><span class="tirador" aria-hidden="true"></span></summary>
+        <ul class="fichas"><li class="ficha"><span class="mono"><span lang="es">sept 2025</span><span lang="en">Sep 2025</span></span><strong>CCS-AI: Generative AI Foundations</strong><small><span lang="es">PUE Academy y Microsoft</span><span lang="en">PUE Academy and Microsoft</span></small></li><li class="ficha"><span class="mono"><span lang="es">jul 2024</span><span lang="en">Jul 2024</span></span><strong>Elements of AI</strong><small><span lang="es">Universidad de Helsinki</span><span lang="en">University of Helsinki</span></small></li></ul>
+      </details>
+      <details class="cajon">
+        <summary class="frente"><span class="c-n mono">03</span><span class="portaet"><span class="label"><span lang="es">Cajón</span><span lang="en">Drawer</span> 03</span><b><span lang="es">Idiomas</span><span lang="en">Languages</span></b></span><span class="c-meta-d mono"><span lang="es">Inglés C2 · Francés B1</span><span lang="en">English C2 · French B1</span></span><span class="tirador" aria-hidden="true"></span></summary>
+        <ul class="fichas"><li class="ficha"><span class="mono"><span lang="es">nov 2021</span><span lang="en">Nov 2021</span></span><strong>Cambridge C2 Proficiency (CPE)</strong><small><span lang="es">Inglés · Cambridge English</span><span lang="en">English · Cambridge English</span></small></li><li class="ficha"><span class="mono"><span lang="es">jul 2021</span><span lang="en">Jul 2021</span></span><strong>DELF B1</strong><small><span lang="es">Francés · France Éducation international</span><span lang="en">French · France Éducation international</span></small></li></ul>
+      </details>
+      <details class="cajon">
+        <summary class="frente"><span class="c-n mono">04</span><span class="portaet"><span class="label"><span lang="es">Cajón</span><span lang="en">Drawer</span> 04</span><b><span lang="es">Voluntariado</span><span lang="en">Volunteering</span></b></span><span class="c-meta-d mono"><span lang="es">2 actividades · 2022</span><span lang="en">2 activities · 2022</span></span><span class="tirador" aria-hidden="true"></span></summary>
+        <ul class="fichas"><li class="ficha"><span class="mono">2022</span><strong><span lang="es">Campamento urbano socioeducativo con menores</span><span lang="en">Socio-educational day camp for children</span></strong><small>Fundación FADE</small></li><li class="ficha"><span class="mono">2022</span><strong><span lang="es">Recogida de alimentos, campaña de Navidad</span><span lang="en">Christmas food drive</span></strong><small>Cáritas</small></li></ul>
+      </details>
     </div>
   </section>
 
