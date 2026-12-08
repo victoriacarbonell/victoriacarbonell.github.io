@@ -99,22 +99,6 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3re
 .demo video{display:block; width:100%; height:auto; background:#1b1a24; box-shadow:0 0 0 1px var(--line)}
 .demo figcaption{margin-top:8px}
 
-/* Scroll-driven presentation video (desktop): the video stays in view and the scroll moves it frame by frame. */
-.scrolly.on{height:820vh; position:relative}
-.scrolly.on .demo{position:sticky; top:16px}
-.scrolly.on .demo video{max-height:calc(100vh - 170px); width:auto; max-width:100%; margin:0 auto}
-.chapters{margin-top:12px}
-.rail{position:relative; height:2px; background:var(--line)}
-.rail b{position:absolute; left:0; top:0; bottom:0; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--p,0))}
-.ticks{display:grid; grid-template-columns:repeat(9, minmax(0,1fr)); margin-top:-6px}
-.ticks button{display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:0 4px 0 0; border:0; background:none; color:var(--muted); font:500 .68rem var(--mono); letter-spacing:.04em; cursor:pointer; text-align:left}
-.ticks button i{width:10px; height:10px; border-radius:50%; border:1.5px solid var(--line); background:var(--sheet); transition:border-color .2s, background .2s}
-.ticks button.done i{border-color:var(--accent); background:var(--accent)}
-.ticks button.now{color:var(--ink)}
-.ticks button.now i{border-color:var(--accent); background:var(--sheet); box-shadow:0 0 0 3px var(--accent-soft)}
-.ticks button:hover{color:var(--ink)}
-.scrub-meta{display:flex; justify-content:space-between; gap:12px; margin-top:10px; font-size:.8rem; color:var(--muted)}
-@media (prefers-reduced-motion:reduce){ .ticks button i{transition:none} }
 
 /* Mini dashboard (Try it): every figure comes from one list of example transfers; clicking a figure lists them. */
 .md{border:1px solid var(--line); background:var(--paper)}
@@ -330,18 +314,11 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     </div>
   </header>
 
-  <div class="scrolly" id="scrolly">
   <figure class="demo">
     <!-- Plays muted on a loop while it is on screen. With "reduce motion" it stays on the poster until the visitor presses play. -->
-    <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
-    <div class="chapters" id="chapters" hidden>
-      <div class="rail"><b id="rail-fill"></b></div>
-      <div class="ticks"><button type="button" data-t="0" data-k="2.2"><i></i><span lang="es">El problema</span><span lang="en">The problem</span></button><button type="button" data-t="3.5" data-k="5.3"><i></i><span lang="es">Una pantalla</span><span lang="en">One screen</span></button><button type="button" data-t="7" data-k="9.2"><i></i><span lang="es">Lo urgente</span><span lang="en">What needs action</span></button><button type="button" data-t="10.5" data-k="13.6"><i></i><span lang="es">Desglose</span><span lang="en">Drill-down</span></button><button type="button" data-t="15" data-k="17.4"><i></i><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></button><button type="button" data-t="18.7" data-k="20.6"><i></i><span lang="es">Stock</span><span lang="en">Stock</span></button><button type="button" data-t="22" data-k="25.2"><i></i><span lang="es">Excel</span><span lang="en">Excel</span></button><button type="button" data-t="26.5" data-k="29.2"><i></i><span lang="es">Móvil</span><span lang="en">Mobile</span></button><button type="button" data-t="31" data-k="34"><i></i><span lang="es">App Store</span><span lang="en">App Store</span></button></div>
-      <div class="scrub-meta"><span><span lang="es">Desplázate para avanzar el vídeo</span><span lang="en">Scroll to move through the video</span></span><span class="mono" id="scrub-time">0:00 / 0:36</span></div>
-    </div>
+    <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
     <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
   </figure>
-  </div>
 
   <section class="panel" aria-labelledby="pruebalo">
     <div class="panel-head"><h2 id="pruebalo"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2><span class="label"><span lang="es">Versión reducida · datos de ejemplo</span><span lang="en">Mini version · example data</span></span></div>
@@ -669,97 +646,13 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     } else update();
   })();
 
-  /* Demo video. On desktop it follows the scroll frame by frame (a version with a key frame on every frame, so each seek decodes a single frame);
-     on phones, tablets and with "reduce motion" it is the normal muted video that plays while visible. */
+  /* Demo video: the full-resolution presentation, muted and looping while it is on screen (on every device).
+     With "reduce motion" it stays on the poster until the visitor presses play. */
   var vid=document.getElementById('demo-video'), still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scrolly=document.getElementById('scrolly'), chap=document.getElementById('chapters');
-  var scrub = vid && !still && window.matchMedia && matchMedia('(min-width: 901px)').matches;
-  function autoplay(){
-    if(!vid || still || !('IntersectionObserver' in window)) return;
+  if(vid && !still && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){
       if(e.isIntersecting){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); } else vid.pause();
     }); },{threshold:.4}).observe(vid);
-  }
-  if(!scrub){ autoplay(); }
-  else {
-    var normalSrc=vid.getAttribute('src');
-    vid.removeAttribute('controls'); vid.loop=false; vid.preload='auto';
-    vid.removeAttribute('src'); vid.load();          // the poster shows until the visitor gets near the video
-    function loadScrub(){ if(!vid.getAttribute('src')) vid.src='../img/logistics-dashboard/demo-scrub.mp4'; }
-    if('IntersectionObserver' in window){
-      var near=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ near.disconnect(); loadScrub(); } },{rootMargin:'150% 0px'});
-      near.observe(scrolly);
-    } else loadScrub();
-    scrolly.classList.add('on'); chap.hidden=false;
-    var ticks=[].slice.call(chap.querySelectorAll('button')), fill=document.getElementById('rail-fill'), timeEl=document.getElementById('scrub-time');
-    var dur=36, target=0, ready=false;
-    function fmt(t){ t=Math.max(0,Math.round(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
-    function range(){ var r=scrolly.getBoundingClientRect(); return {top:scrollY+r.top, len:Math.max(1, scrolly.offsetHeight-innerHeight*0.85)}; }
-    function progress(){ var g=range(); return Math.max(0, Math.min(1, (scrollY-g.top+innerHeight*0.12)/g.len)); }
-    /* Stepped timeline: the scroll track is split into one segment per chapter. In each segment the video plays to the
-       chapter's key frame, holds there for the middle part of the segment, then plays on to the next chapter. */
-    var N=ticks.length, START=ticks.map(function(b){ return +b.dataset.t; }), KEY=ticks.map(function(b){ return +b.dataset.k; });
-    var IN=0.28, HOLD=0.72;                        // share of each segment: play in · hold · play out
-    function ease(x){ return x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2; }
-    function timeAt(p){
-      var f=Math.min(N-1e-6, p*N), i=Math.floor(f), u=f-i;
-      var a=START[i], k=KEY[i], z=i<N-1 ? START[i+1] : Math.max(k, dur-0.05);
-      if(u<IN) return a+(k-a)*ease(u/IN);
-      if(u<HOLD || i===N-1) return k;
-      return k+(z-k)*ease((u-HOLD)/(1-HOLD));
-    }
-    function paint(p){
-      fill.style.setProperty('--p', p.toFixed(4));
-      var t=timeAt(p); timeEl.textContent=fmt(t)+' / '+fmt(dur);
-      ticks.forEach(function(b,i){
-        var a=+b.dataset.t, z=i<ticks.length-1 ? +ticks[i+1].dataset.t : dur+1;
-        b.classList.toggle('done', t>=z); b.classList.toggle('now', t>=a && t<z);
-      });
-    }
-    vid.addEventListener('loadedmetadata',function(){ if(vid.duration && isFinite(vid.duration)) dur=vid.duration; ready=true; paint(progress()); });
-    vid.addEventListener('error',function(){   // fall back to the normal video if the scroll version cannot load
-      scrolly.classList.remove('on'); chap.hidden=true; vid.src=normalSrc; vid.setAttribute('controls',''); vid.loop=true; autoplay();
-    }, {once:true});
-    /* Free scroll, smoothed video. The page scrolls natively (no scroll hijacking); the video eases towards the frame that
-       matches the scroll position, so trackpad and wheel input both feel continuous. The demo-scrub.mp4 file has a key
-       frame on every frame, so each seek decodes a single frame. When the visitor stops scrolling in the middle of a
-       transition, the page glides gently to the nearest pause (soft snap), and any new input cancels it. */
-    var shown=0, last=0, idleT=0, snapping=false, active=false;
-    function hs(i){ return (i+IN)/N; } function he(i){ return (i+HOLD)/N; } function hm(i){ return (i+(IN+HOLD)/2)/N; }
-    function posOf(q){ var g=range(); return g.top-innerHeight*0.12+q*g.len; }
-    function inRegion(){ var y=scrollY; return y>=posOf(0)-2 && y<=posOf(1)+2; }
-    function softSnap(){
-      if(!inRegion()) return;
-      var p=progress(), i=Math.max(0, Math.min(N-1, Math.floor(p*N))), u=p*N-i, to=null;
-      if(u<IN && i>0 && u<IN*0.35) to=he(i-1)-0.002;          // barely into a transition: settle back on the previous pause
-      else if(u<IN) to=hs(i)+0.002;                           // otherwise finish arriving at this pause
-      else if(u>HOLD && i<N-1) to=(u-HOLD)<(1-HOLD)*0.35 ? he(i)-0.002 : hs(i+1)+0.002;
-      if(to===null || p<0.01 || p>0.99) return;
-      snapping=true; scrollTo({top:posOf(to), behavior:'smooth'});
-    }
-    addEventListener('scroll',function(){
-      clearTimeout(idleT); if(snapping){ idleT=setTimeout(function(){ snapping=false; },200); return; }
-      idleT=setTimeout(softSnap, 220);
-    },{passive:true});
-    addEventListener('wheel',function(){ snapping=false; },{passive:true});
-    addEventListener('touchstart',function(){ snapping=false; },{passive:true});
-    if('IntersectionObserver' in window){   // run the loop only while the section is on screen
-      new IntersectionObserver(function(es){ active=es[0].isIntersecting; if(active){ last=0; requestAnimationFrame(loop); } }).observe(scrolly);
-    } else { active=true; }
-    function loop(now){
-      if(!active || !scrolly.classList.contains('on')) return;
-      var dt=last ? Math.min(0.05,(now-last)/1000) : 0; last=now;
-      var p=progress(); paint(p);
-      var target=Math.min(timeAt(p), Math.max(0, dur-0.05));
-      shown += (target-shown)*(1-Math.exp(-dt*9));             // frame-rate independent easing
-      if(Math.abs(target-shown)<0.004) shown=target;
-      if(ready && !vid.seeking && Math.abs(vid.currentTime-shown)>0.015) vid.currentTime=shown;
-      requestAnimationFrame(loop);
-    }
-    if(!('IntersectionObserver' in window)) requestAnimationFrame(loop);
-    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // glide to the chapter's pause
-      snapping=true; scrollTo({top:posOf(hm(i)), behavior:'smooth'});
-    }); });
   }
 
   /* Screenshot viewer */
