@@ -669,7 +669,7 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     } else update();
   })();
 
-  /* Demo video. On desktop it follows the scroll frame by frame (a version with frequent keyframes, so seeking is smooth);
+  /* Demo video. On desktop it follows the scroll frame by frame (a version with a key frame on every frame, so each seek decodes a single frame);
      on phones, tablets and with "reduce motion" it is the normal muted video that plays while visible. */
   var vid=document.getElementById('demo-video'), still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrolly=document.getElementById('scrolly'), chap=document.getElementById('chapters');
@@ -720,56 +720,45 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     vid.addEventListener('error',function(){   // fall back to the normal video if the scroll version cannot load
       scrolly.classList.remove('on'); chap.hidden=true; vid.src=normalSrc; vid.setAttribute('controls',''); vid.loop=true; autoplay();
     }, {once:true});
-    /* Scene by scene. In each pause the visitor scrolls freely. Scrolling past the end of a pause starts a transition:
-       the video plays at normal speed to the next (or previous) headline and the page moves with it, while scroll
-       input is held until it arrives. The video never moves faster than MAX_RATE seconds per second. */
-    var MAX_RATE=1, shown=0, last=0, pShown=0, TR=null, holdUntil=0;
+    /* Free scroll, smoothed video. The page scrolls natively (no scroll hijacking); the video eases towards the frame that
+       matches the scroll position, so trackpad and wheel input both feel continuous. The demo-scrub.mp4 file has a key
+       frame on every frame, so each seek decodes a single frame. When the visitor stops scrolling in the middle of a
+       transition, the page glides gently to the nearest pause (soft snap), and any new input cancels it. */
+    var shown=0, last=0, idleT=0, snapping=false, active=false;
     function hs(i){ return (i+IN)/N; } function he(i){ return (i+HOLD)/N; } function hm(i){ return (i+(IN+HOLD)/2)/N; }
     function posOf(q){ var g=range(); return g.top-innerHeight*0.12+q*g.len; }
     function inRegion(){ var y=scrollY; return y>=posOf(0)-2 && y<=posOf(1)+2; }
-    function sceneOf(q){ return Math.max(0, Math.min(N-1, Math.floor(q*N))); }
-    function busy(){ return TR || performance.now()<holdUntil; }
-    var lastInput=0; function felt(){ lastInput=performance.now(); }   // scenes react only to scrolling by hand, not to links or jumps
-    addEventListener('wheel',function(e){ felt(); if(busy() && inRegion()) e.preventDefault(); },{passive:false});
-    addEventListener('touchmove',function(e){ felt(); if(busy() && inRegion()) e.preventDefault(); },{passive:false});
-    addEventListener('keydown',function(e){
-      if(/^(ArrowDown|ArrowUp|PageDown|PageUp| |Spacebar)$/.test(e.key)) felt();
-      if(busy() && inRegion() && /^(ArrowDown|ArrowUp|PageDown|PageUp| |Spacebar|Home|End)$/.test(e.key)) e.preventDefault();
-    });
-    (function loop(now){
-      if(scrolly.classList.contains('on')){
-        var dt=last? Math.min(0.1,(now-last)/1000) : 0; last=now||0;
-        var p=progress();
-        if(ready && !TR && inRegion() && performance.now()-lastInput<400 && Math.abs(p-pShown)<1.5/N){
-          var c=sceneOf(pShown);
-          if(p>he(c)+0.0008 && c<N-1) TR={to:hm(c+1)};
-          else if(p<hs(c)-0.0008 && c>0) TR={to:hm(c-1)};
-        }
-        if(TR){
-          var budget=MAX_RATE*dt, q=pShown, dir=TR.to>q?1:-1;
-          while((TR.to-q)*dir>0 && budget>1e-6){        // walk along the timeline spending at most `budget` seconds of video
-            var nq=q+dir*0.0004; if((TR.to-nq)*dir<0) nq=TR.to;
-            var cost=Math.abs(timeAt(nq)-timeAt(q));
-            if(cost<=budget){ budget-=cost; q=nq; }
-            else { q+= (nq-q)*(budget/cost); budget=0; }
-          }
-          pShown=q; scrollTo(0, posOf(pShown));
-          if(pShown===TR.to){ TR=null; holdUntil=performance.now()+450; }
-        } else if(!busy() || !inRegion()) { pShown=p; }
-        else { scrollTo(0, posOf(pShown)); }     // swallow inertia right after a transition
-        /* Keep the background grid still while the video section is pinned: the grid moves with the scroll
-           everywhere else, so its offset is the scroll distance travelled inside this section (no jump on entry or exit). */
-        var a0=posOf(0), a1=posOf(1), off=Math.min(Math.max(scrollY,a0),a1)-a0;
-        document.body.style.backgroundPosition='0 '+off.toFixed(1)+'px';
-        target=Math.min(timeAt(pShown), Math.max(0, dur-0.05)); paint(pShown);
-        var step=MAX_RATE*dt, diff=target-shown;
-        shown += Math.abs(diff)<=step ? diff : (diff>0?step:-step);
-        if(ready && !vid.seeking && Math.abs(vid.currentTime-shown)>0.02) vid.currentTime=shown;
-        requestAnimationFrame(loop);
-      }
-    })(0);
-    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // jump straight to the chapter's pause
-      TR=null; holdUntil=0; pShown=hm(i); shown=timeAt(pShown); scrollTo(0, posOf(pShown));
+    function softSnap(){
+      if(!inRegion()) return;
+      var p=progress(), i=Math.max(0, Math.min(N-1, Math.floor(p*N))), u=p*N-i, to=null;
+      if(u<IN && i>0 && u<IN*0.35) to=he(i-1)-0.002;          // barely into a transition: settle back on the previous pause
+      else if(u<IN) to=hs(i)+0.002;                           // otherwise finish arriving at this pause
+      else if(u>HOLD && i<N-1) to=(u-HOLD)<(1-HOLD)*0.35 ? he(i)-0.002 : hs(i+1)+0.002;
+      if(to===null || p<0.01 || p>0.99) return;
+      snapping=true; scrollTo({top:posOf(to), behavior:'smooth'});
+    }
+    addEventListener('scroll',function(){
+      clearTimeout(idleT); if(snapping){ idleT=setTimeout(function(){ snapping=false; },200); return; }
+      idleT=setTimeout(softSnap, 220);
+    },{passive:true});
+    addEventListener('wheel',function(){ snapping=false; },{passive:true});
+    addEventListener('touchstart',function(){ snapping=false; },{passive:true});
+    if('IntersectionObserver' in window){   // run the loop only while the section is on screen
+      new IntersectionObserver(function(es){ active=es[0].isIntersecting; if(active){ last=0; requestAnimationFrame(loop); } }).observe(scrolly);
+    } else { active=true; }
+    function loop(now){
+      if(!active || !scrolly.classList.contains('on')) return;
+      var dt=last ? Math.min(0.05,(now-last)/1000) : 0; last=now;
+      var p=progress(); paint(p);
+      var target=Math.min(timeAt(p), Math.max(0, dur-0.05));
+      shown += (target-shown)*(1-Math.exp(-dt*9));             // frame-rate independent easing
+      if(Math.abs(target-shown)<0.004) shown=target;
+      if(ready && !vid.seeking && Math.abs(vid.currentTime-shown)>0.015) vid.currentTime=shown;
+      requestAnimationFrame(loop);
+    }
+    if(!('IntersectionObserver' in window)) requestAnimationFrame(loop);
+    ticks.forEach(function(b,i){ b.addEventListener('click',function(){   // glide to the chapter's pause
+      snapping=true; scrollTo({top:posOf(hm(i)), behavior:'smooth'});
     }); });
   }
 
