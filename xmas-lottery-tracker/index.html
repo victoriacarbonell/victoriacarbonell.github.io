@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es"
+  data-title-es="Lotería de Navidad: décimos compartidos · Victoria Carbonell Sánchez"
+  data-title-en="Christmas Lottery: shared tickets · Victoria Carbonell Sánchez"
+  data-desc-es="Xmas Lottery Tracker: PWA para apuntar los décimos de la Lotería de Navidad y saber quién debe a quién cuando se comparten. Sin servidor, sin cuentas y sin dependencias."
+  data-desc-en="Xmas Lottery Tracker: a PWA to track Spanish Christmas Lottery tickets and work out who owes whom when they are shared. No server, no accounts and no dependencies.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotería de Navidad: décimos compartidos · Victoria Carbonell Sánchez</title>
+<meta name="description" content="Xmas Lottery Tracker: PWA para apuntar los décimos de la Lotería de Navidad y saber quién debe a quién cuando se comparten. Sin servidor, sin cuentas y sin dependencias.">
+<link rel="canonical" href="https://victoriacarbonell.github.io/xmas-lottery-tracker/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/xmas-lottery-tracker/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Lotería de Navidad: décimos compartidos · Victoria Carbonell Sánchez">
+<meta property="og:description" content="PWA para apuntar los décimos de la Lotería de Navidad y saber quién debe a quién cuando se comparten. Sin servidor, sin cuentas y sin dependencias.">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/pl-08.png?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Xmas Lottery Tracker · Victoria Carbonell Sánchez">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+<link rel="stylesheet" href="../assets/fx.css">
+<style>
+/* Even split to the cent: the same rule as the app (leftover cents go to the first participants). */
+.split{display:grid; gap:14px}
+.split-in{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:end}
+.split-in label{display:grid; gap:4px}
+.split-in input{font:500 1rem var(--mono); width:7.5em; padding:6px 8px; border:1px solid var(--line); border-radius:3px; background:var(--sheet); color:var(--ink)}
+.step{display:flex; align-items:center; border:1px solid var(--line); border-radius:3px; background:var(--sheet)}
+.step button{width:34px; height:34px; border:0; background:none; color:var(--ink); font:500 1rem var(--mono); cursor:pointer}
+.step button:hover{background:var(--chip)}
+.step button:disabled{color:var(--line); cursor:default; background:none}
+.step output{min-width:2.2em; text-align:center; font:500 1rem var(--mono)}
+.split-out{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(128px,1fr)); gap:10px}
+.split-out li{border:1px solid var(--line); background:var(--paper); padding:10px 12px; display:grid; gap:2px; transition:border-color .25s, box-shadow .25s}
+.split-out li span{font-size:.82rem; color:var(--muted)}
+.split-out li b{font:500 1.15rem var(--mono); font-variant-numeric:tabular-nums}
+.split-out li.extra{border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent)}
+.split-out li.pop{animation:split-pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes split-pop{from{transform:scale(.94)}to{transform:none}}
+.split-sum{font:500 .8rem var(--mono); color:var(--muted)}
+.split-sum b{color:var(--ink); font-weight:500}
+@media (prefers-reduced-motion:reduce){ .split-out li{transition:none} .split-out li.pop{animation:none} }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
+    <a class="mono" href="../#proyectos"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+
+  <header class="cajetin">
+    <div class="ref"><span><b>PL-08</b> · <span lang="es">App web</span><span lang="en">Web app</span></span><span lang="es">dic 2026</span><span lang="en">Dec 2026</span></div>
+    <div class="head">
+      <h1><span lang="es">Décimos de Navidad compartidos</span><span lang="en">Shared Christmas Lottery tickets</span></h1>
+      <p class="thesis" lang="es">App para el móvil que apunta los décimos de la Lotería de Navidad y calcula <em>quién debe a quién cuando se comparten</em>, sin servidor y sin cuentas.</p><p class="thesis" lang="en">A mobile app that tracks Spanish Christmas Lottery tickets and works out <em>who owes whom when they are shared</em>, with no server and no accounts.</p>
+    </div>
+    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyecto personal</span><span lang="en">Personal project</span><small><span lang="es">PWA · iPhone y Android</span><span lang="en">PWA · iPhone and Android</span></small></div></div><div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">Publicada</span><span lang="en">Live</span><small><span lang="es">Demo en Vercel</span><span lang="en">Demo on Vercel</span></small></div></div><div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">HTML · CSS · JavaScript<small><span lang="es">Sin frameworks ni dependencias</span><span lang="en">No frameworks or dependencies</span></small></div></div><div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/xmas-lottery-tracker" target="_blank" rel="noopener">xmas-lottery-tracker ↗</a><small><span lang="es">Licencia MIT</span><span lang="en">MIT license</span></small></div></div>
+  </header>
+
+  <section class="panel" aria-labelledby="capturas"><div class="panel-head"><h2 id="capturas"><span lang="es">Capturas</span><span lang="en">Screenshots</span></h2><span class="label"><span lang="es">Datos inventados · interfaz en español</span><span lang="en">Made-up data · interface in Spanish</span></span></div>
+<div class="shots" style="--cols:5"><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/tickets.webp" alt="Décimos: cuenta atrás al sorteo, totales y lista de décimos" data-alt-en="Tickets: countdown to the draw, totals and the list of tickets" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Décimos: cuenta atrás, totales y lista</span><span lang="en">Tickets: countdown, totals and list</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/ticket-detail.webp" alt="Detalle de un décimo con partes regaladas" data-alt-en="Ticket detail with gifted parts" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Detalle, con partes regaladas</span><span lang="en">Detail, with gifted parts</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/ticket-form.webp" alt="Editar décimo: quién lo pagó, quién participa y de cuánto es cada parte" data-alt-en="Edit ticket: who paid, who takes part and how big each part is" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Quién paga y quién participa</span><span lang="en">Who pays and who takes part</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/balances.webp" alt="Cuentas: quién te debe y a quién debes, con mensaje listo para WhatsApp" data-alt-en="Balances: who owes you and whom you owe, with a ready-to-send WhatsApp message" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Cuentas pendientes por persona</span><span lang="en">Balances per person</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/summary.webp" alt="Resumen: gasto, deudas, premio estimado y copia de seguridad" data-alt-en="Summary: spending, debts, estimated prize and backup" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Resumen y copia de seguridad</span><span lang="en">Summary and backup</span></figcaption></figure></div>
+</section>
+
+<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
+<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">En España es habitual compartir un décimo con la familia, los amigos o el trabajo, y a mediados de diciembre se pierde la cuenta: quién pagó, quién debe 5 € y dónde está la foto del décimo.</p><p lang="en">In Spain it is common to share a lottery ticket with family, friends or coworkers, and by mid-December it is easy to lose track: who paid, who still owes 5 € and where the photo of the ticket is.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Definí las funciones y las reglas del reparto y la desarrollé con ayuda de IA (Claude), revisando y adaptando el resultado. Separé toda la lógica del dinero en funciones puras con tests.</p><p lang="en">I defined the features and the rules for splitting costs, and built it with AI assistance (Claude), reviewing and adapting the result. All the money logic lives in pure functions with unit tests.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Publicada. Se instala en la pantalla de inicio y funciona sin conexión.</p><p lang="en">Live. It installs on the home screen and works offline.</p></div></div>
+</section>
+
+<section class="panel" aria-labelledby="reparto"><div class="panel-head"><h2 id="reparto"><span lang="es">Pruébalo: reparto al céntimo</span><span lang="en">Try it: split to the cent</span></h2><span class="label"><span lang="es">Misma regla que la app</span><span lang="en">Same rule as the app</span></span></div>
+<div class="split" id="split">
+  <p class="caption" style="margin:0"><span lang="es">El precio se reparte en céntimos para que la suma cuadre siempre. Si sobra algún céntimo, va a los primeros participantes.</span><span lang="en">The price is split in cents so the total always adds up. Any leftover cents go to the first participants.</span></p>
+  <div class="split-in">
+    <label><span class="label"><span lang="es">Precio por décimo (€)</span><span lang="en">Price per ticket (€)</span></span><input id="sp-price" type="number" inputmode="decimal" min="0" step="0.01" value="20"></label>
+    <div><span class="label"><span lang="es">Décimos</span><span lang="en">Tickets</span></span><div class="step" role="group" aria-label="Décimos" data-label-en="Tickets"><button type="button" data-k="q" data-d="-1" aria-label="Menos décimos" data-label-en="Fewer tickets">−</button><output id="sp-q">1</output><button type="button" data-k="q" data-d="1" aria-label="Más décimos" data-label-en="More tickets">+</button></div></div>
+    <div><span class="label"><span lang="es">Personas</span><span lang="en">People</span></span><div class="step" role="group" aria-label="Personas" data-label-en="People"><button type="button" data-k="n" data-d="-1" aria-label="Menos personas" data-label-en="Fewer people">−</button><output id="sp-n">3</output><button type="button" data-k="n" data-d="1" aria-label="Más personas" data-label-en="More people">+</button></div></div>
+  </div>
+  <ul class="split-out" id="sp-out" aria-live="polite"></ul>
+  <p class="split-sum" id="sp-sum" style="margin:0"></p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="funciones"><div class="panel-head"><h2 id="funciones"><span lang="es">Qué hace</span><span lang="en">What it does</span></h2></div>
+<ul class="list" lang="es"><li><b>Décimos:</b> número, nombre fácil de recordar («el de la peluquería»), sorteo (Navidad o El Niño), dónde se compró, precio, notas y fotos.</li><li><b>Décimos compartidos:</b> se elige quién participa y de cuánto es cada parte. El precio se reparte al céntimo y cualquier importe se puede cambiar.</li><li><b>Varios décimos del mismo número</b> en una sola entrada, por ejemplo uno para cada hermano. Premios y exención se calculan por décimo.</li><li><b>Partes regaladas</b> 🎁: cuentan para el premio, pero no le cuestan nada a quien las recibe y nunca se deben.</li><li><b>Cuentas:</b> quién me debe y a quién debo, por persona y por décimo. Las deudas en los dos sentidos se compensan, se saldan con un toque y hay un mensaje listo para enviar por WhatsApp.</li><li><b>Premio estimado</b> después del sorteo: por encima de 40.000 € por décimo se aplica el 20 %, y la exención se reparte en proporción a cada parte.</li><li><b>Cuenta atrás</b> al sorteo, <b>instalable</b> y <b>sin conexión</b>.</li><li><b>Copias de seguridad</b> en un archivo JSON (fotos incluidas) desde la hoja de compartir del móvil, con aviso si la última tiene más de 7 días.</li></ul>
+<ul class="list" lang="en"><li><b>Tickets:</b> number, a friendly name ("the one from the hairdresser"), draw (Christmas or El Niño), where it was bought, price, notes and photos.</li><li><b>Shared tickets:</b> pick who takes part and how big each part is. The price is split to the cent and any amount can be edited.</li><li><b>Several tickets with the same number</b> in one entry, for example one for each sibling. Prizes and the tax-free allowance are worked out per ticket.</li><li><b>Gifted parts</b> 🎁: they count for the prize, but cost their holder nothing and are never owed back.</li><li><b>Balances:</b> who owes me and whom I owe, per person and per ticket. Debts in both directions cancel out, one tap settles them, and there is a ready-to-send WhatsApp message.</li><li><b>Prize estimate</b> after the draw: prizes above 40,000 € per ticket are taxed at 20 %, and the allowance is split in proportion to each share.</li><li><b>Countdown</b> to the draw, <b>installable</b> and <b>offline</b>.</li><li><b>Backups</b> as one JSON file (photos included) through the phone's share sheet, with a reminder when the last one is more than 7 days old.</li></ul>
+</section>
+
+<section class="panel" aria-labelledby="tecnica"><div class="panel-head"><h2 id="tecnica"><span lang="es">Cómo está hecha</span><span lang="en">How it is built</span></h2></div>
+<dl class="facts"><dt><span lang="es">Frontend</span><span lang="en">Front end</span></dt><dd><span lang="es">HTML, CSS y JavaScript con módulos ES, sin paso de compilación</span><span lang="en">HTML, CSS and JavaScript with ES modules, no build step</span></dd><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">IndexedDB en el propio móvil, con localStorage de respaldo. Sin backend ni cuentas</span><span lang="en">IndexedDB on the device, with localStorage as a fallback. No back end or accounts</span></dd><dt><span lang="es">Sin conexión</span><span lang="en">Offline</span></dt><dd><span lang="es">PWA con manifest y service worker (primero la red, para recibir actualizaciones)</span><span lang="en">PWA with a manifest and a network-first service worker, so updates arrive when online</span></dd><dt><span lang="es">Cálculos</span><span lang="en">Money logic</span></dt><dd><span lang="es">Funciones puras en céntimos, sin acceso al DOM, con 14 tests en el runner de Node</span><span lang="en">Pure functions in cents, with no DOM access, covered by 14 tests on Node's test runner</span></dd><dt><span lang="es">Fotos</span><span lang="en">Photos</span></dt><dd><span lang="es">Reducidas y comprimidas en el móvil (canvas a JPEG) para que quepan en el almacenamiento y en las copias</span><span lang="en">Resized and compressed on the device (canvas to JPEG) so they fit in storage and in backups</span></dd><dt><span lang="es">Datos guardados</span><span lang="en">Stored data</span></dt><dd><span lang="es">Migración del esquema entre versiones y validación de las copias importadas</span><span lang="en">Schema migration between versions and validation of imported backups</span></dd></dl><div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">IndexedDB</span><span class="tag">Service worker</span><span class="tag">node:test</span><span class="tag"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span></span></div><div class="links"><a href="https://xmas-lottery-tracker.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app ↗</span><span lang="en">Open the app ↗</span></a><a href="https://github.com/victoriacarbonell/xmas-lottery-tracker" target="_blank" rel="noopener"><span lang="es">Código en GitHub ↗</span><span lang="en">Code on GitHub ↗</span></a></div>
+</section>
+
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../llm-comparison/"><span class="label">← PL-07</span><strong><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></strong></a>
+    <a class="next" href="../#proyectos"><span class="label"><span lang="es"><i>Portfolio</i> →</span><span lang="en">Portfolio →</span></span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-08</span></footer>
+</main>
+
+<dialog id="viewer">
+  <img alt="">
+  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
+</dialog>
+
+<script src="../assets/project.js"></script>
+<script src="../assets/fx.js"></script>
+<script src="../assets/cotas.js"></script>
+<script>
+/* Even split to the cent, as in the app's splitEvenly(): leftover cents go to the first participants. */
+(function(){
+  var price=document.getElementById('sp-price'), out=document.getElementById('sp-out'), sum=document.getElementById('sp-sum');
+  if(!price) return;
+  var st={q:1, n:3}, LIM={q:[1,5], n:[1,8]};
+  var NAMES={es:['Yo','Lucía','Carmen','Pablo','Nuria','Javier','Marta','Luis'], en:['Me','Lucía','Carmen','Pablo','Nuria','Javier','Marta','Luis']};
+  function lang(){ return document.documentElement.lang==='en' ? 'en' : 'es'; }
+  function eur(c){ return new Intl.NumberFormat(lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR'}).format(c/100); }
+  function render(pop){
+    var cents=Math.max(0, Math.round((parseFloat(price.value)||0)*100))*st.q, n=st.n;
+    var base=Math.floor(cents/n), rem=cents-base*n, en=lang()==='en', html='', total=0;
+    for(var i=0;i<n;i++){ var c=base+(i<rem?1:0); total+=c;
+      html+='<li class="'+(i<rem?'extra':'')+(pop===i?' pop':'')+'"><span>'+NAMES[lang()][i]+'</span><b>'+eur(c)+'</b></li>'; }
+    out.innerHTML=html;
+    sum.innerHTML=(en?'Total ':'Suma ')+'<b>'+eur(total)+'</b> · '+(en?'matches the price ✓':'cuadra con el precio ✓')+
+      (rem? ' · '+rem+(en?(rem===1?' leftover cent':' leftover cents'):(rem===1?' céntimo sobrante':' céntimos sobrantes'))+(en?' (highlighted)':' (marcados)') : '');
+    document.querySelectorAll('.step button').forEach(function(b){ var v=st[b.dataset.k]+(+b.dataset.d), l=LIM[b.dataset.k]; b.disabled=v<l[0]||v>l[1]; });
+    document.getElementById('sp-q').textContent=st.q; document.getElementById('sp-n').textContent=st.n;
+  }
+  document.querySelectorAll('.step button').forEach(function(b){ b.addEventListener('click',function(){
+    var k=b.dataset.k, l=LIM[k], v=Math.min(l[1], Math.max(l[0], st[k]+(+b.dataset.d)));
+    if(v===st[k]) return; var grew=k==='n' && v>st[k]; st[k]=v; render(grew ? v-1 : -1);
+  }); });
+  price.addEventListener('input',function(){ render(-1); });
+  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(function(){ render(-1); },0); }); });
+  render(-1);
+})();
+</script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

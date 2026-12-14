@@ -2,7 +2,7 @@
 
 Source code of my portfolio, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
 
-The design follows the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-07) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
+The design follows the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-08) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
 
 ## Structure
 
@@ -15,6 +15,7 @@ The design follows the look of a technical drawing: a title block at the top, ea
 ├── inspection-app/                  # PL-05 · Bachelor's thesis
 ├── machine-vision/                  # PL-06 · Machine vision part inspection
 ├── llm-comparison/                  # PL-07 · Base, instruct and reasoning models
+├── xmas-lottery-tracker/            # PL-08 · Shared Christmas Lottery tickets
 ├── assets/                          # Shared CSS and JavaScript for the project pages
 ├── cv-victoria-carbonell.pdf        # CV in Spanish
 ├── cv-victoria-carbonell-en.pdf     # CV in English
