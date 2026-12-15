@@ -87,7 +87,7 @@
       <p class="thesis" lang="en">Two MCP servers that let an AI assistant work with your own data: <em>Garmin activity and a Mendeley reference library</em>.</p>
     </div>
     <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyectos personales</span><span lang="en">Personal projects</span><small lang="es">2 servidores · código en GitHub</small><small lang="en">2 servers · code on GitHub</small></div></div>
-    <div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">En curso</span><span lang="en">In progress</span><small lang="es">Probados con datos reales</small><small lang="en">Tested with real data</small></div></div>
+    <div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">Listos para usar</span><span lang="en">Ready to use</span><small lang="es">Garmin en Vercel · Mendeley v0.1.0</small><small lang="en">Garmin on Vercel · Mendeley v0.1.0</small></div></div>
     <div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">Python · MCP<small>OAuth 2.0 · pytest</small></div></div>
     <div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Garmin ↗</a><br><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener">Mendeley ↗</a></div></div>
   </header>
@@ -144,8 +144,8 @@
       </div>
       <div>
         <span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
-        <p lang="es">Los dos funcionan con datos reales. Garmin, en local y pendiente de desplegar; Mendeley, publicado (versión 0.1.0) y listo para usar.</p>
-        <p lang="en">Both work with real data. Garmin runs locally and is not deployed yet; Mendeley is released (version 0.1.0) and ready to use.</p>
+        <p lang="es">Los dos están listos para usar con datos reales. Garmin, desplegado en Vercel y en uso desde Claude en la web y en el móvil; Mendeley, publicado (versión 0.1.0).</p>
+        <p lang="en">Both are ready to use with real data. Garmin is deployed on Vercel and in use from Claude on the web and on mobile; Mendeley is released (version 0.1.0).</p>
       </div>
     </div>
   </section>
@@ -154,7 +154,7 @@
     <div class="panel-head"><h2 id="conectores"><span lang="es">Los conectores</span><span lang="en">The connectors</span></h2><span class="label">2</span></div>
 
     <article class="part" id="garmin">
-      <div class="part-head"><h3><span lang="es">Conector MCP para Garmin</span><span lang="en">MCP connector for Garmin</span></h3><span class="label"><span lang="es">Solo lectura · diseñado como servidor remoto, pendiente de despliegue en Azure</span><span lang="en">Read-only · designed as a remote server, Azure deployment pending</span></span></div>
+      <div class="part-head"><h3><span lang="es">Conector MCP para Garmin</span><span lang="en">MCP connector for Garmin</span></h3><span class="label"><span lang="es">Solo lectura · desplegado en Vercel · no oficial</span><span lang="en">Read-only · deployed on Vercel · unofficial</span></span></div>
       <p class="lead" lang="es">Servidor MCP personal y de solo lectura para que un asistente de IA consulte mis propios datos de Garmin a través de la API personal oficial de Garmin Connect. Es un servidor MCP remoto estándar, así que no depende de un asistente concreto: sirve cualquier cliente compatible.</p>
       <p class="lead" lang="en">A personal, read-only MCP server that lets an AI assistant read my own Garmin data through the official Garmin Connect Personal API. It is a standard remote MCP server, so it is not tied to one assistant: any compliant client can connect.</p>
       <ul class="list" lang="es">
@@ -162,21 +162,25 @@
         <li>Separa siempre los datos tal como los da Garmin de cualquier cálculo propio, para que nunca se mezclen.</li>
         <li>Autorización según el estándar de MCP (OAuth): inicio de sesión con GitHub restringido a una sola cuenta y pantalla de consentimiento antes de dar acceso.</li>
         <li>Sin base de datos: tokens firmados, caché pequeña en memoria, registros sin datos de salud y respuestas sin identificadores de la cuenta.</li>
-        <li>Imagen Docker y flujos de GitHub Actions para las pruebas y el despliegue en Azure Container Apps.</li>
+        <li>Desplegado en Vercel con las funciones en Frankfurt, para que los datos de salud se queden en Europa: cada cambio en <code>main</code> se publica solo. Pruebas automáticas con GitHub Actions e imagen Docker para llevarlo a cualquier otra plataforma.</li>
+        <li>Primero lo diseñé para Azure Container Apps, pero antes del primer despliegue lo cambié a Vercel: el plan gratuito se pausa en vez de cobrar si se supera el límite, y hay menos piezas que mantener. Como el servidor ya no guardaba estado, solo hizo falta añadir un punto de entrada.</li>
       </ul>
       <ul class="list" lang="en">
         <li>Five tools: list of activities, details of one activity, one day's health (summary, sleep and HRV), trends over a date range and menstrual cycle. Only endpoints documented by Garmin are used.</li>
         <li>Data exactly as Garmin reports it is always kept apart from anything the connector calculates, so the two never mix.</li>
         <li>Authorization following the MCP standard (OAuth): GitHub login restricted to a single account and a consent screen before any access is granted.</li>
         <li>No database: signed tokens, a small in-memory cache, logs with no health data and responses with no account identifiers.</li>
-        <li>Docker image and GitHub Actions workflows for tests and deployment to Azure Container Apps.</li>
+        <li>Deployed on Vercel with its functions in Frankfurt, so health data stays in Europe: every change to <code>main</code> is published automatically. Automated tests run on GitHub Actions, and a Docker image makes it portable to any other platform.</li>
+        <li>I first designed it for Azure Container Apps, but switched to Vercel before the first deployment: the free plan pauses instead of charging when the limit is reached, and there are fewer parts to maintain. As the server was already stateless, only an entry point had to be added.</li>
       </ul>
       <div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
-        <p lang="es">Verificado en local en noviembre de 2026 con la API real de Garmin, un inicio de sesión real con GitHub y Claude Code como cliente. Falta desplegarlo en Azure.</p>
-        <p lang="en">Verified locally in November 2026 with the real Garmin API, a real GitHub login and Claude Code as the client. Deployment to Azure is still pending.</p>
+        <p lang="es">Verificado en local en noviembre de 2026 con la API real de Garmin, un inicio de sesión real con GitHub y Claude Code. Desde diciembre de 2026 está desplegado en Vercel y lo uso como conector de Claude en la web y en el iPhone. Falta probarlo con ChatGPT y VS Code como clientes.</p>
+        <p lang="en">Verified locally in November 2026 with the real Garmin API, a real GitHub login and Claude Code. Since December 2026 it has been deployed on Vercel, and I use it as a Claude connector on the web and on iPhone. Testing with ChatGPT and VS Code as clients is still pending.</p>
       </div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Container Apps</span></div>
-      <div class="links"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código en GitHub ↗</span><span lang="en">Code on GitHub ↗</span></a></div>
+      <p class="caption" lang="es">Proyecto no oficial, sin relación con Garmin. Cada instancia sirve a una sola persona con su propia clave de Garmin. Código disponible bajo la licencia PolyForm Strict 1.0.0: se puede leer y usar sin modificar con fines no comerciales.</p>
+      <p class="caption" lang="en">Unofficial project, not affiliated with Garmin. Each instance serves one person with their own Garmin key. Source-available under the PolyForm Strict License 1.0.0: you may read it and run it unmodified for noncommercial purposes.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Vercel</span></div>
+      <div class="links"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código y guía para desplegar tu propia instancia ↗</span><span lang="en">Code and guide to deploy your own instance ↗</span></a></div>
     </article>
 
     <article class="part" id="mendeley">
