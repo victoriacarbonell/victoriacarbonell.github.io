@@ -86,7 +86,7 @@
       <p class="thesis" lang="es">Dos servidores MCP para que un asistente de IA trabaje con datos propios: <em>la actividad de Garmin y una biblioteca de referencias de Mendeley</em>.</p>
       <p class="thesis" lang="en">Two MCP servers that let an AI assistant work with your own data: <em>Garmin activity and a Mendeley reference library</em>.</p>
     </div>
-    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyectos personales</span><span lang="en">Personal projects</span><small lang="es">2 servidores · código abierto</small><small lang="en">2 servers · open source</small></div></div>
+    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyectos personales</span><span lang="en">Personal projects</span><small lang="es">2 servidores · código en GitHub</small><small lang="en">2 servers · code on GitHub</small></div></div>
     <div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">En curso</span><span lang="en">In progress</span><small lang="es">Probados con datos reales</small><small lang="en">Tested with real data</small></div></div>
     <div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">Python · MCP<small>OAuth 2.0 · pytest</small></div></div>
     <div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/garmin-mcp-connector" target="_blank" rel="noopener">Garmin ↗</a><br><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener">Mendeley ↗</a></div></div>
@@ -144,8 +144,8 @@
       </div>
       <div>
         <span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
-        <p lang="es">Los dos funcionan con datos reales. Garmin, en local y pendiente de desplegar; Mendeley, probado con Claude Desktop en Windows.</p>
-        <p lang="en">Both work with real data. Garmin runs locally and is not deployed yet; Mendeley is tested with Claude Desktop on Windows.</p>
+        <p lang="es">Los dos funcionan con datos reales. Garmin, en local y pendiente de desplegar; Mendeley, publicado (versión 0.1.0) y listo para usar.</p>
+        <p lang="en">Both work with real data. Garmin runs locally and is not deployed yet; Mendeley is released (version 0.1.0) and ready to use.</p>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@
     </article>
 
     <article class="part" id="mendeley">
-      <div class="part-head"><h3><span lang="es">Conector MCP para Mendeley</span><span lang="en">MCP connector for Mendeley</span></h3><span class="label"><span lang="es">Código abierto · no oficial</span><span lang="en">Open source · unofficial</span></span></div>
+      <div class="part-head"><h3><span lang="es">Conector MCP para Mendeley</span><span lang="en">MCP connector for Mendeley</span></h3><span class="label"><span lang="es">v0.1.0 · listo para usar · no oficial</span><span lang="en">v0.1.0 · ready to use · unofficial</span></span></div>
       <p class="lead" lang="es">Servidor MCP para que Claude, u otro cliente MCP, trabaje con tu propia biblioteca de Mendeley: buscar referencias, añadirlas, organizarlas en carpetas, adjuntar PDFs y exportar BibTeX.</p>
       <p class="lead" lang="en">An MCP server that lets Claude, or any MCP client, work with your own Mendeley library: search references, add them, organise them in folders, attach PDFs and export BibTeX.</p>
       <ul class="list" lang="es">
@@ -188,23 +188,25 @@
         <li>Nada se puede borrar: no hay herramientas de eliminar y los archivos .bib existentes nunca se sobrescriben. Rechaza duplicados por DOI o por título y año.</li>
         <li>Cada persona registra su propia aplicación en Mendeley: el proyecto no incluye credenciales compartidas. Inicio de sesión OAuth 2.0 en local, secretos en el llavero del sistema y renovación automática del token.</li>
         <li>Las credenciales solo se envían a la API de Mendeley, y el contenido de los PDF nunca se lee ni se envía al modelo.</li>
-        <li>Comando <code>doctor</code> para comprobar qué funciones de la API están disponibles, y pruebas automáticas con pytest.</li>
+        <li>Comando <code>doctor</code> para comprobar qué funciones de la API están disponibles, y pruebas automáticas con pytest que se ejecutan en Windows, macOS y Linux con GitHub Actions.</li>
+        <li>Se instala con pipx desde la versión publicada en GitHub, con una guía paso a paso para cada sistema. Funciona con Claude Desktop y con otras apps que ejecuten servidores MCP locales.</li>
       </ul>
       <ul class="list" lang="en">
         <li>Ten tools: search by keyword, title, author, year or DOI; add references by DOI from the Mendeley catalog or by hand (laws, reports, web pages…); folders; PDFs and BibTeX export.</li>
         <li>Nothing can be deleted: there are no remove tools, and existing .bib files are never overwritten. Duplicates by DOI, or by title and year, are refused.</li>
         <li>Each person registers their own Mendeley app: the project ships no shared credentials. Local OAuth 2.0 login, secrets in the system keyring and automatic token refresh.</li>
         <li>Credentials are only ever sent to the Mendeley API, and PDF contents are never read or sent to the model.</li>
-        <li>A <code>doctor</code> command checks which API features are available, and automated tests run with pytest.</li>
+        <li>A <code>doctor</code> command checks which API features are available, and automated pytest tests run on Windows, macOS and Linux with GitHub Actions.</li>
+        <li>Installs with pipx from the release on GitHub, with a step-by-step guide for each system. Works with Claude Desktop and other apps that run local MCP servers.</li>
       </ul>
       <div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span>
-        <p lang="es">Probado con Claude Desktop en Windows y dos bibliotecas reales, con las diez herramientas. Falta probarlo con cuentas reales en macOS y Linux, y publicarlo en PyPI.</p>
-        <p lang="en">Tested with Claude Desktop on Windows and two real libraries, using all ten tools. Testing with real accounts on macOS and Linux, and publishing on PyPI, are still pending.</p>
+        <p lang="es">Versión 0.1.0 publicada en diciembre de 2026, probada con Claude Desktop en Windows y dos bibliotecas reales, con las diez herramientas. Falta probarlo con cuentas reales en macOS y Linux, y publicarlo en PyPI.</p>
+        <p lang="en">Version 0.1.0 released in December 2026, tested with Claude Desktop on Windows and two real libraries, using all ten tools. Testing with real accounts on macOS and Linux, and publishing on PyPI, are still pending.</p>
       </div>
-      <p class="caption" lang="es">Proyecto no oficial, sin relación con Mendeley ni con Elsevier.</p>
-      <p class="caption" lang="en">Unofficial project, not affiliated with Mendeley or Elsevier.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth 2.0</span><span class="tag"><span lang="es">API REST</span><span lang="en">REST API</span></span><span class="tag">pytest</span></div>
-      <div class="links"><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código y guía de instalación ↗</span><span lang="en">Code and installation guide ↗</span></a></div>
+      <p class="caption" lang="es">Proyecto no oficial, sin relación con Mendeley ni con Elsevier. Código disponible bajo la licencia PolyForm Strict 1.0.0: se puede leer y usar sin modificar con fines no comerciales.</p>
+      <p class="caption" lang="en">Unofficial project, not affiliated with Mendeley or Elsevier. Source-available under the PolyForm Strict License 1.0.0: you may read it and run it unmodified for noncommercial purposes.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">OAuth 2.0</span><span class="tag"><span lang="es">API REST</span><span lang="en">REST API</span></span><span class="tag">pytest</span><span class="tag">GitHub Actions</span></div>
+      <div class="links"><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector" target="_blank" rel="noopener"><span lang="es">Código y guía de instalación ↗</span><span lang="en">Code and installation guide ↗</span></a><a href="https://github.com/victoriacarbonell/mendeley-mcp-connector/releases/tag/v0.1.0" target="_blank" rel="noopener"><span lang="es">Versión 0.1.0 ↗</span><span lang="en">Version 0.1.0 ↗</span></a></div>
     </article>
   </section>
 
@@ -264,7 +266,7 @@
       {t:'call', name:'create_folder', server:'mendeley-mcp-connector', args:{name:'Deep learning'}},
       {t:'result', name:'create_folder', body:{status:'created', folder:{id:'f3a9…', name:'Deep learning'}}},
       {t:'call', name:'add_document_by_doi', server:'mendeley-mcp-connector', args:{doi:'10.1038/nature14539', folder_id:'f3a9…'}},
-      {t:'result', name:'add_document_by_doi', body:{status:'added', document:{id:'7c21…', title:'Deep learning', type:'journal', authors:['LeCun, Yann','Bengio, Yoshua','Hinton, Geoffrey'], year:2015, source:'Nature', doi:'10.1038/nature14539'}}},
+      {t:'result', name:'add_document_by_doi', body:{status:'added', document:{id:'7c21…', title:'Deep learning', type:'journal', authors:['LeCun, Yann','Bengio, Yoshua','Hinton, Geoffrey'], year:2015, source:'Nature', doi:'10.1038/nature14539'}, folder:{folder_id:'f3a9…', added:['7c21…'], already_in_folder:[], not_found:[]}}},
       {t:'ai', es:'Hecho: he creado la carpeta <b>Deep learning</b> y he añadido <i>Deep learning</i> (LeCun, Bengio y Hinton, 2015). No estaba repetido en tu biblioteca.',
                en:'Done: I created the <b>Deep learning</b> folder and added <i>Deep learning</i> (LeCun, Bengio and Hinton, 2015). It was not already in your library.'}
     ]
