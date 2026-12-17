@@ -261,6 +261,31 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
   .pager{grid-template-columns:1fr; gap:10px}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+
+/* Hero drawing: animated on-time rings, stock bars and the module truck, in the page's own colours (from the README banner) */
+.hero-art{display:block; grid-column:3; grid-row:1 / span 3; align-self:center; width:100%; height:auto; overflow:hidden}
+.cajetin > .cell-name:has(.hero-art){grid-template-columns:96px minmax(0,1fr) 240px}
+.hero-art .trk{fill:none; stroke:var(--line); stroke-width:8}
+.hero-art .arc{fill:none; stroke-width:8; stroke-linecap:round; animation:ha-fill 1.6s cubic-bezier(.25,.8,.3,1) .9s both}
+.hero-art .arc.a{stroke:var(--accent)} .hero-art .arc.b{stroke:var(--ink)}
+.hero-art .pct{font:700 15px var(--display); fill:var(--ink); text-anchor:middle}
+.hero-art .cap{font:500 9px var(--mono); letter-spacing:.1em; fill:var(--muted); text-anchor:middle; text-transform:uppercase}
+.hero-art .bar{fill:var(--ink); transform-box:fill-box; transform-origin:bottom; animation:ha-grow 1.1s cubic-bezier(.3,1.3,.5,1) both}
+.hero-art .bar.a{fill:var(--accent)}
+.hero-art .base, .hero-art .road{stroke:var(--line); stroke-width:1.5}
+.hero-art .dash{stroke:var(--muted); stroke-width:2; stroke-dasharray:12 12; animation:ha-road 1.1s linear infinite}
+.hero-art .truck{animation:ha-drive 9s linear infinite}
+.hero-art .truck .box, .hero-art .truck .cab{fill:var(--sheet); stroke:var(--ink); stroke-width:1.6; stroke-linejoin:round}
+.hero-art .truck .win{fill:var(--line)}
+.hero-art .truck .whl{fill:var(--ink)} .hero-art .truck .hub{fill:var(--sheet)}
+.hero-art .truck .c1{fill:var(--ink)} .hero-art .truck .c2{fill:var(--accent)}
+@keyframes ha-fill{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes ha-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ha-road{to{stroke-dashoffset:-24}}
+@keyframes ha-drive{from{transform:translateX(-70px)}to{transform:translateX(250px)}}
+@media (max-width:900px){ .hero-art{display:none} .cajetin > .cell-name:has(.hero-art){grid-template-columns:96px minmax(0,1fr)} }
+@media (max-width:760px){ .cajetin > .cell-name:has(.hero-art){grid-template-columns:64px 1fr} }
+@media (prefers-reduced-motion:reduce){ .hero-art .arc, .hero-art .bar, .hero-art .dash, .hero-art .truck{animation:none} .hero-art .truck{transform:translateX(88px)} }
 </style>
 <link rel="stylesheet" href="../assets/fx.css">
 </head>
@@ -295,6 +320,33 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
         <a class="btn-main" id="appstore-link" href="#" aria-disabled="true"><span lang="es">Próximamente en la Odoo App Store</span><span lang="en">Coming soon to the Odoo App Store</span></a>
         <a class="mono" href="#soporte"><span lang="es">Soporte y contacto ↓</span><span lang="en">Support and contact ↓</span></a>
       </div>
+      <svg class="hero-art" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+        <text class="cap" x="40" y="12" lang="es">A tiempo</text><text class="cap" x="40" y="12" lang="en">On time</text>
+        <text class="cap" x="116" y="12" lang="es">A tiempo</text><text class="cap" x="116" y="12" lang="en">On time</text>
+        <text class="cap" x="200" y="12">Stock</text>
+        <circle class="trk" cx="40" cy="62" r="30"/>
+        <circle class="arc a" cx="40" cy="62" r="30" pathLength="100" stroke-dasharray="80 100" transform="rotate(-90 40 62)" style="--len:80"/>
+        <circle class="trk" cx="116" cy="62" r="30"/>
+        <circle class="arc b" cx="116" cy="62" r="30" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 116 62)" style="--len:75;animation-delay:1.15s"/>
+        <text class="pct" x="40" y="67">80 %</text><text class="pct" x="116" y="67">75 %</text>
+        <text class="cap" x="40" y="112" lang="es">Entregas</text><text class="cap" x="40" y="112" lang="en">Deliveries</text>
+        <text class="cap" x="116" y="112" lang="es">Recepciones</text><text class="cap" x="116" y="112" lang="en">Receipts</text>
+        <line class="base" x1="170" y1="92" x2="232" y2="92"/>
+        <rect class="bar" x="176" y="58" width="12" height="34" rx="2" style="animation-delay:1.2s"/>
+        <rect class="bar" x="194" y="34" width="12" height="58" rx="2" style="animation-delay:1.35s"/>
+        <rect class="bar a" x="212" y="46" width="12" height="46" rx="2" style="animation-delay:1.5s"/>
+        <text class="cap" x="200" y="112" lang="es">Por almacén</text><text class="cap" x="200" y="112" lang="en">Per warehouse</text>
+        <line class="road" x1="0" y1="178" x2="240" y2="178"/>
+        <line class="dash" x1="0" y1="190" x2="240" y2="190"/>
+        <g class="truck"><g transform="translate(0 132)">
+          <rect class="box" x="2" y="4" width="40" height="30" rx="3"/>
+          <rect class="c1" x="9" y="20" width="5" height="9" rx="1"/><rect class="c1" x="18" y="14" width="5" height="15" rx="1"/><rect class="c2" x="27" y="9" width="5" height="20" rx="1"/>
+          <path class="cab" d="M44 13h11a3 3 0 0 1 2.6 1.5l5 7.8a3 3 0 0 1 .4 1.6V34H44Z"/>
+          <path class="win" d="M47.5 16.5h6.5l4 6.3h-10.5Z"/>
+          <circle class="whl" cx="14" cy="38" r="6"/><circle class="hub" cx="14" cy="38" r="2.2"/>
+          <circle class="whl" cx="52" cy="38" r="6"/><circle class="hub" cx="52" cy="38" r="2.2"/>
+        </g></g>
+      </svg>
     </div>
     <div>
       <span class="label"><span lang="es">Versión</span><span lang="en">Version</span></span>
