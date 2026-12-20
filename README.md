@@ -15,7 +15,7 @@ The design follows the look of a technical drawing: a title block at the top, ea
 ├── inspection-app/                  # PL-05 · Bachelor's thesis
 ├── machine-vision/                  # PL-06 · Machine vision part inspection
 ├── llm-comparison/                  # PL-07 · Base, instruct and reasoning models
-├── xmas-lottery-tracker/            # PL-08 · Shared Christmas Lottery tickets
+├── xmas-lottery-tracker/            # PL-08 · Shared lottery tickets, all year round
 ├── assets/                          # Shared CSS and JavaScript for the project pages
 ├── cv-victoria-carbonell.pdf        # CV in Spanish
 ├── cv-victoria-carbonell-en.pdf     # CV in English
