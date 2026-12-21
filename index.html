@@ -248,6 +248,7 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 /* Lottery */
 .lot{flex-direction:row; gap:14px; align-items:center}
 .lot .phone img{opacity:1}
+.phone.vid video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top}
 .lot .phone{flex:none; width:46%}
 .hud .hr{display:flex; align-items:center; gap:10px}
 .lang{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:rgba(27,36,51,.72)}
@@ -464,9 +465,8 @@ var R = [
           'A PWA to track lottery tickets all year round and work out who owes whom when they’re shared. The data stays on the phone, with an optional encrypted copy.'),
    hash:['JavaScript','PWA','IndexedDB'], sound:t('datos inventados · publicada en Vercel','made-up data · live on Vercel'), link:'xmas-lottery-tracker/',
    scene:'<div class="sc lot">'+
-     phoneCycle('xmas-lottery/',['tickets','balances','people','summary'],
-       t('Boletos y próximos sorteos|Cuentas por persona|Personas y grupos|Resumen en palabras','Tickets and upcoming draws|Balances per person|People and groups|Summary in words').split('|'))+
-     '<div class="steps"><span class="label rise">'+t('capturas · <b>datos inventados</b>','screenshots · <b>made-up data</b>')+'</span>'+
+     '<div class="phone rise vid" style="--d:.1s"><video muted loop playsinline preload="none" poster="'+IMG+'xmas-lottery/demo-poster.webp" aria-label="'+t('Grabación de la app: apuntar un décimo compartido entre cuatro y ver quién debe qué','Screen recording of the app: logging a ticket shared by four and seeing who owes what')+'"><source src="'+IMG+'xmas-lottery/demo.mp4" type="video/mp4"></video></div>'+
+     '<div class="steps"><span class="label rise">'+t('grabación real · <b>datos inventados</b>','real recording · <b>made-up data</b>')+'</span>'+
      t('<span class="st rise" style="--d:.2s">Apunta el décimo</span><span class="st rise" style="--d:.35s">Reparte entre personas</span><span class="st rise" style="--d:.5s">Cuentas claras</span>',
        '<span class="st rise" style="--d:.2s">Log the ticket</span><span class="st rise" style="--d:.35s">Split it between people</span><span class="st rise" style="--d:.5s">Settle up</span>')+
      '</div></div>' },
@@ -613,7 +613,7 @@ var play = {
     every(22,function(){ if(k>txt.length) return; k+=1; term.textContent=txt.slice(0,k); var c=document.createElement('span'); c.className='cur'; term.appendChild(c); });
     later(1300,grow); },
   nutri:function(el){ cycle(el.querySelector('.cyc'),1900); },
-  loterias:function(el){ cycle(el.querySelector('.cyc'),2000); },
+  loterias:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   vision:function(el){ var names=t('tornillos, tuercas, arandelas…|contornos detectados|arandela + placa en L|varias piezas a la vez|gancho, tuerca, tornillos','screws, nuts, washers…|contours detected|washer + L-shaped plate|several parts at once|hook, nut, screws').split('|'), det=el.querySelector('#det');
     cycle(el.querySelector('.cyc'),1600,function(i){ det.textContent=names[i]; }); },
   ruta:function(el){ var ops=el.querySelectorAll('.op'); ops.forEach(function(o){o.classList.remove('lit');}); ops.forEach(function(o,i){ if(reduce) o.classList.add('lit'); else later(250+i*560,function(){o.classList.add('lit');}); }); },

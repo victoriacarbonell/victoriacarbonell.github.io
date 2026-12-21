@@ -212,11 +212,10 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .faq-body{padding:0 0 14px; max-width:72ch}
 .faq-body p:last-child{margin:0}
 
-.contact{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid var(--line)}
+.contact{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line)}
 .contact > div{padding:14px 16px; border-right:1px solid var(--line); min-width:0}
 .contact > div:last-child{border-right:0}
 .contact .cell-val a{font-family:var(--mono); font-size:.85rem}
-.pending{font-family:var(--mono); font-size:.85rem; background:var(--accent-soft); border:1px dashed var(--accent); padding:2px 6px; border-radius:3px}
 
 /* Previous / next project (same as the other project pages) */
 .pager{display:grid; grid-template-columns:1fr 1fr; gap:18px}
@@ -536,11 +535,6 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
     <p class="lead" lang="es">¿Tienes una duda antes de comprarlo, un problema con la instalación o una idea de mejora? Escríbeme y te respondo personalmente. Para ayudarte antes, indica tu versión de Odoo (Community o Enterprise) y, si puedes, adjunta una captura.</p>
     <p class="lead" lang="en">Got a question before buying, a problem installing it or an idea for an improvement? Write to me and I'll get back to you personally. To help me help you faster, tell me your Odoo version (Community or Enterprise) and attach a screenshot if you can.</p>
     <div class="contact">
-      <div>
-        <span class="label"><span lang="es">Correo de soporte</span><span lang="en">Support email</span></span>
-        <!-- TODO-SUPPORT-EMAIL: sustituye este span por <a href="mailto:TU-CORREO">TU-CORREO</a> -->
-        <div class="cell-val"><span class="pending"><span lang="es">[correo de soporte pendiente]</span><span lang="en">[support email coming soon]</span></span></div>
-      </div>
       <div>
         <span class="label">LinkedIn</span>
         <div class="cell-val"><a href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">Victoria Carbonell ↗</a></div>
