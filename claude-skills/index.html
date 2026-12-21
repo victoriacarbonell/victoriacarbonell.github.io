@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
 <link rel="stylesheet" href="../assets/fx.css">
+<link rel="stylesheet" href="../assets/play.css">
 </head>
 <body>
 
@@ -95,6 +96,45 @@
 </article>
 </section>
 
+<section class="panel" aria-labelledby="fallos" id="find-bugs">
+<style>
+#find-bugs .fb-dots{display:flex; gap:4px; margin:0 0 12px}
+#find-bugs .fb-dots i{flex:1; height:4px; border-radius:2px; background:var(--line)}
+#find-bugs .fb-dots i.d{background:var(--ink)} #find-bugs .fb-dots i.c{background:var(--accent)}
+#find-bugs .fb-top{display:flex; flex-direction:column; gap:2px}
+#find-bugs .fb-top b{font:700 1.25rem var(--display)}
+#find-bugs .fb-ask{color:var(--muted); margin:4px 0 12px}
+#find-bugs .fb-files{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
+#find-bugs figure{margin:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#1B2433; min-width:0}
+#find-bugs figcaption{font:500 .7rem var(--mono); color:#A7AFBD; padding:7px 10px; border-bottom:1px solid #2E394B}
+#find-bugs pre{margin:0; padding:10px; color:#D6DAE1; font:400 .8rem/1.9 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere}
+#find-bugs .tk{font:inherit; color:#F5F6F8; background:rgba(245,246,248,.08); border:1px dashed rgba(245,246,248,.35); border-radius:4px; padding:1px 4px; cursor:pointer; min-height:28px}
+#find-bugs .tk:hover:not(:disabled){border-color:#F5F6F8; background:rgba(245,246,248,.16)}
+#find-bugs .tk.bug{background:#E84C88; border:1px solid #E84C88; color:#fff; animation:fb-pop .4s cubic-bezier(.3,1.6,.5,1)}
+#find-bugs .tk.miss{border-style:solid; opacity:.55; text-decoration:line-through}
+#find-bugs .tk:disabled{cursor:default}
+@keyframes fb-pop{40%{transform:scale(1.15)}}
+#find-bugs .fb-out{margin-top:12px}
+#find-bugs .fb-out p{margin:4px 0}
+#find-bugs .fb-res{font:700 1.05rem var(--display)}
+#find-bugs .fb-who{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+#find-bugs .fb-who span{border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.84rem; background:var(--sheet)}
+#find-bugs .fb-who span.k{border-color:var(--accent)}
+#find-bugs .fb-next{font:600 .88rem var(--body); background:var(--ink); color:var(--on-ink); border:0; border-radius:999px; padding:10px 16px; cursor:pointer; min-height:44px}
+#find-bugs .fb-score{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px}
+#find-bugs .fb-score div{border:1px solid var(--line); border-radius:6px; padding:10px; background:var(--sheet)}
+#find-bugs .fb-score div.k{border-color:var(--accent)}
+#find-bugs .fb-score b{display:block; font:700 1.9rem/1.1 var(--display)}
+#find-bugs .fb-score span{font-size:.78rem; color:var(--muted)}
+#find-bugs code{font-family:var(--mono); font-size:.85em; background:var(--chip); padding:0 4px; border-radius:3px}
+@media (max-width:720px){ #find-bugs .fb-files{grid-template-columns:1fr} }
+</style>
+<div class="panel-head"><h2 id="fallos"><span lang="es">Reto: encuentra los 4 fallos</span><span lang="en">Challenge: find the 4 bugs</span></h2><span class="label"><span lang="es">del benchmark real</span><span lang="en">from the real benchmark</span></span></div>
+<p class="lead" lang="es">En el benchmark de model-router había cuatro fallos que solo se ven leyendo dos archivos a la vez. Opus trabajando solo encontró los cuatro; al repartir la tarea, model-router se dejó dos. ¿Cuántos encuentras tú? Fragmentos simplificados del código revisado, que ya está corregido.</p>
+<p class="lead" lang="en">The model-router benchmark had four bugs that only show up when you read two files together. Opus working alone found all four; splitting the task, model-router missed two. How many can you find? Simplified excerpts of the reviewed code, which has since been fixed.</p>
+<div class="fb-dots" aria-hidden="true"></div>
+<div class="fb-stage"></div>
+</section>
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
     <a class="prev" href="../mcp-connectors/"><span class="label">← PL-02</span><strong><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></strong></a>
     <a class="next" href="../nutri-app/"><span class="label">PL-04 →</span><strong>NutriApp</strong></a>
@@ -110,6 +150,8 @@
 
 <script src="../assets/project.js"></script>
 <script src="../assets/fx.js"></script>
+<script src="../assets/play.js"></script>
+<script src="bugs.js"></script>
 <script src="../assets/cotas.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

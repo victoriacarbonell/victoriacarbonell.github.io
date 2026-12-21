@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
 <link rel="stylesheet" href="../assets/fx.css">
+<link rel="stylesheet" href="../assets/play.css">
 </head>
 <body>
 
@@ -51,6 +52,47 @@
   <section class="panel" aria-labelledby="capturas"><div class="panel-head"><h2 id="capturas"><span lang="es">Del montaje al resultado</span><span lang="en">From setup to result</span></h2><span class="label">6</span></div>
 <div class="shots fx-scan" style="--cols:3"><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_montaje.jpg" alt="Montaje: cámara industrial IDS sobre panel de iluminación a contraluz" data-alt-en="Setup: IDS industrial camera over a backlight panel" loading="lazy"></button><figcaption class="caption"><span lang="es">Montaje: cámara industrial IDS sobre panel de iluminación a contraluz</span><span lang="en">Setup: IDS industrial camera over a backlight panel</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_piezas.jpg" alt="Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas" data-alt-en="Parts to classify: screws, nuts, washers, Allen keys, a hook and plates" loading="lazy"></button><figcaption class="caption"><span lang="es">Piezas a clasificar: tornillos, tuercas, arandelas, llaves Allen, gancho y placas</span><span lang="en">Parts to classify: screws, nuts, washers, Allen keys, a hook and plates</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_contornos.jpg" alt="Contornos detectados sobre la imagen binarizada" data-alt-en="Contours detected on the binarised image" loading="lazy"></button><figcaption class="caption"><span lang="es">Contornos detectados sobre la imagen binarizada</span><span lang="en">Contours detected on the binarised image</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_14.jpg" alt="Identificación en tiempo real: arandela y placa de unión en L" data-alt-en="Real-time identification: washer and L-shaped joining plate" loading="lazy"></button><figcaption class="caption"><span lang="es">Identificación en tiempo real: arandela y placa de unión en L</span><span lang="en">Real-time identification: washer and L-shaped joining plate</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_34.jpg" alt="Varias piezas a la vez: gancho, tuerca y dos tornillos" data-alt-en="Several parts at once: hook, nut and two screws" loading="lazy"></button><figcaption class="caption"><span lang="es">Varias piezas a la vez: gancho, tuerca y dos tornillos</span><span lang="en">Several parts at once: hook, nut and two screws</span></figcaption></figure><figure class="shot crop"><button class="zoom" type="button"><img src="../img/vision_id_60.jpg" alt="Placa de unión recta, tuerca y llave Allen" data-alt-en="Straight joining plate, nut and Allen key" loading="lazy"></button><figcaption class="caption"><span lang="es">Placa de unión recta, tuerca y llave Allen</span><span lang="en">Straight joining plate, nut and Allen key</span></figcaption></figure></div></section>
 
+<section class="panel" aria-labelledby="pruebalo" id="try-threshold" data-src="../img/vision_piezas.jpg">
+<style>
+#try-threshold .tt{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px; align-items:start}
+#try-threshold canvas{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:4px; background:var(--chip); touch-action:pan-y}
+#try-threshold .ctl{display:flex; flex-direction:column; gap:14px}
+#try-threshold .seg{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; width:max-content}
+#try-threshold .seg button{font:500 .74rem var(--mono); padding:7px 11px; border:0; background:var(--sheet); color:var(--muted); cursor:pointer; min-height:36px}
+#try-threshold .seg button+button{border-left:1px solid var(--line)}
+#try-threshold .seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+#try-threshold label{display:flex; justify-content:space-between; font:500 .74rem var(--mono); color:var(--muted)}
+#try-threshold label output{color:var(--ink)}
+#try-threshold input[type=range]{width:100%; accent-color:var(--accent); height:28px}
+#try-threshold .res{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+#try-threshold .res div{border:1px solid var(--line); border-radius:4px; padding:8px 10px; background:var(--sheet)}
+#try-threshold .res b{display:block; font:700 1.8rem/1.1 var(--display)}
+#try-threshold .res span{font-size:.78rem; color:var(--muted)}
+#try-threshold .tip{font-size:.9rem; color:var(--muted); margin:0}
+#try-threshold .tip b{color:var(--ink)}
+#try-threshold .goal{display:none; font:600 .9rem var(--body); color:var(--ink); border-left:3px solid var(--accent); padding:4px 0 4px 10px; margin:0}
+#try-threshold.hit .goal{display:block; animation:fx-goal .5s cubic-bezier(.3,1.5,.5,1)}
+#try-threshold.hit .res div:first-child{border-color:var(--accent)}
+@keyframes fx-goal{from{transform:scale(.9); opacity:0}}
+@media (max-width:720px){ #try-threshold .tt{grid-template-columns:1fr} }
+</style>
+<div class="panel-head"><h2 id="pruebalo"><span lang="es">Pruébalo: sé tú la cámara</span><span lang="en">Try it: be the camera</span></h2><span class="label"><span lang="es">en tu navegador</span><span lang="en">in your browser</span></span></div>
+<p class="lead" lang="es">Mueve el umbral sobre una foto real de las piezas. Lo que quede más oscuro que el umbral cuenta como pieza, y los huecos claros dentro de una pieza, como agujeros (⌀). Es el mismo paso que hace la aplicación, simplificado.</p>
+<p class="lead" lang="en">Move the threshold over a real photo of the parts. Anything darker than the threshold counts as a part, and light gaps inside a part as holes (⌀). It’s the same step the app performs, simplified.</p>
+<div class="tt">
+  <canvas role="img" aria-label="Foto de las piezas con las regiones detectadas marcadas" data-label-en="Photo of the parts with the detected regions marked"></canvas>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Vista" data-label-en="View"><button type="button" data-mode="overlay" aria-pressed="true"><span lang="es">Foto</span><span lang="en">Photo</span></button><button type="button" data-mode="binary" aria-pressed="false"><span lang="es">Binaria</span><span lang="en">Binary</span></button></div>
+    <div class="seg" role="group" aria-label="Tipo de umbral" data-label-en="Threshold type"><button type="button" data-adapt="0" aria-pressed="true"><span lang="es">Umbral fijo</span><span lang="en">Fixed threshold</span></button><button type="button" data-adapt="1" aria-pressed="false"><span lang="es">Adaptativo</span><span lang="en">Adaptive</span></button></div>
+    <div><label for="thr"><span><span lang="es">Umbral</span><span lang="en">Threshold</span></span><output id="thrv"></output></label><input id="thr" type="range" min="40" max="220" value="120"></div>
+    <div><label for="minarea"><span><span lang="es">Área mínima</span><span lang="en">Minimum area</span></span><output id="minareav"></output></label><input id="minarea" type="range" min="10" max="400" value="150"></div>
+    <p class="goal" aria-live="polite"><span lang="es">10 detectadas. Mira los recuadros: ¿son de verdad las 10 piezas?</span><span lang="en">10 detected. Check the boxes: are they really the 10 parts?</span></p>
+    <div class="res"><div><b id="o-parts">–</b><span lang="es">piezas detectadas</span><span lang="en">parts detected</span></div><div><b id="o-holes">–</b><span lang="es">agujeros</span><span lang="en">holes</span></div></div>
+    <p class="tip" lang="es">En la foto hay <b>10 piezas</b>. ¿Consigues que salgan las 10? Verás que cuesta: el metal brillante se confunde con el fondo, y el modo adaptativo, que compara cada píxel con su entorno, encuentra más piezas pero solo por los bordes. Por eso la aplicación trabaja con <b>iluminación a contraluz</b>, que convierte cada pieza en una silueta negra.</p>
+    <p class="tip" lang="en">There are <b>10 parts</b> in the photo. Can you get all 10? You’ll see it’s hard: shiny metal blends into the background, and adaptive mode, which compares each pixel with its surroundings, finds more parts but only by their edges. That’s why the app works with a <b>backlight</b>, which turns every part into a black silhouette.</p>
+  </div>
+</div>
+</section>
 <section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
 <div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">Trabajo final de la asignatura Lenguajes de Programación: inspeccionar piezas mecánicas pequeñas de forma automática.</p><p lang="en">Final project for the Programming Languages course: inspecting small mechanical parts automatically.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Desarrollé la aplicación completa: captura de vídeo desde la cámara, procesado de imagen, reglas de clasificación e interfaz.</p><p lang="en">I built the whole app: video capture from the camera, image processing, classification rules and the interface.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Clasifica tornillos, tuercas, arandelas, llaves Allen, ganchos y placas de unión, también varias piezas a la vez en el vídeo en directo.</p><p lang="en">It classifies screws, nuts, washers, Allen keys, hooks and joining plates, including several parts at once in the live video.</p></div></div>
 </section>
@@ -73,6 +115,8 @@
 
 <script src="../assets/project.js"></script>
 <script src="../assets/fx.js"></script>
+<script src="../assets/play.js"></script>
+<script src="threshold.js"></script>
 <script src="../assets/cotas.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
