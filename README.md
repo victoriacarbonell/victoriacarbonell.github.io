@@ -2,12 +2,13 @@
 
 Source code of my portfolio, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
 
-The design follows the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-08) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
+The home page is a vertical feed of reels, one per project, with an animated scene for each, likes, saves and a short quiz. The classic view keeps the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-08) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
 
 ## Structure
 
 ```
-├── index.html                       # Home: title block, project cards, career, certifications
+├── index.html                       # Home: reels feed, one reel per project
+├── classic/                         # Classic view: title block, project cards, career, certifications
 ├── logistics-control-dashboard/     # PL-01 · Odoo module page
 ├── mcp-connectors/                  # PL-02 · MCP connectors for Garmin and Mendeley
 ├── claude-skills/                   # PL-03 · Skills for Claude
