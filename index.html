@@ -16,7 +16,8 @@
 <meta property="og:url" content="https://victoriacarbonell.github.io/">
 <meta property="og:title" content="Victoria Carbonell Sánchez · Portfolio">
 <meta property="og:description" content="Consultora ERP · IA aplicada a procesos de negocio. Desliza, proyecto a proyecto.">
-<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/portfolio.png?v=2">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/reels.png?v=1">
+<meta property="og:image:alt" content="Portfolio de Victoria Carbonell Sánchez en formato reels: el reel de presentación y el de trayectoria en dos móviles">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
@@ -404,6 +405,18 @@ var R = [
    '</div></div>'+
    '<div class="chips rise" style="--d:.45s"><span class="chip">Odoo 18</span><span class="chip">MCP</span><span class="chip">Python</span><span class="chip">Claude</span><span class="chip">'+t('Inglés C2','English C2')+'</span></div></div>' },
 
+ { id:'ruta', tag:t('trayectoria','career'), title:t('De la ingeniería al ERP + IA','From engineering to ERP + AI'),
+   text:t('Cada paso ha reutilizado el anterior: el laboratorio llevó al TFG, el TFG a programar, y el ERP a conectar empresas con IA.',
+          'Each step built on the last: the lab led to my thesis, the thesis to coding, and ERP work to connecting companies with AI.'),
+   hash:[t('Trayectoria','Career'),'Odoo','UPCT'], sound:t('hoja de ruta · OP 10 → OP 50','routing · OP 10 → OP 50'),
+   scene:
+   '<div class="sc"><div class="route"><span class="fill"></span>'+
+   (L==='en'
+     ? [['OP 10','Internship at LEMAR','Jun – Aug 2024'],['OP 20','Research grant at UPCT','Nov 2024 – Jun 2025'],['OP 30','Bachelor’s thesis and degree','Jul 2025'],['OP 40','ERP consultant at Mirandir','Jul 2025 – present'],['OP 50','ERP + AI: integrations via MCP','at Mirandir · ongoing']]
+     : [['OP 10','Prácticas en LEMAR','jun – ago 2024'],['OP 20','Beca de colaboración UPCT','nov 2024 – jun 2025'],['OP 30','TFG y fin del Grado (GITI)','jul 2025'],['OP 40','Consultora ERP en Mirandir','jul 2025 – hoy'],['OP 50','ERP + IA: integraciones vía MCP','en Mirandir · en curso']])
+     .map(function(o){return '<div class="op"><span class="n">'+o[0]+'</span><b>'+o[1]+'</b><span>'+o[2]+'</span></div>';}).join('')+
+   '</div></div>' },
+
  { id:'logistics', tag:'PL-01 · Odoo', title:'Logistics Control Dashboard',
    text:t('Recepciones, entregas, stock y puntualidad en una pantalla de Odoo 18. Cada cifra abre los registros que la forman. Próximamente en la Odoo App Store.',
           'Receipts, deliveries, stock and on-time rate on one Odoo 18 screen. Every figure opens the records behind it. Coming soon to the Odoo App Store.'),
@@ -475,18 +488,6 @@ var R = [
    '<div class="sc vis"><span class="label rise">'+t('detección en tiempo real','real-time detection')+'</span><div class="frame rise cyc" style="--d:.1s"><span class="scan"></span>'+
    ['vision_piezas','vision_contornos','vision_id_14','vision_id_34','vision_id_60'].map(function(n,i){return '<img src="'+IMG+n+'.jpg" alt=""'+(i?' loading="lazy"':'')+'>';}).join('')+
    '</div><div class="detect rise" style="--d:.25s">'+t('detectado:','detected:')+' <b id="det"></b></div></div>' },
-
- { id:'ruta', tag:t('trayectoria','career'), title:t('De la ingeniería al ERP + IA','From engineering to ERP + AI'),
-   text:t('Cada paso ha reutilizado el anterior: el laboratorio llevó al TFG, el TFG a programar, y el ERP a conectar empresas con IA.',
-          'Each step built on the last: the lab led to my thesis, the thesis to coding, and ERP work to connecting companies with AI.'),
-   hash:[t('Trayectoria','Career'),'Odoo','UPCT'], sound:t('hoja de ruta · OP 10 → OP 50','routing · OP 10 → OP 50'),
-   scene:
-   '<div class="sc"><div class="route"><span class="fill"></span>'+
-   (L==='en'
-     ? [['OP 10','Internship at LEMAR','Jun – Aug 2024'],['OP 20','Research grant at UPCT','Nov 2024 – Jun 2025'],['OP 30','Bachelor’s thesis and degree','Jul 2025'],['OP 40','ERP consultant at Mirandir','Jul 2025 – present'],['OP 50','ERP + AI: integrations via MCP','at Mirandir · ongoing']]
-     : [['OP 10','Prácticas en LEMAR','jun – ago 2024'],['OP 20','Beca de colaboración UPCT','nov 2024 – jun 2025'],['OP 30','TFG y fin del Grado (GITI)','jul 2025'],['OP 40','Consultora ERP en Mirandir','jul 2025 – hoy'],['OP 50','ERP + IA: integraciones vía MCP','en Mirandir · en curso']])
-     .map(function(o){return '<div class="op"><span class="n">'+o[0]+'</span><b>'+o[1]+'</b><span>'+o[2]+'</span></div>';}).join('')+
-   '</div></div>' },
 
  { id:'fin', tag:t('fin','the end'), title:t('¿Hablamos?','Shall we talk?'),
    text:t('Si algo te ha llamado la atención, escríbeme por LinkedIn. El CV en PDF tiene todo el detalle.','If something caught your eye, message me on LinkedIn. The PDF CV has all the details.'),
