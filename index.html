@@ -248,6 +248,8 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 /* Lottery */
 .lot{flex-direction:row; gap:14px; align-items:center}
 .lot .phone img{opacity:1}
+.vidsc{padding:64px 0 0 !important}
+.vidsc video{width:100%; height:100%; object-fit:contain; display:block}
 .phone.vid video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top}
 .lot .phone{flex:none; width:46%}
 .hud .hr{display:flex; align-items:center; gap:10px}
@@ -358,12 +360,6 @@ document.querySelectorAll('.lang button').forEach(function(b){
     var u=new URLSearchParams(location.search); u.set('lang',b.dataset.l); location.replace(location.pathname+'?'+u.toString()+location.hash); };
 });
 
-function phoneCycle(folder, names, alts, w){
-  return '<div class="phone rise cyc" style="--d:.1s'+(w?';width:'+w+';max-width:230px':'')+'">'+
-    names.map(function(n,i){ return '<img src="'+IMG+folder+n+'.webp" alt="'+alts[i]+'"'+(i?' loading="lazy"':'')+'>'; }).join('')+'</div>';
-}
-
-
 /* Exploded-view drawing for the intro (paths only, so every shape can be traced with pathLength). */
 function bpSVG(){
   var d=0;
@@ -455,10 +451,8 @@ var R = [
  { id:'nutri', tag:t('PL-04 · App web','PL-04 · Web app'), title:'NutriApp',
    text:t('PWA para el móvil que registra comidas, ejercicio y peso, y estima calorías y macros a partir de la foto de un plato. En curso.',
           'A mobile PWA that logs meals, exercise and weight, and estimates calories and macros from a photo of a meal. In progress.'),
-   hash:['React','PostgreSQL','OpenAI'], sound:t('capturas con datos de demostración','screenshots with demo data'), link:'nutri-app/',
-   scene:'<div class="sc"><span class="label rise">'+t('capturas · <b>datos de demostración</b>','screenshots · <b>demo data</b>')+'</span>'+
-     phoneCycle('nutri-app/',['hoy','escanear','estadisticas','calendario','progreso'],
-       t('Hoy|Escanear un plato|Estadísticas|Calendario|Progreso','Today|Scan a meal|Statistics|Calendar|Progress').split('|'),'58%')+'</div>' },
+   hash:['React','PostgreSQL','OpenAI'], sound:t('grabación real · datos de demostración','real recording · demo data'), link:'nutri-app/',
+   scene:'<div class="sc vidsc"><video class="rise" muted loop playsinline preload="none" poster="'+IMG+'nutri-app/demo-poster.webp" aria-label="'+t('Grabación de la app: añadir pollo y arroz a la comida, ver cómo se actualiza el día y el calendario del mes','Screen recording of the app: adding chicken and rice to lunch, then the updated day and the month calendar')+'"><source src="'+IMG+'nutri-app/demo.mp4" type="video/mp4"></video></div>' },
 
  { id:'loterias', tag:t('PL-08 · App web','PL-08 · Web app'), title:t('¿Quién debe a quién?','Who owes whom?'),
    text:t('PWA para apuntar los décimos y boletos de todo el año y calcular las cuentas cuando se comparten. Los datos se quedan en el móvil, con copia cifrada opcional.',
@@ -612,7 +606,7 @@ var play = {
     if(reduce){ term.textContent=txt; grow(); return; }
     every(22,function(){ if(k>txt.length) return; k+=1; term.textContent=txt.slice(0,k); var c=document.createElement('span'); c.className='cur'; term.appendChild(c); });
     later(1300,grow); },
-  nutri:function(el){ cycle(el.querySelector('.cyc'),1900); },
+  nutri:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   loterias:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   vision:function(el){ var names=t('tornillos, tuercas, arandelas…|contornos detectados|arandela + placa en L|varias piezas a la vez|gancho, tuerca, tornillos','screws, nuts, washers…|contours detected|washer + L-shaped plate|several parts at once|hook, nut, screws').split('|'), det=el.querySelector('#det');
     cycle(el.querySelector('.cyc'),1600,function(i){ det.textContent=names[i]; }); },
