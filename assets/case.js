@@ -13,10 +13,17 @@
   if(from==='classic') document.querySelectorAll('a[data-back]').forEach(function(a){ a.href='../classic/#proyectos'; });
 
   /* A photo that fails on a weak connection is asked for again, twice at most */
-  document.querySelectorAll('.layers img, .setup img').forEach(function(i){
+  document.querySelectorAll('.layers img, .setup img, .rail img').forEach(function(i){
     var n=0, src=i.getAttribute('src'); if(/^data:/.test(src)) return;
     function again(){ if(n++<2) setTimeout(function(){ i.src=src+'?r='+n; },1200*n); }
-    i.addEventListener('error',again); if(i.complete && !i.naturalWidth) again();
+    i.addEventListener('error',again); if(i.loading!=='lazy' && i.complete && !i.naturalWidth) again();
+  });
+
+  /* Recordings: they play only while they are on screen; a tap pauses them */
+  document.querySelectorAll('video[data-auto]').forEach(function(v){
+    var held=false; if(reduce){ v.controls=true; return; }
+    v.addEventListener('click',function(){ held=!v.paused; if(held) v.pause(); else v.play().catch(function(){}); });
+    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!held) v.play().catch(function(){ v.controls=true; }); } else v.pause(); },{threshold:.35}).observe(v);
   });
 
   /* Live comparison */

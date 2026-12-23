@@ -1,0 +1,103 @@
+/* Mis loterías page: the ticket that splits, the draw at home and the encrypted copy */
+.layers text{font-family:var(--body); font-weight:500; fill:#F5F6F8} .layers .k{fill:#1B2433; font-family:var(--display); font-weight:700} .layers .g,.layers .g2{fill:#5B6475} .layers .g2{fill:#1B2433}
+.layers .p,.layers .r{fill:#E84C88; font-family:var(--display); font-weight:700} .layers .w8{font-family:var(--display); font-weight:700} .layers .m0{fill:#1B2433; font-family:var(--display); font-weight:500}
+.note{font-size:.86rem; line-height:1.5; color:#A7AFBD; margin:14px 0 0; max-width:64ch}
+.play{display:grid; gap:16px; min-width:0} .play .note{margin:0}
+.ticket{display:flex; width:100%; aspect-ratio:2.05; filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.ticket .sl{position:relative; flex:1 1 0; min-width:0; overflow:hidden; margin-inline:var(--gap,0px); border-radius:5px; background:#F5F6F8; transition:margin .4s cubic-bezier(.3,1.6,.5,1), transform .4s cubic-bezier(.3,1.6,.5,1)}
+.ticket .sl svg{position:absolute; top:0; height:100%; max-width:none}
+.ticket .av{position:absolute; left:50%; bottom:7%; translate:-50% 0; width:clamp(26px,8.5%,44px); min-width:26px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; color:#1B2433; font:700 .86rem var(--display)}
+.who{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.who button{display:grid; justify-items:center; gap:3px; min-width:0; padding:10px 4px 9px; border-radius:14px; border:1px solid #3A465B; background:none; color:#A7AFBD; cursor:pointer; font:500 .92rem var(--body)}
+.who button i{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font:700 1rem var(--display); background:#2B3850; color:#A7AFBD}
+.who button b{font:500 .9rem var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+.who button[aria-pressed="true"]{background:#2B3850; border-color:#A7AFBD; color:#F5F6F8} .who button[aria-pressed="true"] i{background:var(--c); color:#1B2433} .who button:active{scale:.95} .who button.me{cursor:default}
+.how{display:flex; border:1px solid #3A465B; border-radius:999px; padding:4px; gap:4px} .how button{flex:1; min-height:44px; border:0; border-radius:999px; background:none; color:#D6DAE1; font:600 .95rem var(--body); cursor:pointer; padding:6px 10px} .how button[aria-pressed="true"]{background:#F5F6F8; color:#1B2433}
+.say{margin:0; font:500 1.12rem/1.5 var(--display); min-height:6em; text-wrap:pretty}
+.phone2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); align-items:center}
+.phone{justify-self:center; width:min(78vw,320px); border:9px solid #0B0F16; border-radius:44px; overflow:hidden; background:#0B0F16} .phone video{display:block; width:100%; height:auto; border-radius:35px; aspect-ratio:1080/2338}
+.drawbox{margin-top:28px; background:#1B2433; border-radius:18px; padding:clamp(16px,3vw,30px)}
+.ci{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:28px} .ci > *{display:grid; gap:8px; grid-template-rows:auto 1fr; min-width:0} .ci .cap{font-weight:600}
+.ci textarea,.ci output{width:100%; min-height:150px; margin:0; border-radius:16px; padding:16px; font-size:1.08rem; line-height:1.5} .ci textarea{border:0; resize:none; background:#F5F6F8; color:#1B2433; font-family:var(--body)} .ci output{display:block; background:#0B0F16; color:#E84C88; font-family:var(--mono); font-size:.95rem; overflow-wrap:anywhere}
+@media (max-width:860px){ .phone2,.ci{grid-template-columns:minmax(0,1fr)} .ci{gap:20px} .ci textarea,.ci output{min-height:112px} .share .wrap{gap:18px} }
+@media (prefers-reduced-motion: reduce){ .ticket .sl{transition:none} }
+
+.split-out{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(128px,1fr)); gap:10px}
+.split-out li{border:1px solid var(--line); background:var(--paper); padding:10px 12px; display:grid; gap:2px; transition:border-color .25s, box-shadow .25s}
+.split-out li span{font-size:.82rem; color:var(--muted)}
+.split-out li b{font:500 1.15rem var(--mono); font-variant-numeric:tabular-nums}
+.split-out li.extra{border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent)}
+.split-out li.pop{animation:split-pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes split-pop{from{transform:scale(.94)}to{transform:none}}
+/* "What if it wins?": a draw at home with the app's prizes and tax rule. */
+.draw{display:grid; gap:18px}
+.draw-top{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:18px; align-items:stretch}
+@media (max-width:720px){ .draw-top{grid-template-columns:minmax(0,1fr)} }
+.draw-ctl{display:grid; gap:14px; align-content:start}
+.draw-ctl label{display:grid; gap:4px}
+.num-row{display:flex; gap:8px; align-items:center}
+.num-row input{font:700 1.6rem var(--display); letter-spacing:.18em; width:6.4em; padding:6px 10px; border:1.5px solid var(--ink); border-radius:3px; background:var(--sheet); color:var(--ink); font-variant-numeric:tabular-nums}
+.num-row .btn{font-size:1.1rem; padding:8px 10px}
+.seg{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet); width:max-content; max-width:100%}
+.seg button{font:500 .75rem var(--mono); padding:7px 10px; border:0; background:none; color:var(--muted); cursor:pointer}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
+.go-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.drawbox .go{font:700 1.05rem var(--display); background:var(--ink); color:var(--on-ink); border:0; padding:14px 22px; border-radius:4px; cursor:pointer; box-shadow:0 5px 0 var(--accent); transition:transform .08s, box-shadow .08s}
+.drawbox .go:hover{transform:translateY(-1px); box-shadow:0 6px 0 var(--accent)}
+.drawbox .go:active{transform:translateY(4px); box-shadow:0 1px 0 var(--accent)}
+.drawbox .go:disabled{opacity:.55; cursor:default; transform:none; box-shadow:0 5px 0 var(--accent)}
+.stage{position:relative; overflow:hidden; display:grid; gap:12px; justify-items:center; padding:16px 12px 14px; background:var(--paper); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px; box-shadow:0 0 0 1px var(--line)}
+.bombos{display:flex; align-items:flex-end; gap:10px; color:var(--ink)}
+.bombos figure{margin:0; display:grid; justify-items:center; gap:2px}
+.bombos svg{display:block; overflow:visible}
+.bombos figcaption{font:500 .6rem var(--mono); white-space:nowrap; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:center}
+.cage{transform-origin:60px 60px}
+.spinning .cage{animation:cage-spin .55s linear infinite}
+.spinning .bombo-sm .cage{animation-duration:.42s; animation-direction:reverse}
+.spinning .tumble circle{animation:tumble .28s ease-in-out infinite alternate}
+.spinning .tumble circle:nth-child(2n){animation-delay:-.14s; animation-duration:.22s}
+.spinning .tumble circle:nth-child(3n){animation-delay:-.07s; animation-duration:.33s}
+@keyframes cage-spin{to{transform:rotate(360deg)}}
+@keyframes tumble{from{transform:translate(0,0)}to{transform:translate(3px,-14px)}}
+.ball{width:84px; height:84px; border-radius:50%; border:2px solid var(--ink); background:var(--sheet); display:grid; place-content:center; text-align:center; line-height:1.15; opacity:0; transform:scale(.3)}
+.ball small{font:500 .58rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.ball b{font:700 .95rem var(--display); font-variant-numeric:tabular-nums}
+.ball.on{opacity:1; transform:none; animation:ball-drop .7s cubic-bezier(.3,1.5,.5,1)}
+.ball.on.win{box-shadow:0 0 0 4px var(--accent-soft); border-color:var(--accent)}
+@keyframes ball-drop{0%{opacity:0; transform:translate(-60px,-70px) scale(.35)}60%{opacity:1}100%{transform:none}}
+.reels{display:flex; gap:6px; font:700 clamp(2.3rem,7vw,3.3rem)/1 var(--display)}
+.reel{height:1.15em; width:.82em; overflow:hidden; border:1.5px solid var(--ink); border-radius:4px; background:var(--sheet); transition:border-color .2s, box-shadow .2s, opacity .2s}
+.strip{display:flex; flex-direction:column; will-change:transform}
+.strip span{height:1.15em; display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums}
+.reel.hit{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft), inset 0 -4px 0 var(--accent); animation:reel-hit .45s cubic-bezier(.3,1.8,.5,1)}
+.reel.miss{opacity:.45}
+@keyframes reel-hit{from{transform:scale(1.18)}to{transform:none}}
+.tense .reel:last-child{animation:tense .5s ease-in-out infinite alternate}
+@keyframes tense{to{box-shadow:0 0 0 6px var(--accent-soft)}}
+.mine{font:500 .72rem var(--mono); letter-spacing:.06em; color:var(--muted)}
+.mine b{color:var(--ink); font-weight:500; letter-spacing:.3em}
+.draw-msg{margin:0; min-height:1.6em; text-align:center; font-weight:500; max-width:44ch}
+.stamp{position:absolute; top:14px; right:10px; font:700 1.05rem/1.1 var(--display); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); border:3px double var(--accent); padding:6px 12px; border-radius:4px; background:var(--sheet); opacity:0; transform:rotate(-9deg) scale(2.4); pointer-events:none}
+.stamp.on{opacity:1; transform:rotate(-9deg); transition:transform .32s cubic-bezier(.2,1.6,.4,1), opacity .2s}
+.stamp.big{font-size:1.45rem}
+.stamp.sad{border-color:var(--line); border-style:solid; color:var(--muted)}
+.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.draw-out{display:grid; gap:12px}
+.draw-out[hidden]{display:none}
+.big-total{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px}
+.big-total b{font:700 clamp(2.2rem,8vw,3.8rem)/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.bar{display:flex; height:14px; border:1px solid var(--line); background:var(--paper)}
+.bar i{display:block; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .net{background:var(--ink)}
+.bar .tax{background:repeating-linear-gradient(45deg, var(--accent) 0 4px, transparent 4px 8px)}
+.legend{font:500 .78rem var(--mono); color:var(--muted)}
+.legend b{color:var(--ink); font-weight:500}
+.tally{margin:0; font:500 .78rem var(--mono); color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
+.tally b{color:var(--ink); font-weight:500}
+#dr-people{grid-template-columns:repeat(auto-fill, minmax(170px,1fr))}
+#dr-people li b{font-size:1.05rem}
+@media (max-width:480px){ .bombos{gap:4px} .bombo-lg svg{width:88px; height:auto} .bombo-sm svg{width:64px; height:auto} .bombos figure{max-width:92px} .bombos figure.bombo-sm{max-width:72px} .bombos figcaption{white-space:normal} .seg{width:100%} .seg button{flex:1} .ball{width:74px; height:74px} .ball b{font-size:.78rem} .stamp{font-size:.85rem; top:8px; right:6px} .stamp.big{font-size:1rem} }
+.confetti{position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:60}
+@media (prefers-reduced-motion:reduce){ .spinning .cage,.spinning .tumble circle,.ball.on,.reel.hit,.tense .reel:last-child,.shake{animation:none} .stamp.on{transition:none} }

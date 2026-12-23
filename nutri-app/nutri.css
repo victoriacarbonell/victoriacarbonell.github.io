@@ -1,0 +1,35 @@
+/* NutriApp page: the plate that gets scanned */
+.layers text{font-family:var(--body); font-weight:500; fill:#F5F6F8} .layers .m{font-family:var(--mono)} .layers .d{font-family:var(--display); font-weight:700} .layers .w{fill:#fff; font-weight:600}
+.layers .k{fill:#5B6475} .layers rect[fill="#F5F6F8"] ~ .m{fill:#1B2433} .layers .r{fill:#E84C88; font-family:var(--display); font-weight:700}
+.scan .wrap{align-items:start} .scan{align-items:start}
+.scan .note{grid-column:1/-1}
+.note{font-size:.86rem; line-height:1.5; color:#A7AFBD; margin:0; max-width:64ch}
+.cam{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:1; max-height:78svh; background:#C9D3CB}
+.cam > svg{display:block; width:100%; height:100%}
+.food{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.cam .fr{position:absolute; inset:18px; pointer-events:none; --c:#fff; background:
+  linear-gradient(var(--c),var(--c)) 0 0/34px 4px, linear-gradient(var(--c),var(--c)) 0 0/4px 34px, linear-gradient(var(--c),var(--c)) 100% 0/34px 4px, linear-gradient(var(--c),var(--c)) 100% 0/4px 34px,
+  linear-gradient(var(--c),var(--c)) 0 100%/34px 4px, linear-gradient(var(--c),var(--c)) 0 100%/4px 34px, linear-gradient(var(--c),var(--c)) 100% 100%/34px 4px, linear-gradient(var(--c),var(--c)) 100% 100%/4px 34px; background-repeat:no-repeat}
+.cam .ln{position:absolute; left:0; right:0; top:0; height:4px; background:var(--accent); opacity:0}
+.cam.on .ln{opacity:1; animation:sweep 1.7s cubic-bezier(.45,0,.55,1)} @keyframes sweep{0%{top:4%}50%{top:95%}100%{top:4%}}
+.shoot{position:absolute; left:50%; bottom:26px; translate:-50% 0; min-height:52px; padding:12px 26px; border:0; border-radius:999px; background:var(--accent); color:#1B2433; font:700 1.05rem var(--display); white-space:nowrap; cursor:pointer}
+.shoot:active{scale:.96} .shoot[hidden]{display:none}
+.tags3 > span{position:absolute; translate:-50% -50%; background:#1B2433; color:#F5F6F8; border-radius:999px; padding:6px 12px; font:600 .84rem var(--body); white-space:nowrap; animation:tagin .35s cubic-bezier(.3,1.6,.5,1)} .tags3 b{color:#F5F6F8; font-weight:500; font-family:var(--mono); margin-left:6px; font-size:.78rem}
+@keyframes tagin{from{scale:.3; opacity:0}}
+.res[hidden],.ring[hidden]{display:none}
+.res{display:grid; gap:12px}
+.res .tot{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px} .res .tot > b{font:700 clamp(3rem,9vw,4.6rem)/1 var(--display); font-variant-numeric:tabular-nums} .res .tot > span{font:500 1.1rem var(--display); margin-left:-8px}
+.res .tot i{font-style:normal; color:#D6DAE1; font-size:.95rem} .res .tot i b{color:#F5F6F8; font-weight:600; font-variant-numeric:tabular-nums}
+.res .hint{margin:0; color:#A7AFBD; font-size:.92rem}
+.res .rows{display:grid; gap:4px}
+.res .row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px; align-items:baseline} .res .row label{font-weight:500} .res .row output{font:500 .88rem var(--mono); color:#D6DAE1; font-variant-numeric:tabular-nums}
+.res .row input{grid-column:1/-1; width:100%; height:34px; margin:0; accent-color:var(--accent)}
+.res .cta{border:0; font:600 1rem var(--body); cursor:pointer; justify-self:start; margin-top:4px}
+.ring{position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:18px; background:rgba(27,36,51,.93); animation:fadein .3s} @keyframes fadein{from{opacity:0}}
+.ring svg{width:min(62%,270px); grid-area:1/1; justify-self:center; transform:rotate(-90deg)} .ring circle{fill:none; stroke:#3A465B; stroke-width:9} .ring .v{stroke:var(--accent); stroke-linecap:round; stroke-dasharray:100; transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring p{grid-area:1/1; align-self:center; margin:0; text-align:center; font-size:.95rem; color:#D6DAE1} .ring p b{display:block; font:700 3rem/1 var(--display); color:#F5F6F8; font-variant-numeric:tabular-nums}
+.ring .again{min-height:46px; padding:8px 22px; border-radius:999px; border:1px solid #A7AFBD; background:none; color:#F5F6F8; font:600 1rem var(--body); cursor:pointer}
+@media (max-width:860px){ .scan .txt{display:contents} .scan h1,.scan .sub{order:0} .scan .cam{order:1; margin-inline:-16px; border-radius:0; max-height:none} .scan .res{order:2} .scan .note{order:3} .scan .wrap{gap:18px} }
+@media (min-width:861px){ .scan .cam{max-width:min(100%,78svh); width:100%; justify-self:end} .scan .txt{align-self:center} }
+@media (prefers-reduced-motion: reduce){ .cam.on .ln,.tags3 > span,.ring{animation:none} .food,.ring .v{transition:none} }
+.scan h1 em{display:block}

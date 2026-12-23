@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"
+<html lang="es" data-theme="dark"
   data-title-es="Mis loterías: décimos y boletos compartidos · Victoria Carbonell Sánchez"
   data-title-en="Mis loterías: shared lottery tickets · Victoria Carbonell Sánchez"
   data-desc-es="Mis loterías: PWA para apuntar los décimos y boletos de todo el año, de la Lotería de Navidad a la Quiniela, y saber quién debe a quién cuando se comparten. Datos en el móvil, con copia cifrada opcional."
   data-desc-en="Mis loterías: a PWA to track lottery tickets all year round, from the Christmas Lottery to La Quiniela, and work out who owes whom when they are shared. Data stays on the phone, with an optional encrypted copy.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis loterías: décimos y boletos compartidos · Victoria Carbonell Sánchez</title>
 <meta name="description" content="Mis loterías: PWA para apuntar los décimos y boletos de todo el año, de la Lotería de Navidad a la Quiniela, y saber quién debe a quién cuando se comparten. Datos en el móvil, con copia cifrada opcional.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/xmas-lottery-tracker/">
@@ -28,144 +28,60 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
-<link rel="stylesheet" href="../assets/fx.css">
 <link rel="stylesheet" href="../assets/play.css">
-<style>
-/* Even split to the cent: the same rule as the app (leftover cents go to the first participants). */
-.split{display:grid; gap:14px}
-.split-in{display:flex; flex-wrap:wrap; gap:10px 22px; align-items:end}
-.split-in label{display:grid; gap:4px}
-.split-in input{font:500 1rem var(--mono); width:7.5em; padding:6px 8px; border:1px solid var(--line); border-radius:3px; background:var(--sheet); color:var(--ink)}
-.step{display:flex; align-items:center; border:1px solid var(--line); border-radius:3px; background:var(--sheet)}
-.step button{width:34px; height:34px; border:0; background:none; color:var(--ink); font:500 1rem var(--mono); cursor:pointer}
-.step button:hover{background:var(--chip)}
-.step button:disabled{color:var(--line); cursor:default; background:none}
-.step output{min-width:2.2em; text-align:center; font:500 1rem var(--mono)}
-.split-out{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(128px,1fr)); gap:10px}
-.split-out li{border:1px solid var(--line); background:var(--paper); padding:10px 12px; display:grid; gap:2px; transition:border-color .25s, box-shadow .25s}
-.split-out li span{font-size:.82rem; color:var(--muted)}
-.split-out li b{font:500 1.15rem var(--mono); font-variant-numeric:tabular-nums}
-.split-out li.extra{border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent)}
-.split-out li.pop{animation:split-pop .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes split-pop{from{transform:scale(.94)}to{transform:none}}
-.split-sum{font:500 .8rem var(--mono); color:var(--muted)}
-.split-sum b{color:var(--ink); font-weight:500}
-@media (prefers-reduced-motion:reduce){ .split-out li{transition:none} .split-out li.pop{animation:none} }
-/* "What if it wins?": a draw at home with the app's prizes and tax rule. */
-.draw{display:grid; gap:18px}
-.draw-top{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:18px; align-items:stretch}
-@media (max-width:720px){ .draw-top{grid-template-columns:minmax(0,1fr)} }
-.draw-ctl{display:grid; gap:14px; align-content:start}
-.draw-ctl label{display:grid; gap:4px}
-.num-row{display:flex; gap:8px; align-items:center}
-.num-row input{font:700 1.6rem var(--display); letter-spacing:.18em; width:6.4em; padding:6px 10px; border:1.5px solid var(--ink); border-radius:3px; background:var(--sheet); color:var(--ink); font-variant-numeric:tabular-nums}
-.num-row .btn{font-size:1.1rem; padding:8px 10px}
-.seg{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet); width:max-content; max-width:100%}
-.seg button{font:500 .75rem var(--mono); padding:7px 10px; border:0; background:none; color:var(--muted); cursor:pointer}
-.seg button + button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
-.go-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-.go{font:700 1.05rem var(--display); background:var(--ink); color:var(--on-ink); border:0; padding:14px 22px; border-radius:4px; cursor:pointer; box-shadow:0 5px 0 var(--accent); transition:transform .08s, box-shadow .08s}
-.go:hover{transform:translateY(-1px); box-shadow:0 6px 0 var(--accent)}
-.go:active{transform:translateY(4px); box-shadow:0 1px 0 var(--accent)}
-.go:disabled{opacity:.55; cursor:default; transform:none; box-shadow:0 5px 0 var(--accent)}
-.stage{position:relative; overflow:hidden; display:grid; gap:12px; justify-items:center; padding:16px 12px 14px; background:var(--paper); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:12px 12px; box-shadow:0 0 0 1px var(--line)}
-.bombos{display:flex; align-items:flex-end; gap:10px; color:var(--ink)}
-.bombos figure{margin:0; display:grid; justify-items:center; gap:2px}
-.bombos svg{display:block; overflow:visible}
-.bombos figcaption{font:500 .6rem var(--mono); white-space:nowrap; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:center}
-.cage{transform-origin:60px 60px}
-.spinning .cage{animation:cage-spin .55s linear infinite}
-.spinning .bombo-sm .cage{animation-duration:.42s; animation-direction:reverse}
-.spinning .tumble circle{animation:tumble .28s ease-in-out infinite alternate}
-.spinning .tumble circle:nth-child(2n){animation-delay:-.14s; animation-duration:.22s}
-.spinning .tumble circle:nth-child(3n){animation-delay:-.07s; animation-duration:.33s}
-@keyframes cage-spin{to{transform:rotate(360deg)}}
-@keyframes tumble{from{transform:translate(0,0)}to{transform:translate(3px,-14px)}}
-.ball{width:84px; height:84px; border-radius:50%; border:2px solid var(--ink); background:var(--sheet); display:grid; place-content:center; text-align:center; line-height:1.15; opacity:0; transform:scale(.3)}
-.ball small{font:500 .58rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.ball b{font:700 .95rem var(--display); font-variant-numeric:tabular-nums}
-.ball.on{opacity:1; transform:none; animation:ball-drop .7s cubic-bezier(.3,1.5,.5,1)}
-.ball.on.win{box-shadow:0 0 0 4px var(--accent-soft); border-color:var(--accent)}
-@keyframes ball-drop{0%{opacity:0; transform:translate(-60px,-70px) scale(.35)}60%{opacity:1}100%{transform:none}}
-.reels{display:flex; gap:6px; font:700 clamp(2.3rem,7vw,3.3rem)/1 var(--display)}
-.reel{height:1.15em; width:.82em; overflow:hidden; border:1.5px solid var(--ink); border-radius:4px; background:var(--sheet); transition:border-color .2s, box-shadow .2s, opacity .2s}
-.strip{display:flex; flex-direction:column; will-change:transform}
-.strip span{height:1.15em; display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums}
-.reel.hit{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft), inset 0 -4px 0 var(--accent); animation:reel-hit .45s cubic-bezier(.3,1.8,.5,1)}
-.reel.miss{opacity:.45}
-@keyframes reel-hit{from{transform:scale(1.18)}to{transform:none}}
-.tense .reel:last-child{animation:tense .5s ease-in-out infinite alternate}
-@keyframes tense{to{box-shadow:0 0 0 6px var(--accent-soft)}}
-.mine{font:500 .72rem var(--mono); letter-spacing:.06em; color:var(--muted)}
-.mine b{color:var(--ink); font-weight:500; letter-spacing:.3em}
-.draw-msg{margin:0; min-height:1.6em; text-align:center; font-weight:500; max-width:44ch}
-.stamp{position:absolute; top:14px; right:10px; font:700 1.05rem/1.1 var(--display); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); border:3px double var(--accent); padding:6px 12px; border-radius:4px; background:var(--sheet); opacity:0; transform:rotate(-9deg) scale(2.4); pointer-events:none}
-.stamp.on{opacity:1; transform:rotate(-9deg); transition:transform .32s cubic-bezier(.2,1.6,.4,1), opacity .2s}
-.stamp.big{font-size:1.45rem}
-.stamp.sad{border-color:var(--line); border-style:solid; color:var(--muted)}
-.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.draw-out{display:grid; gap:12px}
-.draw-out[hidden]{display:none}
-.big-total{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px}
-.big-total b{font:700 clamp(2.2rem,8vw,3.8rem)/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
-.bar{display:flex; height:14px; border:1px solid var(--line); background:var(--paper)}
-.bar i{display:block; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar .net{background:var(--ink)}
-.bar .tax{background:repeating-linear-gradient(45deg, var(--accent) 0 4px, transparent 4px 8px)}
-.legend{font:500 .78rem var(--mono); color:var(--muted)}
-.legend b{color:var(--ink); font-weight:500}
-.tally{margin:0; font:500 .78rem var(--mono); color:var(--muted); border-top:1px dashed var(--line); padding-top:10px}
-.tally b{color:var(--ink); font-weight:500}
-#dr-people{grid-template-columns:repeat(auto-fill, minmax(170px,1fr))}
-#dr-people li b{font-size:1.05rem}
-@media (max-width:480px){ .bombos{gap:4px} .bombo-lg svg{width:88px; height:auto} .bombo-sm svg{width:64px; height:auto} .bombos figure{max-width:92px} .bombos figure.bombo-sm{max-width:72px} .bombos figcaption{white-space:normal} .seg{width:100%} .seg button{flex:1} .ball{width:74px; height:74px} .ball b{font-size:.78rem} .stamp{font-size:.85rem; top:8px; right:6px} .stamp.big{font-size:1rem} }
-.confetti{position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:60}
-@media (prefers-reduced-motion:reduce){ .spinning .cage,.spinning .tumble circle,.ball.on,.reel.hit,.tense .reel:last-child,.shake{animation:none} .stamp.on{transition:none} }
-</style>
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="lottery.css">
 </head>
-<body>
+<body class="case">
 
-<main class="sheet">
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#loterias">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
-  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
-    <a class="mono" href="../#loterias"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </nav>
-
-  <header class="cajetin">
-    <div class="ref"><span><b>PL-08</b> · <span lang="es">App web</span><span lang="en">Web app</span></span><span lang="es">dic 2026</span><span lang="en">Dec 2026</span></div>
-    <div class="head">
-      <h1><span lang="es">Loterías compartidas, todo el año</span><span lang="en">Shared lottery tickets, all year round</span></h1>
-      <p class="thesis" lang="es">App para el móvil que apunta los décimos y boletos de todo el año, de la Lotería de Navidad a la Quiniela, y calcula <em>quién debe a quién cuando se comparten</em>. Los datos se quedan en el móvil, con una copia cifrada opcional.</p><p class="thesis" lang="en">A mobile app that tracks lottery tickets all year round, from the Christmas Lottery to La Quiniela, and works out <em>who owes whom when they are shared</em>. The data stays on the phone, with an optional encrypted copy.</p>
-    </div>
-    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Proyecto personal</span><span lang="en">Personal project</span><small><span lang="es">PWA · iPhone y Android</span><span lang="en">PWA · iPhone and Android</span></small></div></div><div class="cell"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><div class="cell-val"><span lang="es">Publicada</span><span lang="en">Live</span><small><span lang="es">Demo en Vercel</span><span lang="en">Demo on Vercel</span></small></div></div><div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">HTML · CSS · JavaScript<small><span lang="es">Sin dependencias · Supabase opcional</span><span lang="en">No dependencies · optional Supabase</span></small></div></div><div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/lottery-tracker" target="_blank" rel="noopener">lottery-tracker ↗</a><small><span lang="es">PolyForm Strict 1.0.0 · uso no comercial</span><span lang="en">PolyForm Strict 1.0.0 · noncommercial use</span></small></div></div>
-  </header>
-
-  <section class="panel" aria-labelledby="capturas"><div class="panel-head"><h2 id="capturas"><span lang="es">Capturas</span><span lang="en">Screenshots</span></h2><span class="label"><span lang="es">Datos inventados · interfaz en español</span><span lang="en">Made-up data · interface in Spanish</span></span></div>
-<div class="shots" style="--cols:4"><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/tickets.webp" alt="Boletos: próximo sorteo, totales y próximos sorteos" data-alt-en="Tickets: next draw, totals and upcoming draws" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Próximos sorteos y totales</span><span lang="en">Upcoming draws and totals</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/assistant.webp" alt="Asistente de nuevo boleto: elegir el juego" data-alt-en="New-ticket assistant: choosing the game" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Asistente: qué juego es</span><span lang="en">Assistant: which game</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/ticket-bets.webp" alt="Boleto de Euromillones con dos apuestas y estrellas" data-alt-en="Euromillones ticket with two bets and stars" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Apuestas de Euromillones</span><span lang="en">Euromillones bets</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/quiniela.webp" alt="Quiniela con un doble y el pleno al 15" data-alt-en="Quiniela ticket with a double and the pleno al 15" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">La Quiniela</span><span lang="en">La Quiniela</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/ticket-summary.webp" alt="Resumen en palabras antes de guardar el décimo" data-alt-en="Plain-words summary before saving the ticket" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Resumen en palabras</span><span lang="en">Summary in words</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/people.webp" alt="Personas con avatar y grupos guardados" data-alt-en="People with avatars and saved groups" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Personas y grupos</span><span lang="en">People and groups</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/balances.webp" alt="Cuentas: quién te debe y a quién debes, con mensaje listo para WhatsApp" data-alt-en="Balances: who owes you and whom you owe, with a ready-to-send WhatsApp message" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Cuentas por persona</span><span lang="en">Balances per person</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/xmas-lottery/summary.webp" alt="Resumen: gasto por juego, deudas y premio estimado" data-alt-en="Summary: spending by game, debts and estimated prize" width="780" height="1688" loading="lazy"></button><figcaption class="caption"><span lang="es">Gasto por juego</span><span lang="en">Spending by game</span></figcaption></figure></div>
-</section>
-
-<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
-<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">En España es habitual compartir un décimo o una apuesta semanal con la familia, los amigos o el trabajo, y se pierde la cuenta: quién pagó, quién debe 5 € y dónde está la foto del boleto. Empezó como app de Navidad y ahora cubre los juegos de todo el año.</p><p lang="en">In Spain it is common to share a lottery ticket or a weekly bet with family, friends or coworkers, and it is easy to lose track: who paid, who still owes 5 € and where the photo of the ticket is. It started as a Christmas app and now covers the games played all year.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Definí las funciones y las reglas del reparto y la desarrollé con ayuda de IA (Claude), revisando y adaptando el resultado. La lógica del dinero está en funciones puras con tests, y la copia online cifra los datos en el móvil antes de subirlos.</p><p lang="en">I defined the features and the rules for splitting costs, and built it with AI assistance (Claude), reviewing and adapting the result. The money logic lives in pure functions with unit tests, and the online copy encrypts the data on the phone before uploading it.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Publicada. Se instala en la pantalla de inicio, funciona sin conexión y tiene copia automática opcional.</p><p lang="en">Live. It installs on the home screen, works offline and has an optional automatic copy.</p></div></div>
-</section>
-
-<section class="panel" aria-labelledby="reparto"><div class="panel-head"><h2 id="reparto"><span lang="es">Pruébalo: reparto al céntimo</span><span lang="en">Try it: split to the cent</span></h2><span class="label"><span lang="es">Misma regla que la app</span><span lang="en">Same rule as the app</span></span></div>
-<div class="split" id="split">
-  <p class="caption" style="margin:0"><span lang="es">El precio se reparte en céntimos para que la suma cuadre siempre. Si sobra algún céntimo, va a los primeros participantes.</span><span lang="en">The price is split in cents so the total always adds up. Any leftover cents go to the first participants.</span></p>
-  <div class="split-in">
-    <label><span class="label"><span lang="es">Precio por décimo (€)</span><span lang="en">Price per ticket (€)</span></span><input id="sp-price" type="number" inputmode="decimal" min="0" step="0.01" value="20"></label>
-    <div><span class="label"><span lang="es">Décimos</span><span lang="en">Tickets</span></span><div class="step" role="group" aria-label="Décimos" data-label-en="Tickets"><button type="button" data-k="q" data-d="-1" aria-label="Menos décimos" data-label-en="Fewer tickets">−</button><output id="sp-q">1</output><button type="button" data-k="q" data-d="1" aria-label="Más décimos" data-label-en="More tickets">+</button></div></div>
-    <div><span class="label"><span lang="es">Personas</span><span lang="en">People</span></span><div class="step" role="group" aria-label="Personas" data-label-en="People"><button type="button" data-k="n" data-d="-1" aria-label="Menos personas" data-label-en="Fewer people">−</button><output id="sp-n">3</output><button type="button" data-k="n" data-d="1" aria-label="Más personas" data-label-en="More people">+</button></div></div>
+<main>
+<header class="hero2 share" id="share"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">Un décimo entre varios. <em>¿Quién debe qué?</em></span><span lang="en">One ticket, several people. <em>Who owes what?</em></span></h1>
+    <p class="sub" lang="es">Toca a quien lo juegue contigo y mira cómo se parte.</p><p class="sub" lang="en">Tap whoever is playing with you and watch it split.</p>
   </div>
-  <ul class="split-out" id="sp-out" aria-live="polite"></ul>
-  <p class="split-sum" id="sp-sum" style="margin:0"></p>
-</div>
-</section>
+  <div class="play">
+    <div class="ticket" aria-hidden="true"></div>
+    <div class="who" role="group" aria-label="Quién juega el décimo" data-label-en="Who shares the ticket"></div>
+    <div class="how" role="group" aria-label="Cómo se paga" data-label-en="How it is paid"><button type="button" data-gift="0" aria-pressed="true"><span lang="es">Cada uno su parte</span><span lang="en">Everyone pays their part</span></button><button type="button" data-gift="1" aria-pressed="false"><span lang="es">Es un regalo</span><span lang="en">It’s a gift</span></button></div>
+    <p class="say" aria-live="polite"></p>
+    <p class="note" lang="es">Mismo reparto al céntimo que la app y sus mismas frases. Nombres inventados.</p><p class="note" lang="en">Same split to the cent as the app, with its own sentences translated. Made-up names.</p>
+  </div>
+</div></header>
 
-<section class="panel" aria-labelledby="sorteo"><div class="panel-head"><h2 id="sorteo"><span lang="es">¿Y si toca en Navidad? Sorteo en casa</span><span lang="en">What if it wins at Christmas? A draw at home</span></h2><span class="label"><span lang="es">Premios oficiales del Sorteo de Navidad · simulación</span><span lang="en">Official Christmas draw prizes · simulation</span></span></div>
-<div class="draw" id="draw">
+<section class="band" aria-labelledby="movil" style="background:#222D3F"><div class="wrap phone2">
+  <div><h2 class="big" id="movil"><span lang="es">Así se apunta <em>de verdad</em></span><span lang="en">This is how you <em>really log it</em></span></h2>
+  <p class="sub" lang="es">Un asistente pregunta para quién es el décimo y rellena las partes por ti. Nadie tiene que escribir fracciones.</p><p class="sub" lang="en">An assistant asks who the ticket is for and fills in the parts for you. Nobody has to type fractions.</p>
+  <p class="note" lang="es">Es una grabación de la app con datos inventados.</p><p class="note" lang="en">This is a recording of the app with made-up data. The interface is in Spanish.</p>
+  <a class="cta" href="https://xmas-lottery-tracker.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span> ↗</a></div>
+  <div class="phone"><video data-auto muted loop playsinline preload="none" poster="../img/xmas-lottery/demo-poster.webp" src="../img/xmas-lottery/demo.mp4" width="1080" height="2338" aria-label="Grabación de la app: se apunta un décimo compartido entre cuatro personas" data-label-en="Recording of the app: logging a ticket shared by four people"></video></div>
+</div></section>
+
+<section class="story" aria-label="Deudas que se cruzan" data-label-en="Debts that cross"><div class="pin"><div class="wrap">
+  <div class="layers">
+    <svg  viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#1B2433"/><g transform="translate(110 150)"><rect width="804" height="190" rx="22" fill="#F5F6F8"/><rect width="18" height="190" rx="9" fill="#E84C88"/><text lang="es" x="56" y="82" class="k" text-anchor="start" font-size="46">Décimo de Navidad</text><text lang="en" x="56" y="82" class="k" text-anchor="start" font-size="46">Christmas ticket</text><text lang="es" x="56" y="142" class="g" text-anchor="start" font-size="36">Pagas tú 20,00 €, a medias</text><text lang="en" x="56" y="142" class="g" text-anchor="start" font-size="36">You pay €20.00, half each</text></g><text lang="es" x="512" y="480" class="w" text-anchor="middle" font-size="52">Carmen te debe</text><text lang="en" x="512" y="480" class="w" text-anchor="middle" font-size="52">Carmen owes you</text><text lang="es" x="512" y="620" class="p" text-anchor="middle" font-size="130">10,00 €</text><text lang="en" x="512" y="620" class="p" text-anchor="middle" font-size="130">€10.00</text></svg>
+    <svg data-step="1" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#222D3F"/><g transform="translate(110 70)"><rect width="804" height="190" rx="22" fill="#F5F6F8"/><rect width="18" height="190" rx="9" fill="#E84C88"/><text lang="es" x="56" y="82" class="k" text-anchor="start" font-size="46">Décimo de Navidad</text><text lang="en" x="56" y="82" class="k" text-anchor="start" font-size="46">Christmas ticket</text><text lang="es" x="56" y="142" class="g" text-anchor="start" font-size="36">Pagas tú 20,00 €, a medias</text><text lang="en" x="56" y="142" class="g" text-anchor="start" font-size="36">You pay €20.00, half each</text></g><g transform="translate(110 290)"><rect width="804" height="190" rx="22" fill="#F5F6F8"/><rect width="18" height="190" rx="9" fill="#5B6475"/><text x="56" y="82" class="k" text-anchor="start" font-size="46">Euromillones</text><text lang="es" x="56" y="142" class="g" text-anchor="start" font-size="36">Paga Carmen 5,00 €, a medias</text><text lang="en" x="56" y="142" class="g" text-anchor="start" font-size="36">Carmen pays €5.00, half each</text></g><text lang="es" x="512" y="560" class="w" text-anchor="middle" font-size="52">Tú le debes</text><text lang="en" x="512" y="560" class="w" text-anchor="middle" font-size="52">You owe her</text><text lang="es" x="512" y="690" class="w8" text-anchor="middle" font-size="116">2,50 €</text><text lang="en" x="512" y="690" class="w8" text-anchor="middle" font-size="116">€2.50</text></svg>
+    <svg data-step="2" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#F5F6F8"/><text lang="es" x="512" y="300" class="m0" text-anchor="middle" font-size="92">10,00 − 2,50</text><text lang="en" x="512" y="300" class="m0" text-anchor="middle" font-size="92">10.00 − 2.50</text><path d="M250 370 H774" stroke="#DADDE3" stroke-width="5"/><text lang="es" x="512" y="560" class="r" text-anchor="middle" font-size="170">7,50 €</text><text lang="en" x="512" y="560" class="r" text-anchor="middle" font-size="170">€7.50</text></svg>
+    <svg data-step="3" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#5B6475"/><path d="M100 170 q0 -36 36 -36 H890 q36 0 36 36 V560 q0 36 -36 36 H190 l-70 60 v-60 q-20 0 -20 -36Z" fill="#F5F6F8"/><text lang="es" x="148" y="238" class="k" text-anchor="start" font-size="39">¡Hola Carmen! Cuentas de la lotería 🍀</text><text lang="en" x="148" y="238" class="k" text-anchor="start" font-size="39">Hi Carmen! Lottery balance 🍀</text><text lang="es" x="148" y="330" class="g2" text-anchor="start" font-size="39">· Décimo de Navidad: me debes 10,00 €</text><text lang="en" x="148" y="330" class="g2" text-anchor="start" font-size="39">· Christmas ticket: you owe me €10.00</text><text lang="es" x="148" y="422" class="g2" text-anchor="start" font-size="39">· Euromillones: te debo 2,50 €</text><text lang="en" x="148" y="422" class="g2" text-anchor="start" font-size="39">· Euromillones: I owe you €2.50</text><text lang="es" x="148" y="514" class="k" text-anchor="start" font-size="39">En total me debes 7,50 €</text><text lang="en" x="148" y="514" class="k" text-anchor="start" font-size="39">In total you owe me €7.50</text></svg>
+    <span class="scan2" aria-hidden="true"></span>
+  </div>
+  <div><div class="steps2">
+    <article><h2 class="big"><span lang="es">Tú pagas <em>el décimo</em></span><span lang="en">You pay for <em>the ticket</em></span></h2><p class="sub" lang="es">Lo jugáis Carmen y tú, a medias. Ella te debe su parte.</p><p class="sub" lang="en">You and Carmen share it, half each. She owes you her part.</p></article>
+    <article><h2 class="big"><span lang="es">Ella paga <em>los Euromillones</em></span><span lang="en">She pays for <em>the Euromillones</em></span></h2><p class="sub" lang="es">Otra semana es al revés. Aquí es donde se pierde la cuenta.</p><p class="sub" lang="en">Another week it’s the other way round. This is where people lose track.</p></article>
+    <article><h2 class="big"><span lang="es">La app <em>resta</em></span><span lang="en">The app <em>subtracts</em></span></h2><p class="sub" lang="es">Junta todos los boletos y deja una sola cifra por persona.</p><p class="sub" lang="en">It adds up every ticket and leaves a single figure per person.</p></article>
+    <article><h2 class="big"><span lang="es">Y el mensaje <em>sale escrito</em></span><span lang="en">And the message <em>is ready to send</em></span></h2><p class="sub" lang="es">Un toque y lo pegas en WhatsApp, con el detalle de cada boleto.</p><p class="sub" lang="en">One tap and you paste it into WhatsApp, with every ticket itemised.</p></article>
+  </div><div class="ticks" aria-hidden="true"></div></div>
+</div></div></section>
+
+<section class="band" aria-labelledby="sorteo" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="sorteo"><span lang="es">¿Y <em>si toca</em>?</span><span lang="en">What <em>if it wins</em>?</span></h2>
+  <p class="sub" lang="es">Haz tu propio sorteo de Navidad y mira cuánto cobra cada uno de los de arriba, con Hacienda incluida. Es una simulación con los premios oficiales.</p><p class="sub" lang="en">Run your own Christmas draw and see what each of the people above would get, after tax. It’s a simulation with the official prizes.</p>
+  <div class="drawbox"><div class="draw" id="draw">
   <div class="draw-top">
     <div class="draw-ctl">
       <label><span class="label"><span lang="es">Tu número</span><span lang="en">Your number</span></span>
@@ -192,275 +108,49 @@
     <p class="caption" style="margin:0"><span lang="es">Hasta 40.000 € por décimo no se paga nada; del resto, Hacienda se queda el 20 %. El neto se reparte al céntimo entre los participantes, la misma cuenta que hace la app.</span><span lang="en">The first 40,000 € per ticket are tax-free; Spain's tax office keeps 20 % of the rest. The net prize is split to the cent among the participants, the same sum the app does.</span></p>
   </div>
   <p class="tally" id="dr-tally" hidden></p>
-</div>
+</div></div>
+</div></section>
+
+<section class="band" id="cipher" aria-labelledby="cifrado"><div class="wrap">
+  <h2 class="big" id="cifrado"><span lang="es">En tu móvil se lee. <em>En la copia, no</em></span><span lang="en">Your phone can read it. <em>The copy is gibberish</em></span></h2>
+  <p class="sub" lang="es">Los datos se quedan en el móvil. Si activas la copia en internet, se cifran antes de salir. Escribe algo y mira qué se guardaría.</p><p class="sub" lang="en">The data stays on the phone. If you turn on the online copy, it’s encrypted before it leaves. Type something and see what would be stored.</p>
+  <div class="ci"><label><span class="cap"><span lang="es">En tu móvil</span><span lang="en">On your phone</span></span><textarea rows="3" maxlength="120" spellcheck="false"></textarea></label>
+  <div><span class="cap"><span lang="es">En la copia de internet</span><span lang="en">In the online copy</span></span><output aria-live="off"></output></div></div>
+  <p class="note" lang="es">Se cifra de verdad, en tu navegador y con el mismo método que la app (AES-GCM de 256 bits). Lo que escribas aquí no se envía a ningún sitio.</p><p class="note" lang="en">This is real encryption, done in your browser with the app’s own method (256-bit AES-GCM). What you type here isn’t sent anywhere.</p>
+</div></section>
+
+<section class="band" aria-labelledby="juegos" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="juegos"><span lang="es">Empezó en Navidad. <em>Se quedó todo el año</em></span><span lang="en">It started at Christmas. <em>It stayed all year</em></span></h2>
+  <p class="sub" lang="es">Ahora también lleva Euromillones, La Primitiva, La Quiniela y el resto de los sorteos habituales.</p><p class="sub" lang="en">It now covers Euromillones, La Primitiva, La Quiniela and the other usual draws too.</p>
+  </div><div class="rail" tabindex="0" role="group" aria-label="Capturas de la aplicación" data-label-en="App screenshots"><figure><img src="../img/xmas-lottery/assistant.webp" width="780" height="1688" loading="lazy" alt="Asistente de nuevo boleto: elegir el juego" data-alt-en="New-ticket assistant: choosing the game"><figcaption><b><span lang="es">Qué has comprado</span><span lang="en">What you bought</span></b><span lang="es">Siete juegos y sus días de sorteo</span><span lang="en">Seven games and their draw days</span></figcaption></figure><figure><img src="../img/xmas-lottery/ticket-bets.webp" width="780" height="1688" loading="lazy" alt="Boleto de Euromillones con dos apuestas y estrellas" data-alt-en="Euromillones ticket with two bets and stars"><figcaption><b><span lang="es">Euromillones</span><span lang="en">Euromillones</span></b><span lang="es">Números y estrellas</span><span lang="en">Numbers and stars</span></figcaption></figure><figure><img src="../img/xmas-lottery/quiniela.webp" width="780" height="1688" loading="lazy" alt="Quiniela con un doble y el pleno al 15" data-alt-en="Quiniela ticket with a double and the pleno al 15"><figcaption><b><span lang="es">La Quiniela</span><span lang="en">La Quiniela</span></b><span lang="es">Con dobles y pleno al 15</span><span lang="en">With doubles and pleno al 15</span></figcaption></figure><figure><img src="../img/xmas-lottery/ticket-summary.webp" width="780" height="1688" loading="lazy" alt="Resumen en palabras antes de guardar el décimo" data-alt-en="Plain-words summary before saving the ticket"><figcaption><b><span lang="es">En resumen</span><span lang="en">In short</span></b><span lang="es">En palabras, antes de guardar</span><span lang="en">In plain words, before saving</span></figcaption></figure><figure><img src="../img/xmas-lottery/people.webp" width="780" height="1688" loading="lazy" alt="Personas con avatar y grupos guardados" data-alt-en="People with avatars and saved groups"><figcaption><b><span lang="es">Personas</span><span lang="en">People</span></b><span lang="es">Y grupos, como la familia</span><span lang="en">And groups, such as family</span></figcaption></figure><figure><img src="../img/xmas-lottery/balances.webp" width="780" height="1688" loading="lazy" alt="Cuentas: quién te debe y a quién debes, con mensaje listo para WhatsApp" data-alt-en="Balances: who owes you and whom you owe, with a ready-to-send WhatsApp message"><figcaption><b><span lang="es">Cuentas</span><span lang="en">Balances</span></b><span lang="es">Una cifra por persona</span><span lang="en">One figure per person</span></figcaption></figure><figure><img src="../img/xmas-lottery/summary.webp" width="780" height="1688" loading="lazy" alt="Resumen: gasto por juego, deudas y premio estimado" data-alt-en="Summary: spending by game, debts and estimated prize"><figcaption><b><span lang="es">Resumen</span><span lang="en">Summary</span></b><span lang="es">En qué se va el dinero</span><span lang="en">Where the money goes</span></figcaption></figure></div>
 </section>
 
-<section class="panel" aria-labelledby="funciones"><div class="panel-head"><h2 id="funciones"><span lang="es">Qué hace</span><span lang="en">What it does</span></h2></div>
-<ul class="list" lang="es"><li><b>Todos los juegos habituales:</b> Lotería Nacional (Navidad, El Niño, jueves y sábados), Euromillones, La Primitiva, Bonoloto, El Gordo de la Primitiva, EuroDreams y La Quiniela. La fecha se sugiere según los días de sorteo de cada juego y el precio se calcula por el número de apuestas, con dobles y triples en la Quiniela.</li><li><b>Boletos:</b> número o apuestas (números, estrellas, número clave, reintegro, o 1 X 2 y pleno al 15), nombre fácil de recordar («el de la peluquería»), dónde se compró, precio, notas y fotos. Los números son opcionales.</li><li><b>Próximos sorteos</b> primero y después los ya celebrados, con filtro por juego.</li><li><b>Asistente para boletos nuevos:</b> pregunta qué juego es y para qué (solo para mí, un regalo o compartido) y rellena partes y pagos sin escribir fracciones. Los casos raros van al formulario completo.</li><li><b>Resumen en palabras</b> antes de guardar («lo jugáis tú y 25 personas más, cada uno te debe 0,77 €…») para comprobar que es lo que querías decir.</li><li><b>Décimos compartidos:</b> fracciones escritas como se dicen (½, ⅓, 1/26…), reparto al céntimo, aviso si las partes no suman y varios décimos del mismo número en una entrada.</li><li><b>Participar no es lo mismo que pagar:</b> por defecto cada uno paga su parte, <i>Es un regalo</i> lo regala de un toque y <i>Otro reparto</i> deja poner cualquier importe. El premio va por partes y las deudas, por lo que pone cada uno.</li><li><b>Personas y grupos:</b> pegar una lista de nombres (por ejemplo, de un grupo de WhatsApp), guardar grupos como «Familia» para marcarlos de un toque y un avatar de color o con foto para cada persona.</li><li><b>Copiar un boleto:</b> otro décimo del mismo sorteo o, en los juegos semanales, los mismos números y personas en el sorteo siguiente.</li><li><b>Cuentas y totales:</b> quién me debe y a quién debo, con compensación, saldo de un toque y mensaje para WhatsApp; gasto por juego y premio neto estimado (20 % sobre lo que pasa de 40.000 € por décimo o boleto).</li><li><b>Navidad sin perder el resto del año:</b> acebo, nieve y cuenta atrás del 1 de diciembre al 6 de enero; el resto del año, la cabecera muestra el próximo sorteo.</li><li><b>Instalable y sin conexión</b>, con cuatro tamaños de texto, tour de bienvenida, tarjetas de novedades y pestaña de ayuda.</li><li><b>Copias:</b> un archivo JSON con fotos incluidas o, si se activa, una <b>copia automática cifrada</b> con usuario y contraseña que se recupera en cualquier móvil.</li></ul>
-<ul class="list" lang="en"><li><b>All the usual games:</b> Lotería Nacional (Christmas, El Niño, Thursdays and Saturdays), Euromillones, La Primitiva, Bonoloto, El Gordo de la Primitiva, EuroDreams and La Quiniela. The draw date is suggested from each game's draw days and the price is worked out from the number of bets, with doubles and triples in La Quiniela.</li><li><b>Tickets:</b> the number or the bets (numbers, stars, número clave, reintegro, or 1 X 2 and the pleno al 15), a friendly name ("the one from the hairdresser"), where it was bought, price, notes and photos. The numbers are optional.</li><li><b>Upcoming draws</b> first, then the ones already drawn, with a filter by game.</li><li><b>New-ticket assistant:</b> it asks which game it is and what it is for (just for me, a gift or shared) and fills in parts and payments without typing fractions. Unusual cases go to the full form.</li><li><b>Plain-words summary</b> before saving ("you play it with 25 more people, each one owes you 0,77 €…") to check it is what you meant.</li><li><b>Shared tickets:</b> fractions typed the way you say them (½, ⅓, 1/26…), a split to the cent, a warning if the parts don't add up, and several tickets with the same number in one entry.</li><li><b>Taking part is separate from paying:</b> by default each person pays for their own part, <i>Es un regalo</i> makes it a gift in one tap and <i>Otro reparto</i> takes any amount. The prize follows the parts and the debts follow what each person puts in.</li><li><b>People and groups:</b> paste a list of names (say, from a WhatsApp group), save groups such as "Family" to tick them in one tap, and give each person a coloured avatar or a photo.</li><li><b>Copy a ticket:</b> another décimo of the same draw or, for weekly games, the same numbers and people in the next draw.</li><li><b>Balances and totals:</b> who owes me and whom I owe, with debts that cancel out, one-tap settling and a WhatsApp message; spending by game and an estimated net prize (20 % on whatever is above 40,000 € per ticket).</li><li><b>Christmas without losing the rest of the year:</b> holly, snow and a countdown from 1 December to 6 January; the rest of the year the header shows the next draw.</li><li><b>Installable and offline</b>, with four text sizes, a welcome tour, what's new cards and a Help tab.</li><li><b>Backups:</b> one JSON file with the photos, or, when turned on, an <b>automatic encrypted copy</b> with a username and password that can be restored on any phone.</li></ul>
-</section>
+<section class="band" aria-labelledby="ficha"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Definí las funciones y las reglas del reparto, y la desarrollé con ayuda de IA (Claude), revisando y adaptando el resultado. Las cuentas van aparte del resto del código y tienen sus propias pruebas automáticas.</p><p class="sub" lang="en">I defined the features and the rules for splitting costs, and built it with AI assistance (Claude), reviewing and adapting the result. The money logic is kept apart from the rest of the code and has its own automated tests.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Qué no hace:</b> la copia no sincroniza dos móviles en directo y, como no pide correo, si olvidas la contraseña no se puede recuperar.</p><p class="sub" style="margin-top:16px" lang="en"><b>What it doesn’t do:</b> the copy doesn’t sync two phones live and, since it asks for no email, a forgotten password can’t be recovered.</p>
+    <a class="cta" href="https://github.com/victoriacarbonell/lottery-tracker" target="_blank" rel="noopener"><span lang="es">Ver el código</span><span lang="en">See the code</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Publicada, dic 2026</span><span lang="en">Live, Dec 2026</span></dd></div><div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">App web para iPhone y Android</span><span lang="en">Web app for iPhone and Android</span></dd></div><div><dt><span lang="es">Lenguaje</span><span lang="en">Language</span></dt><dd>HTML · CSS · JavaScript</dd></div><div><dt><span lang="es">Dependencias</span><span lang="en">Dependencies</span></dt><dd><span lang="es">Ninguna</span><span lang="en">None</span></dd></div><div><dt><span lang="es">Sin conexión</span><span lang="en">Offline</span></dt><dd><span lang="es">Sí, instalable</span><span lang="en">Yes, installable</span></dd></div><div><dt><span lang="es">Copia</span><span lang="en">Backup</span></dt><dd><span lang="es">Archivo o Supabase, cifrada</span><span lang="en">File or encrypted on Supabase</span></dd></div><div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">45 automáticas</span><span lang="en">45 automated</span></dd></div><div><dt><span lang="es">Licencia</span><span lang="en">License</span></dt><dd><span lang="es">PolyForm Strict, uso no comercial</span><span lang="en">PolyForm Strict, noncommercial use</span></dd></div></dl>
+</div></section>
 
-<section class="panel" aria-labelledby="tecnica"><div class="panel-head"><h2 id="tecnica"><span lang="es">Cómo está hecha</span><span lang="en">How it is built</span></h2></div>
-<dl class="facts"><dt><span lang="es">Frontend</span><span lang="en">Front end</span></dt><dd><span lang="es">HTML, CSS y JavaScript con módulos ES, sin paso de compilación ni dependencias</span><span lang="en">HTML, CSS and JavaScript with ES modules, no build step and no dependencies</span></dd><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">IndexedDB en el propio móvil, con localStorage de respaldo. Sin backend propio</span><span lang="en">IndexedDB on the device, with localStorage as a fallback. No back end of its own</span></dd><dt><span lang="es">Copia online</span><span lang="en">Online copy</span></dt><dd><span lang="es">Opcional. Supabase Auth con usuario y contraseña, sin email, y row level security para que cada persona solo llegue a su fila</span><span lang="en">Optional. Supabase Auth with a username and password, no email, and row level security so each person reaches only their own row</span></dd><dt><span lang="es">Cifrado</span><span lang="en">Encryption</span></dt><dd><span lang="es">En el móvil, con AES-GCM de 256 bits y la clave derivada de la contraseña (PBKDF2, 200.000 iteraciones): el servidor solo guarda texto ilegible</span><span lang="en">On the phone, with 256-bit AES-GCM and a key derived from the password (PBKDF2, 200,000 iterations): the server only stores unreadable text</span></dd><dt><span lang="es">Sin conexión</span><span lang="en">Offline</span></dt><dd><span lang="es">PWA con manifest y service worker (primero la red, para recibir actualizaciones)</span><span lang="en">PWA with a manifest and a network-first service worker, so updates arrive when online</span></dd><dt><span lang="es">Cálculos</span><span lang="en">Money logic</span></dt><dd><span lang="es">Funciones puras en céntimos, sin acceso al DOM, con 45 tests en el runner de Node (reparto, juegos, copia online, personas y resúmenes)</span><span lang="en">Pure functions in cents, with no DOM access, covered by 45 tests on Node's test runner (split, games, online copy, people and summaries)</span></dd><dt><span lang="es">Fotos</span><span lang="en">Photos</span></dt><dd><span lang="es">Reducidas y comprimidas en el móvil (canvas a JPEG) para que quepan en el almacenamiento y en las copias</span><span lang="en">Resized and compressed on the device (canvas to JPEG) so they fit in storage and in backups</span></dd><dt><span lang="es">Datos guardados</span><span lang="en">Stored data</span></dt><dd><span lang="es">Migración del esquema entre versiones y validación de las copias importadas</span><span lang="en">Schema migration between versions and validation of imported backups</span></dd><dt><span lang="es">Accesibilidad</span><span lang="en">Accessibility</span></dt><dd><span lang="es">Cuatro tamaños de texto con todo en <code>rem</code>, sin bloquear el zoom del navegador</span><span lang="en">Four text sizes with everything in <code>rem</code>, without blocking browser zoom</span></dd><dt><span lang="es">Analítica</span><span lang="en">Analytics</span></dt><dd><span lang="es">Vercel Web Analytics sin cookies: solo visitas, nunca boletos ni personas</span><span lang="en">Vercel Web Analytics without cookies: visits only, never tickets or people</span></dd></dl><div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">IndexedDB</span><span class="tag">Service worker</span><span class="tag">Supabase</span><span class="tag">Web Crypto</span><span class="tag">node:test</span><span class="tag"><span lang="es">Desarrollo asistido por IA</span><span lang="en">AI-assisted development</span></span></div><div class="links"><a href="https://xmas-lottery-tracker.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app ↗</span><span lang="en">Open the app ↗</span></a><a href="https://github.com/victoriacarbonell/lottery-tracker" target="_blank" rel="noopener"><span lang="es">Código en GitHub ↗</span><span lang="en">Code on GitHub ↗</span></a></div>
-</section>
-
+<div class="end2"><div class="sheet">
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
     <a class="prev" href="../llm-comparison/"><span class="label">← PL-07</span><strong><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></strong></a>
-    <a class="next" href="../#loterias"><span class="label"><span lang="es"><i>Portfolio</i> →</span><span lang="en">Portfolio →</span></span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
+    <a class="next" href="../#loterias"><span class="label"><span lang="es"><i>Portfolio</i></span><span lang="en">Portfolio</span> →</span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
   </nav>
 
   <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-08</span></footer>
+</div></div>
 </main>
 
-<dialog id="viewer">
-  <img alt="">
-  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
-</dialog>
-
 <script src="../assets/project.js"></script>
-<script src="../assets/fx.js"></script>
 <script src="../assets/play.js"></script>
-<script src="../assets/cotas.js"></script>
-<script>
-/* Even split to the cent, as in the app's splitEvenly(): leftover cents go to the first participants. */
-(function(){
-  var price=document.getElementById('sp-price'), out=document.getElementById('sp-out'), sum=document.getElementById('sp-sum');
-  if(!price) return;
-  var st={q:1, n:3}, LIM={q:[1,5], n:[1,8]};
-  var NAMES={es:['Yo','Lucía','Carmen','Pablo','Nuria','Javier','Marta','Luis'], en:['Me','Lucía','Carmen','Pablo','Nuria','Javier','Marta','Luis']};
-  function lang(){ return document.documentElement.lang==='en' ? 'en' : 'es'; }
-  function eur(c){ return new Intl.NumberFormat(lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR'}).format(c/100); }
-  function render(pop){
-    var cents=Math.max(0, Math.round((parseFloat(price.value)||0)*100))*st.q, n=st.n;
-    var base=Math.floor(cents/n), rem=cents-base*n, en=lang()==='en', html='', total=0;
-    for(var i=0;i<n;i++){ var c=base+(i<rem?1:0); total+=c;
-      html+='<li class="'+(i<rem?'extra':'')+(pop===i?' pop':'')+'"><span>'+NAMES[lang()][i]+'</span><b>'+eur(c)+'</b></li>'; }
-    out.innerHTML=html;
-    sum.innerHTML=(en?'Total ':'Suma ')+'<b>'+eur(total)+'</b> · '+(en?'matches the price ✓':'cuadra con el precio ✓')+
-      (rem? ' · '+rem+(en?(rem===1?' leftover cent':' leftover cents'):(rem===1?' céntimo sobrante':' céntimos sobrantes'))+(en?' (highlighted)':' (marcados)') : '');
-    document.querySelectorAll('.step button').forEach(function(b){ var v=st[b.dataset.k]+(+b.dataset.d), l=LIM[b.dataset.k]; b.disabled=v<l[0]||v>l[1]; });
-    document.getElementById('sp-q').textContent=st.q; document.getElementById('sp-n').textContent=st.n;
-    window.xmasSplit={q:st.q, n:st.n, names:NAMES}; document.dispatchEvent(new Event('split:change'));
-  }
-  document.querySelectorAll('.step button').forEach(function(b){ b.addEventListener('click',function(){
-    var k=b.dataset.k, l=LIM[k], v=Math.min(l[1], Math.max(l[0], st[k]+(+b.dataset.d)));
-    if(v===st[k]) return; var grew=k==='n' && v>st[k]; st[k]=v; render(grew ? v-1 : -1);
-  }); });
-  price.addEventListener('input',function(){ render(-1); });
-  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(function(){ render(-1); },0); }); });
-  render(-1);
-})();
-</script>
-<script>
-/* "What if it wins?": a draw at home. Prizes per décimo and the tax rule are the app's own
-   (js/model.js PRIZES, js/calculations.js TAX_FREE_AMOUNT and PRIZE_TAX_RATE). */
-(function(){
-  var root=document.getElementById('draw'); if(!root) return;
-  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function $(id){ return document.getElementById(id); }
-  var num=$('dr-num'), go=$('dr-go'), msg=$('dr-msg'), stamp=$('dr-stamp'), out=$('dr-out'), total=$('dr-total'), people=$('dr-people'),
-      tally=$('dr-tally'), who=$('dr-who'), bombos=$('dr-bombos'), stage=$('dr-stage'), sound=$('dr-sound'), mineEl=$('dr-mine'), modeNote=$('dr-mode-note');
-  var TAX_FREE=40000, RATE=0.2, PRICE=20;
-  /* key, ES, EN, prize per décimo (€), weight in the wishful drum, numbers out of 100,000 (simplified real odds), confetti */
-  var TIERS=[
-    ['gordo','El Gordo','El Gordo',400000,14,1,170],
-    ['segundo','Segundo premio','Second prize',125000,14,1,140],
-    ['tercero','Tercer premio','Third prize',50000,16,1,110],
-    ['cuarto','Cuarto premio','Fourth prize',20000,18,2,80],
-    ['quinto','Quinto premio','Fifth prize',6000,18,8,60],
-    ['pedrea','Pedrea','Pedrea',100,14,1794,30],
-    ['reintegro','Reintegro','Money back',20,6,9819,0],
-    ['nada','Sin premio','No prize',0,0,88374,0]
-  ];
-  /* Expected prize per 20 € décimo in this simplified model, before tax. */
-  var EV=TIERS.reduce(function(a,t){ return a+t[3]*t[5]; },0)/100000;
-  var st={mode:'ilusion', sound:false, busy:false, plays:0, spent:0, won:0, last:null};
-  function lang(){ return document.documentElement.lang==='en' ? 'en' : 'es'; }
-  function T(es,en){ return lang()==='en' ? en : es; }
-  function eur(c,dec){ return new Intl.NumberFormat(lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0}).format(c/100); }
-  function split(){ return window.xmasSplit || {q:1, n:3, names:{es:['Yo','Lucía','Carmen'], en:['Me','Lucía','Carmen']}}; }
-  function clean(v){ v=String(v).replace(/\D/g,'').slice(0,5); return ('00000'+v).slice(-5); }
-  function rnd5(){ return ('0000'+Math.floor(Math.random()*100000)).slice(-5); }
-
-  /* Drums: the numbers drum is bigger than the prizes drum, as in the real draw. */
-  function drum(r, cls, es, en){
-    var g='', b='', pts=[[-.35,.42],[.1,.5],[.42,.3],[-.5,.1],[0,.2],[.28,.05],[-.2,-.05],[.45,-.15]];
-    for(var a=0;a<180;a+=30){ var rad=a*Math.PI/180; g+='<line x1="'+(60-Math.cos(rad)*r)+'" y1="'+(60-Math.sin(rad)*r)+'" x2="'+(60+Math.cos(rad)*r)+'" y2="'+(60+Math.sin(rad)*r)+'"/>'; }
-    pts.forEach(function(p){ b+='<circle cx="'+(60+p[0]*r)+'" cy="'+(60+p[1]*r)+'" r="'+(r>40?4.5:3.8)+'"/>'; });
-    var w=Math.round((r+12)*2);
-    return '<figure class="'+cls+'"><svg width="'+w+'" height="'+(w+14)+'" viewBox="'+(60-r-12)+' '+(60-r-12)+' '+w+' '+(w+14)+'">'+
-      '<path d="M'+(60-r*.55)+' '+(60+r+14)+' L60 60 L'+(60+r*.55)+' '+(60+r+14)+' M'+(60-r*.8)+' '+(60+r+14)+' H'+(60+r*.8)+'" fill="none" stroke="currentColor" stroke-width="1.5"/>'+
-      '<g class="tumble" fill="var(--sheet)" stroke="currentColor" stroke-width="1.2">'+b+'</g>'+
-      '<g class="cage" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".85"><circle cx="60" cy="60" r="'+r+'" stroke-width="1.8"/>'+g+'</g>'+
-      '<circle cx="60" cy="60" r="4" fill="var(--accent)"/></svg><figcaption><span lang="es">'+es+'</span><span lang="en">'+en+'</span></figcaption></figure>';
-  }
-  bombos.innerHTML=drum(46,'bombo-lg','Números · 100.000','Numbers · 100,000')+drum(32,'bombo-sm','Premios · 1.807','Prizes · 1,807')+'<div class="ball" id="dr-ball"></div>';
-  var ball=$('dr-ball');
-
-  /* Reels: a strip of 0–9 four times over; each spin lands on the target digit in the last round. */
-  var reels=[].slice.call(root.querySelectorAll('.reel'));
-  reels.forEach(function(r){ var s=''; for(var k=0;k<40;k++) s+='<span>'+(k%10)+'</span>'; r.innerHTML='<div class="strip">'+s+'</div>'; r.cur=0; });
-  function setReel(r, idx, ms){ var s=r.firstChild; s.style.transition=ms ? 'transform '+ms+'ms cubic-bezier(.12,.8,.22,1.06)' : 'none'; s.style.transform='translateY('+(-1.15*idx)+'em)'; }
-
-  /* Sound (off by default) and haptics. */
-  var ac=null;
-  function beep(f,d,type,when){ if(!st.sound) return; try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    var t=ac.currentTime+(when||0), o=ac.createOscillator(), g=ac.createGain();
-    o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d+.03); }catch(e){} }
-  function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
-  function fanfare(tier){
-    if(tier[0]==='nada'){ beep(220,.18,'sine'); return; }
-    var notes=[523,659,784,1047], reps=tier[3]>=50000?2:1;
-    for(var k=0;k<reps;k++) notes.forEach(function(f,i){ beep(f*(k?2:1),.22,'triangle',k*.42+i*.08); });
-  }
-
-  /* Confetti on a canvas over the page; the bigger the prize, the more of it. */
-  function confetti(count, from){
-    if(reduce || !count) return;
-    var cs=getComputedStyle(document.documentElement), cols=[cs.getPropertyValue('--accent').trim()||'#E84C88', cs.getPropertyValue('--ink').trim()||'#1B2433', '#E8B21C', '#F5D06A', '#5B6475'];
-    var c=document.createElement('canvas'), x=c.getContext('2d'), dpr=Math.min(2, window.devicePixelRatio||1), W=innerWidth, H=innerHeight;
-    c.className='confetti'; c.width=W*dpr; c.height=H*dpr; x.scale(dpr,dpr); document.body.appendChild(c);
-    var b=from.getBoundingClientRect(), ps=[];
-    function burst(ox,oy,n,spread,dir){ for(var i=0;i<n;i++){ var a=dir+(Math.random()-.5)*spread, v=7+Math.random()*10;
-      ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.45,c:cols[i%cols.length]}); } }
-    burst(b.left+b.width/2, b.top+b.height/2, count, Math.PI*1.2, -Math.PI/2);
-    if(count>=140){ setTimeout(function(){ burst(0,H*.7,count/2,.9,-Math.PI/3); burst(W,H*.7,count/2,.9,-Math.PI*2/3); },350); }
-    var t0=performance.now();
-    (function f(t){ x.clearRect(0,0,W,H); var alive=false;
-      ps.forEach(function(p){ p.vy+=.3; p.vx*=.985; p.vy*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; if(p.y<H+30) alive=true;
-        x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7))+1); x.restore(); });
-      if((alive || t-t0<600) && t-t0<6000) requestAnimationFrame(f); else c.remove(); })(t0);
-  }
-
-  function countUp(el, cents, ms, dec, anim){
-    if(!anim || reduce){ el.textContent=eur(cents,dec); return; }
-    var t0=performance.now();
-    (function f(t){ var p=Math.min(1,(t-t0)/ms), e=p>=1?1:1-Math.pow(2,-10*p); el.textContent=eur(Math.round(cents*e),dec); if(p<1) requestAnimationFrame(f); })(t0);
-  }
-
-  function pick(){
-    var col=st.mode==='ilusion'?4:5, sum=0, i;
-    for(i=0;i<TIERS.length;i++) sum+=TIERS[i][col];
-    var r=Math.random()*sum;
-    for(i=0;i<TIERS.length;i++){ r-=TIERS[i][col]; if(r<0) return TIERS[i]; }
-    return TIERS[TIERS.length-1];
-  }
-  /* The number that comes out: yours when it wins, one with your last digit for money back, any other for no luck. */
-  function drawnFor(mine, tier){
-    var n;
-    if(tier[0]==='reintegro'){ do{ n=rnd5().slice(0,4)+mine[4]; }while(n===mine); return n; }
-    if(tier[0]==='nada'){ do{ n=rnd5(); }while(n[4]===mine[4]); return n; }
-    return mine;
-  }
-  function money(tier,q){
-    var P=tier[3], gross=P*q*100, tax=Math.round(RATE*Math.max(0,P-TAX_FREE)*100)*q;
-    return {gross:gross, tax:tax, net:gross-tax};
-  }
-
-  function staticTexts(){
-    var sp=split();
-    who.textContent=T('Juegas '+sp.q+(sp.q===1?' décimo':' décimos')+' entre '+sp.n+(sp.n===1?' persona':' personas')+' (se cambia en el reparto de arriba).',
-                      'You play '+sp.q+(sp.q===1?' ticket':' tickets')+' among '+sp.n+(sp.n===1?' person':' people')+' (change it in the split above).');
-    modeNote.textContent=st.mode==='ilusion'
-      ? T('Cada sorteo da un premio, para ver el reparto y los impuestos con cualquier importe.','Every draw wins a prize, to see the split and the tax at any amount.')
-      : T('1 entre 100.000 para El Gordo. Modelo simplificado: sin aproximaciones, centenas ni terminaciones.','1 in 100,000 for El Gordo. Simplified model: no near-miss, hundreds or last-digit prizes.');
-    sound.textContent=st.sound ? T('🔊 Sonido','🔊 Sound') : T('🔇 Sonido','🔇 Sound');
-    sound.setAttribute('aria-pressed', st.sound?'true':'false');
-    renderTally();
-  }
-  function renderTally(){
-    if(!st.plays){ tally.hidden=true; return; }
-    var avg=Math.round(st.won/st.plays/split().q), ev=Math.round(EV*100);
-    tally.hidden=false;
-    tally.innerHTML=T('Probabilidades reales · <b>'+st.plays+'</b> '+(st.plays===1?'sorteo':'sorteos')+' · jugado <b>'+eur(st.spent)+'</b> · premios (bruto) <b>'+eur(st.won,true)+'</b> · media por décimo <b>'+eur(avg,true)+'</b> frente a un valor esperado de <b>'+eur(ev,true)+'</b> por cada 20 € (modelo simplificado, antes de impuestos)',
-                      'Real odds · <b>'+st.plays+'</b> '+(st.plays===1?'draw':'draws')+' · played <b>'+eur(st.spent)+'</b> · prizes (gross) <b>'+eur(st.won,true)+'</b> · average per ticket <b>'+eur(avg,true)+'</b> against an expected value of <b>'+eur(ev,true)+'</b> per 20 € (simplified model, before tax)');
-  }
-
-  function render(res, anim){
-    var t=res.tier, k=t[0], m=money(t,res.q), name=T(t[1],t[2]);
-    if(k==='nada') msg.textContent=T('Ha salido el '+res.drawn+'. No coincide con tu décimo: sin premio.','Out comes '+res.drawn+'. It does not match your ticket: no prize.');
-    else if(k==='reintegro') msg.textContent=T('Ha salido el '+res.drawn+'. Acaba en '+res.drawn[4]+', como el tuyo: recuperas los 20 € de cada décimo.','Out comes '+res.drawn+'. It ends in '+res.drawn[4]+', like yours: you get the 20 € of each ticket back.');
-    else msg.textContent=T('Ha salido el '+res.drawn+', tu número. '+name+': '+eur(t[3]*100)+' al décimo.','Out comes '+res.drawn+', your number. '+name+': '+eur(t[3]*100)+' per ticket.');
-    stamp.textContent=name;
-    stamp.className='stamp on'+(t[3]>=50000?' big':'')+(k==='nada'?' sad':'');
-    if(k==='nada'){ ball.className='ball'; ball.innerHTML=''; }
-    else { ball.innerHTML='<small>'+T('Premio','Prize')+'</small><b>'+eur(t[3]*100)+'</b>'; ball.className='ball on'+(t[3]>=6000?' win':''); }
-    if(!m.gross){ out.hidden=true; return; }
-    out.hidden=false;
-    var big=t[3]>=50000, ms=big?2200:1300;
-    countUp(total, m.gross, ms, false, anim);
-    var netW=(m.net/m.gross*100).toFixed(2)+'%', taxW=(m.tax/m.gross*100).toFixed(2)+'%';
-    var bn=$('dr-bar-net'), bt=$('dr-bar-tax');
-    if(anim && !reduce){ bn.style.width='0'; bt.style.width='0'; bn.offsetWidth; }
-    bn.style.width=netW; bt.style.width=taxW;
-    $('dr-legend').innerHTML=T('Para vosotros <b>'+eur(m.net)+'</b> · Hacienda <b>'+eur(m.tax)+'</b>'+(m.tax?'':' (exento)'),'For you all <b>'+eur(m.net)+'</b> · Tax office <b>'+eur(m.tax)+'</b>'+(m.tax?'':' (tax-free)'));
-    var n=res.n, names=split().names[lang()], base=Math.floor(m.net/n), rem=m.net-base*n, html='';
-    for(var i=0;i<n;i++) html+='<li><span>'+names[i]+'</span><b data-c="'+(base+(i<rem?1:0))+'">'+eur(0,true)+'</b></li>';
-    people.innerHTML=html;
-    [].forEach.call(people.querySelectorAll('b'),function(b,i){
-      if(anim && !reduce) setTimeout(function(){ countUp(b,+b.dataset.c,ms*.8,true,true); }, 250+i*110);
-      else b.textContent=eur(+b.dataset.c,true);
-    });
-  }
-
-  function finish(res){
-    bombos.classList.remove('spinning'); stage.classList.remove('tense');
-    var t=res.tier, m=money(t,res.q);
-    if(st.mode==='real'){ st.won+=m.gross; renderTally(); }
-    render(res, true);
-    fanfare(t);
-    if(t[3]>=6000) buzz([60,40,60,40,180]); else if(t[3]) buzz(60);
-    confetti(t[6], total.offsetParent ? total : stage);
-    if(t[3]>=125000 && !reduce){ root.classList.remove('shake'); root.offsetWidth; root.classList.add('shake'); }
-    st.busy=false; go.disabled=false;
-  }
-
-  function spin(){
-    if(st.busy) return;
-    var mine=clean(num.value); num.value=mine; mineEl.textContent=mine;
-    var sp=split(), tier=pick(), drawn=drawnFor(mine,tier), res={tier:tier, drawn:drawn, mine:mine, q:sp.q, n:sp.n};
-    st.last=res; st.busy=true; go.disabled=true;
-    if(st.mode==='real'){ st.plays++; st.spent+=PRICE*sp.q*100; }
-    out.hidden=true; stamp.className='stamp'; ball.className='ball'; root.classList.remove('shake');
-    msg.textContent=T('Girando los bombos…','Spinning the drums…');
-    var sr=stage.getBoundingClientRect(); if(sr.bottom>innerHeight || sr.top<0) stage.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'});
-    reels.forEach(function(r){ r.classList.remove('hit','miss'); });
-    function mark(r,i){ var hit=drawn[i]===mine[i]; r.classList.add(hit?'hit':'miss');
-      if(hit){ beep(440*Math.pow(1.19,i),.12,'square'); buzz(20); } else beep(150,.1,'sine'); }
-    if(reduce){ reels.forEach(function(r,i){ var d=+drawn[i]; r.cur=d; setReel(r,d,0); mark(r,i); }); finish(res); return; }
-    bombos.classList.add('spinning');
-    var tense=drawn.slice(0,4)===mine.slice(0,4), end=0;
-    var ticker=setInterval(function(){ beep(1100+Math.random()*300,.025,'square'); },110);
-    reels.forEach(function(r,i){
-      var d=+drawn[i], ms=1000+i*480+(i===4 && tense ? 1100 : 0);
-      end=Math.max(end,ms);
-      setReel(r, r.cur, 0); r.offsetHeight;
-      setReel(r, 30+d, ms);
-      if(i===4 && tense) setTimeout(function(){ stage.classList.add('tense'); msg.textContent=T('Cuatro de cinco cifras…','Four out of five digits…'); }, 1000+3*480+80);
-      setTimeout(function(){ r.cur=d; setReel(r,d,0); mark(r,i); }, ms+30);
-    });
-    setTimeout(function(){ clearInterval(ticker); }, end);
-    setTimeout(function(){ finish(res); }, end+420);
-  }
-
-  go.addEventListener('click', spin);
-  num.addEventListener('input', function(){ var v=num.value.replace(/\D/g,'').slice(0,5); if(v!==num.value) num.value=v; });
-  num.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); spin(); } });
-  num.addEventListener('blur', function(){ num.value=clean(num.value); mineEl.textContent=num.value; });
-  $('dr-rand').addEventListener('click', function(){ if(st.busy) return; num.value=rnd5(); mineEl.textContent=num.value; });
-  sound.addEventListener('click', function(){ st.sound=!st.sound; staticTexts(); beep(880,.1); });
-  [].forEach.call(root.querySelectorAll('.seg button'), function(b){ b.addEventListener('click', function(){
-    if(st.busy) return; st.mode=b.dataset.mode;
-    [].forEach.call(root.querySelectorAll('.seg button'), function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
-    staticTexts(); }); });
-  document.addEventListener('split:change', staticTexts);
-  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(function(){ staticTexts(); if(st.last && !st.busy) render(st.last,false); },0); }); });
-  staticTexts();
-  msg.textContent=T('Elige un número y pulsa el botón para sortear.','Pick a number and press the button to draw.');
-})();
-</script>
+<script src="../assets/case.js"></script>
+<script src="share.js"></script>
+<script src="draw.js"></script>
+<script src="cipher.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
