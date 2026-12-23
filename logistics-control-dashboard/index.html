@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark"
+  data-title-es="Logistics Control Dashboard · Módulo para Odoo 18"
+  data-title-en="Logistics Control Dashboard · Odoo 18 module"
+  data-desc-es="Dashboard logístico para Odoo 18 Community y Enterprise: recepciones, entregas, stock, puntualidad y próximas llegadas en una pantalla. Cada cifra abre los registros que la forman."
+  data-desc-en="Logistics dashboard for Odoo 18 Community and Enterprise: receipts, deliveries, stock, on-time rate and upcoming arrivals on one screen. Every figure opens the records behind it.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Logistics Control Dashboard · Módulo para Odoo 18</title>
 <meta name="description" content="Dashboard logístico para Odoo 18 Community y Enterprise: recepciones, entregas, stock, puntualidad y próximas llegadas en una pantalla. Cada cifra abre los registros que la forman.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/logistics-control-dashboard/">
@@ -23,360 +27,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
-<style>
-/* Same visual language as the CV (index.html): technical drawing sheet, title block on top, notes below. */
-:root{
-  --paper:#F5F6F8; --sheet:#FFFFFF; --ink:#1B2433; --muted:#5B6475; --line:#DADDE3; --grid:rgba(27,36,51,.045); --grid-major:rgba(27,36,51,.08);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.08); --chip:#F0F1F4; --on-ink:#F5F6F8;
-  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --body:"Inter", "Segoe UI", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --paper:#121924; --sheet:#1B2433; --ink:#F5F6F8; --muted:#A7AFBD; --line:#2E394B; --grid:rgba(245,246,248,.035); --grid-major:rgba(245,246,248,.065);
-  --accent:#E84C88; --accent-soft:rgba(232,76,136,.12); --chip:#232D3E; --on-ink:#1B2433; color-scheme:dark }
-
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
-    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.6;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
-  padding-block:32px 64px;
-}
-a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
-img{max-width:100%; height:auto}
-.sheet{max-width:980px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:28px}
-.mono{font-family:var(--mono); font-size:.78rem; letter-spacing:.04em}
-.label{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
-.caption{font-size:.8rem; color:var(--muted)}
-
-/* Bilingual: both languages live in the HTML; the one not in use is hidden. */
-html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none !important}
-
-.topbar{display:flex; justify-content:space-between; align-items:center; gap:12px}
-.topbar a{text-decoration:none}
-.topbar a:hover{text-decoration:underline}
-.lang-switch{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
-.lang-switch button{font:500 .72rem var(--mono); letter-spacing:.08em; padding:5px 9px; border:0; background:none; color:var(--muted); cursor:pointer}
-.lang-switch button + button{border-left:1px solid var(--line)}
-.lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
-.lang-switch button:not([aria-pressed="true"]):hover{color:var(--ink)}
-
-/* Coming soon notice */
-.notice{display:flex; gap:12px; align-items:flex-start; background:var(--sheet); border:1px solid var(--line); border-left:3px solid var(--accent); padding:12px 16px}
-.notice p{margin:0}
-.notice .label{color:var(--ink); white-space:nowrap; padding-top:3px}
-
-/* Title block */
-.cajetin{background:var(--sheet); border:1.5px solid var(--ink); display:grid; grid-template-columns:repeat(4, minmax(0,1fr))}
-.cajetin > div{padding:14px 18px; border-right:1px solid var(--line); border-top:1px solid var(--line); min-width:0}
-.cajetin > div:nth-child(4n+1){border-right:0}
-.cajetin > .cell-name{grid-column:1 / -1; border-top:0; border-right:0; padding:26px 18px 22px; display:grid; grid-template-columns:96px 1fr; column-gap:22px; align-items:center}
-.app-icon{width:96px; height:96px; border-radius:14px; border:1px solid var(--line); display:block; background:#fff}
-h1{font-family:var(--display); font-weight:700; font-size:clamp(1.9rem, 5vw, 3rem); line-height:1.04; margin:4px 0 12px; letter-spacing:-.02em; text-wrap:balance}
-.thesis{font-family:var(--display); font-size:clamp(1.05rem, 2.2vw, 1.3rem); line-height:1.45; max-width:60ch; margin:0}
-.thesis em{font-style:normal; font-weight:700; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); box-shadow:inset 0 -2px 0 var(--accent)}
-.cell-name .thesis{grid-column:2}
-.cta{grid-column:2; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:18px}
-.btn-main{display:inline-block; font:500 .85rem var(--mono); letter-spacing:.03em; text-decoration:none; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); padding:10px 16px; border-radius:3px}
-.btn-main:hover{background:var(--accent); border-color:var(--accent); color:#fff}
-.btn-main[aria-disabled="true"]{background:var(--chip); color:var(--muted); border:1px dashed var(--muted); cursor:default}
-.btn-main[aria-disabled="true"]:hover{background:var(--chip); color:var(--muted); border-color:var(--muted)}
-.cell-val{margin-top:4px; font-weight:500; overflow-wrap:anywhere}
-.cell-val code{font-family:var(--mono); font-size:.85rem}
-
-.demo{margin:0; background:var(--sheet); border:1px solid var(--line); padding:14px}
-.demo video{display:block; width:100%; height:auto; background:#1b1a24; box-shadow:0 0 0 1px var(--line)}
-.demo figcaption{margin-top:8px}
-
-
-/* Mini dashboard (Try it): every figure comes from one list of example transfers; clicking a figure lists them. */
-.md{border:1px solid var(--line); background:var(--paper)}
-.md-bar{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; background:var(--sheet); border-bottom:1px solid var(--line)}
-.md-bar strong{font-family:var(--display); font-size:1rem}
-.md-filters{display:flex; flex-wrap:wrap; gap:8px}
-.md-seg{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:var(--sheet)}
-.md-seg button{font:500 .72rem var(--mono); letter-spacing:.04em; padding:6px 10px; border:0; background:none; color:var(--muted); cursor:pointer}
-.md-seg button + button{border-left:1px solid var(--line)}
-.md-seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink)}
-.md-seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
-.md-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; padding:12px}
-.md-card{display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; background:var(--sheet); border:1px solid var(--line); border-radius:4px; padding:12px 14px; color:var(--ink); font:inherit; min-width:0}
-button.md-card{cursor:pointer; transition:border-color .2s, transform .2s}
-button.md-card:hover{border-color:var(--ink); transform:translateY(-2px)}
-.md-card.on, .md-ring.on{outline:2px solid var(--accent); outline-offset:-2px}
-.md-l{font:500 .7rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.md-card > b{font-family:var(--display); font-size:2.2rem; line-height:1.05; font-variant-numeric:tabular-nums}
-.md-sub{font-size:.84rem; color:var(--muted)}
-.md-sub[data-q]{cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
-.md-sub[data-q]:hover{color:var(--ink); text-decoration-color:var(--accent)}
-.md-ontime, .md-stock{grid-column:span 3}
-.md-ontime{display:grid; grid-template-columns:1fr; gap:8px}
-.md-rings{display:flex; flex-wrap:wrap; gap:12px 28px}
-.md-ring{display:grid; grid-template-columns:64px auto; grid-template-rows:auto auto; column-gap:12px; align-items:center; background:none; border:0; padding:4px; color:var(--ink); font:inherit; cursor:pointer; border-radius:4px; text-align:left}
-.md-ring svg{grid-row:1 / span 2; width:64px; height:64px; transform:rotate(-90deg)}
-.md-ring circle{fill:none; stroke-width:7}
-.md-ring .trk{stroke:var(--line)}
-.md-ring .arc{stroke:var(--ink); stroke-linecap:round; stroke-dasharray:163.4; stroke-dashoffset:163.4; transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
-.md-ring:hover .arc{stroke:var(--accent)}
-.md-ring b{font-family:var(--display); font-size:1.5rem; line-height:1; font-variant-numeric:tabular-nums}
-.md-ring > span{font-size:.84rem; color:var(--muted)}
-.md-bars{display:grid; gap:8px; width:100%; margin:4px 0 2px}
-.md-bars div{display:grid; grid-template-columns:44px 1fr auto; gap:10px; align-items:center; font:500 .74rem var(--mono)}
-.md-bars i{display:block; height:12px; background:var(--ink); border-radius:2px; transform-origin:0 50%; transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.md-bars em{font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums}
-.md-list{margin:0 12px 12px; background:var(--sheet); border:1px solid var(--ink)}
-.md-list-hd{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-bottom:1px solid var(--line)}
-.md-list-hd strong{font-family:var(--display)}
-.md-list-hd button{font:500 .72rem var(--mono); text-transform:uppercase; letter-spacing:.06em; border:1px solid var(--line); background:var(--sheet); color:var(--ink); padding:5px 9px; border-radius:3px; cursor:pointer}
-.md-table-wrap{overflow-x:auto}
-.md-list table{width:100%; border-collapse:collapse; font-size:.86rem}
-.md-list th{font:500 .66rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:left; padding:7px 12px; border-bottom:1px solid var(--line); white-space:nowrap}
-.md-list td{padding:7px 12px; border-bottom:1px dashed var(--line); white-space:nowrap; font-variant-numeric:tabular-nums}
-.md-list td:first-child{font-family:var(--mono); font-size:.8rem}
-.md-list tr:last-child td{border-bottom:0}
-.md-tag{font:500 .66rem var(--mono); letter-spacing:.04em; padding:2px 6px; border-radius:3px; border:1px solid var(--line); color:var(--muted)}
-.md-tag.late{border-color:var(--accent); color:var(--ink); background:var(--accent-soft)}
-.md-tag.ok{border-color:var(--ink); color:var(--ink)}
-.md-list tr{animation:md-row .3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes md-row{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
-@media (max-width:760px){ .md-grid{grid-template-columns:1fr} .md-ontime, .md-stock{grid-column:auto} .md-list thead{display:none} .md-list table, .md-list tbody{display:block}
-  .md-list tr{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:9px 12px; border-bottom:1px dashed var(--line)}
-  .md-list tr:last-child{border-bottom:0}
-  .md-list td{padding:0; border:0; white-space:normal; min-width:0}
-  .md-list td:nth-child(1){grid-column:1; grid-row:1}
-  .md-list td:nth-child(5){grid-column:2; grid-row:1; text-align:right}
-  .md-list td:nth-child(2){grid-column:1; grid-row:2; color:var(--muted)}
-  .md-list td:nth-child(4){grid-column:2; grid-row:2; text-align:right; color:var(--muted)}
-  .md-list td:nth-child(3){display:none} }
-@media (prefers-reduced-motion:reduce){ .md-ring .arc, .md-bars i, button.md-card{transition:none} .md-list tr{animation:none} button.md-card:hover{transform:none} }
-
-/* Sections */
-section.panel{background:var(--sheet); border:1px solid var(--line); padding:20px 18px 22px}
-.panel-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:0 0 14px}
-h2{font-family:var(--display); font-weight:700; font-size:1.3rem; letter-spacing:-.01em; margin:0}
-h3{font-family:var(--display); font-weight:700; font-size:1.04rem; margin:0 0 6px}
-p{margin:0 0 10px}
-.lead{max-width:72ch}
-ul.list{margin:0 0 10px; padding-left:1.1em}
-ul.list li{margin:5px 0}
-ul.list li::marker{color:var(--accent)}
-
-.shots{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; margin:14px 0 18px}
-.shot{margin:0}
-.shot.wide{grid-column:1 / -1}
-.zoom{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in}
-.zoom img{display:block; width:100%; height:auto; background:#fff; box-shadow:0 0 0 1px var(--line)}
-.shot figcaption{margin-top:6px}
-
-.zones{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 28px}
-.zone{padding:10px 0; border-bottom:1px dashed var(--line)}
-.zone p{margin:0}
-
-.checks{list-style:none; margin:0; padding:0; display:grid; gap:0}
-.checks li{display:grid; grid-template-columns:28px 1fr; gap:10px; padding:12px 0; border-bottom:1px dashed var(--line)}
-.checks li:last-child{border-bottom:0}
-.checks .n{font-family:var(--mono); font-size:.72rem; color:var(--ink); padding-top:3px}
-.checks p{margin:0}
-
-.features{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px}
-.feature{border:1px solid var(--line); background:var(--paper); padding:14px}
-.feature p{margin:0}
-.feature .zoom{margin-top:12px}
-.feature .zoom img{max-height:360px; width:auto; max-width:100%; margin:0 auto}
-
-.steps{margin:0; padding:0; list-style:none; counter-reset:step; display:grid; gap:0}
-.steps li{counter-increment:step; display:grid; grid-template-columns:60px 1fr; gap:10px; padding:12px 0; border-bottom:1px dashed var(--line)}
-.steps li:last-child{border-bottom:0}
-.steps li::before{content:"OP " counter(step) "0"; font-family:var(--mono); font-size:.72rem; color:var(--muted); padding-top:3px}
-.steps p{margin:0}
-.install{display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:start}
-
-details.faq{border-bottom:1px dashed var(--line)}
-details.faq:last-child{border-bottom:0}
-details.faq > summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:12px; padding:14px 0; font-family:var(--display); font-weight:700}
-details.faq > summary:hover{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
-summary::-webkit-details-marker{display:none}
-.chev{font-family:var(--mono); color:var(--muted); transition:transform .2s}
-details[open] > summary .chev{transform:rotate(90deg)}
-.faq-body{padding:0 0 14px; max-width:72ch}
-.faq-body p:last-child{margin:0}
-
-.contact{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border:1px solid var(--line)}
-.contact > div{padding:14px 16px; border-right:1px solid var(--line); min-width:0}
-.contact > div:last-child{border-right:0}
-.contact .cell-val a{font-family:var(--mono); font-size:.85rem}
-
-/* Previous / next project (same as the other project pages) */
-.pager{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.pager a{display:block; background:var(--sheet); border:1px solid var(--line); padding:14px 16px; text-decoration:none; min-width:0}
-.pager a:hover{border-color:var(--ink)}
-.pager a:hover strong{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px}
-.pager .next{text-align:right}
-.pager strong{display:block; font-family:var(--display); font-size:1.02rem; line-height:1.3; margin-top:4px}
-
-footer{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted)}
-
-dialog{border:1px solid var(--line); padding:0; max-width:min(94vw, 1400px); background:var(--sheet); color:var(--ink)}
-dialog::backdrop{background:rgba(8,15,26,.7)}
-/* While the image viewer is open, the page behind it does not scroll. */
-html.viewer-open{overflow:hidden; padding-right:var(--sbw,0px)}
-dialog{overscroll-behavior:contain}
-dialog img{display:block; max-height:84vh; max-width:100%; width:auto; margin:auto}
-dialog form{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line)}
-/* Viewer: previous/next over the enlarged image (same look as the CV gallery arrows) */
-.v-stage{position:relative; touch-action:pan-y}
-.v-nav{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:50%; display:grid; place-items:center; cursor:pointer; padding:0}
-.v-nav:hover{border-color:var(--ink)}
-.v-nav.prev{left:10px} .v-nav.next{right:10px}
-.v-nav[hidden]{display:none}
-.v-count{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; margin-left:auto}
-.btn{font:500 .8rem var(--mono); letter-spacing:.03em; border:1px solid var(--line); background:var(--chip); color:var(--ink); padding:6px 10px; cursor:pointer; border-radius:3px}
-.btn:hover{border-color:var(--ink)}
-
-@media (max-width:760px){
-  .cajetin{grid-template-columns:1fr 1fr}
-  .cajetin > div:nth-child(4n+1){border-right:1px solid var(--line)}
-  .cajetin > div:nth-child(odd):not(.cell-name){border-right:0}
-  .cajetin > .cell-name{grid-template-columns:64px 1fr; column-gap:14px}
-  .app-icon{width:64px; height:64px; border-radius:10px}
-  .cell-name .thesis, .cta{grid-column:1 / -1}
-  .cell-name .thesis{margin-top:14px}
-  .shots, .zones, .features, .install{grid-template-columns:1fr}
-  .contact{grid-template-columns:1fr}
-  .contact > div{border-right:0; border-bottom:1px solid var(--line)}
-  .contact > div:last-child{border-bottom:0}
-  .notice{flex-direction:column; gap:4px}
-  .pager{grid-template-columns:1fr; gap:10px}
-}
-@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
-
-/* Hero drawing: animated on-time rings, stock bars and the module truck, in the page's own colours (from the README banner) */
-.hero-art{display:block; grid-column:3; grid-row:1 / span 3; align-self:center; width:100%; height:auto; overflow:hidden}
-.cajetin > .cell-name:has(.hero-art){grid-template-columns:96px minmax(0,1fr) 240px}
-.hero-art .trk{fill:none; stroke:var(--line); stroke-width:8}
-.hero-art .arc{fill:none; stroke-width:8; stroke-linecap:round; animation:ha-fill 1.6s cubic-bezier(.25,.8,.3,1) .9s both}
-.hero-art .arc.a{stroke:var(--accent)} .hero-art .arc.b{stroke:var(--ink)}
-.hero-art .pct{font:700 15px var(--display); fill:var(--ink); text-anchor:middle}
-.hero-art .cap{font:500 9px var(--mono); letter-spacing:.1em; fill:var(--muted); text-anchor:middle; text-transform:uppercase}
-.hero-art .bar{fill:var(--ink); transform-box:fill-box; transform-origin:bottom; animation:ha-grow 1.1s cubic-bezier(.3,1.3,.5,1) both}
-.hero-art .bar.a{fill:var(--accent)}
-.hero-art .base, .hero-art .road{stroke:var(--line); stroke-width:1.5}
-.hero-art .dash{stroke:var(--muted); stroke-width:2; stroke-dasharray:12 12; animation:ha-road 1.1s linear infinite}
-.hero-art .truck{animation:ha-drive 9s linear infinite}
-.hero-art .truck .box, .hero-art .truck .cab{fill:var(--sheet); stroke:var(--ink); stroke-width:1.6; stroke-linejoin:round}
-.hero-art .truck .win{fill:var(--line)}
-.hero-art .truck .whl{fill:var(--ink)} .hero-art .truck .hub{fill:var(--sheet)}
-.hero-art .truck .c1{fill:var(--ink)} .hero-art .truck .c2{fill:var(--accent)}
-@keyframes ha-fill{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-@keyframes ha-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes ha-road{to{stroke-dashoffset:-24}}
-@keyframes ha-drive{from{transform:translateX(-70px)}to{transform:translateX(250px)}}
-@media (max-width:900px){ .hero-art{display:none} .cajetin > .cell-name:has(.hero-art){grid-template-columns:96px minmax(0,1fr)} }
-@media (max-width:760px){ .cajetin > .cell-name:has(.hero-art){grid-template-columns:64px 1fr} }
-@media (prefers-reduced-motion:reduce){ .hero-art .arc, .hero-art .bar, .hero-art .dash, .hero-art .truck{animation:none} .hero-art .truck{transform:translateX(88px)} }
-</style>
-<link rel="stylesheet" href="../assets/fx.css">
+<link rel="stylesheet" href="../assets/project.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="dash.css">
 </head>
-<body>
+<body class="case">
 
-<main class="sheet">
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#logistics">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
-  <nav class="topbar" aria-label="Navegación">
-    <a class="mono" href="../#logistics"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </nav>
-
-  <!-- COMING-SOON: borra este bloque cuando el módulo esté publicado en la Odoo App Store. -->
-  <aside class="notice" role="note">
-    <span class="label"><span lang="es">Próximamente</span><span lang="en">Coming soon</span></span>
-    <p lang="es">El módulo todavía no está publicado. Estará disponible en la Odoo App Store muy pronto.</p>
-    <p lang="en">This module isn't published yet. It will be available on the Odoo App Store very soon.</p>
-  </aside>
-  <!-- /COMING-SOON -->
-
-  <header class="cajetin">
-    <div class="cell-name">
-      <img class="app-icon" src="../img/logistics-dashboard/icon.png" alt="" width="96" height="96">
-      <div>
-        <span class="label">PL-01 · <span lang="es">Módulo para Odoo 18</span><span lang="en">Odoo 18 module</span></span>
-        <h1>Logistics Control Dashboard</h1>
-      </div>
-      <p class="thesis" lang="es">Recepciones, entregas, stock, puntualidad y próximas llegadas en una sola pantalla. <em>Cada cifra abre exactamente los registros que la forman.</em></p>
-      <p class="thesis" lang="en">Receipts, deliveries, stock, on-time rate and upcoming arrivals on a single screen. <em>Every figure opens exactly the records behind it.</em></p>
-      <div class="cta">
-        <!-- TODO-APPSTORE-URL: cuando esté publicado, pon la URL de la App Store en href, quita aria-disabled y cambia el texto a "Ver en la Odoo App Store" / "View on the Odoo App Store". -->
-        <a class="btn-main" id="appstore-link" href="#" aria-disabled="true"><span lang="es">Próximamente en la Odoo App Store</span><span lang="en">Coming soon to the Odoo App Store</span></a>
-        <a class="mono" href="#soporte"><span lang="es">Soporte y contacto ↓</span><span lang="en">Support and contact ↓</span></a>
-      </div>
-      <svg class="hero-art" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
-        <text class="cap" x="40" y="12" lang="es">A tiempo</text><text class="cap" x="40" y="12" lang="en">On time</text>
-        <text class="cap" x="116" y="12" lang="es">A tiempo</text><text class="cap" x="116" y="12" lang="en">On time</text>
-        <text class="cap" x="200" y="12">Stock</text>
-        <circle class="trk" cx="40" cy="62" r="30"/>
-        <circle class="arc a" cx="40" cy="62" r="30" pathLength="100" stroke-dasharray="80 100" transform="rotate(-90 40 62)" style="--len:80"/>
-        <circle class="trk" cx="116" cy="62" r="30"/>
-        <circle class="arc b" cx="116" cy="62" r="30" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 116 62)" style="--len:75;animation-delay:1.15s"/>
-        <text class="pct" x="40" y="67">80 %</text><text class="pct" x="116" y="67">75 %</text>
-        <text class="cap" x="40" y="112" lang="es">Entregas</text><text class="cap" x="40" y="112" lang="en">Deliveries</text>
-        <text class="cap" x="116" y="112" lang="es">Recepciones</text><text class="cap" x="116" y="112" lang="en">Receipts</text>
-        <line class="base" x1="170" y1="92" x2="232" y2="92"/>
-        <rect class="bar" x="176" y="58" width="12" height="34" rx="2" style="animation-delay:1.2s"/>
-        <rect class="bar" x="194" y="34" width="12" height="58" rx="2" style="animation-delay:1.35s"/>
-        <rect class="bar a" x="212" y="46" width="12" height="46" rx="2" style="animation-delay:1.5s"/>
-        <text class="cap" x="200" y="112" lang="es">Por almacén</text><text class="cap" x="200" y="112" lang="en">Per warehouse</text>
-        <line class="road" x1="0" y1="178" x2="240" y2="178"/>
-        <line class="dash" x1="0" y1="190" x2="240" y2="190"/>
-        <g class="truck"><g transform="translate(0 132)">
-          <rect class="box" x="2" y="4" width="40" height="30" rx="3"/>
-          <rect class="c1" x="9" y="20" width="5" height="9" rx="1"/><rect class="c1" x="18" y="14" width="5" height="15" rx="1"/><rect class="c2" x="27" y="9" width="5" height="20" rx="1"/>
-          <path class="cab" d="M44 13h11a3 3 0 0 1 2.6 1.5l5 7.8a3 3 0 0 1 .4 1.6V34H44Z"/>
-          <path class="win" d="M47.5 16.5h6.5l4 6.3h-10.5Z"/>
-          <circle class="whl" cx="14" cy="38" r="6"/><circle class="hub" cx="14" cy="38" r="2.2"/>
-          <circle class="whl" cx="52" cy="38" r="6"/><circle class="hub" cx="52" cy="38" r="2.2"/>
-        </g></g>
-      </svg>
-    </div>
-    <div>
-      <span class="label"><span lang="es">Versión</span><span lang="en">Version</span></span>
-      <div class="cell-val">Odoo 18.0</div>
-    </div>
-    <div>
-      <span class="label"><span lang="es">Ediciones</span><span lang="en">Editions</span></span>
-      <div class="cell-val">Community · Enterprise</div>
-    </div>
-    <div>
-      <span class="label"><span lang="es">Nombre técnico</span><span lang="en">Technical name</span></span>
-      <div class="cell-val"><code>logistics_dashboard</code></div>
-    </div>
-    <div>
-      <span class="label"><span lang="es">Idiomas</span><span lang="en">Languages</span></span>
-      <div class="cell-val"><span lang="es">Español · Inglés</span><span lang="en">English · Spanish</span></div>
-    </div>
-  </header>
-
-  <figure class="demo">
-    <!-- Plays muted on a loop while it is on screen. With "reduce motion" it stays on the poster until the visitor presses play. -->
-    <video id="demo-video" src="../img/logistics-dashboard/demo.mp4" poster="../img/logistics-dashboard/demo-poster.webp" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación del módulo: dashboard, desglose de cifras, puntualidad, stock, exportación a Excel y versión móvil" data-label-en="Module presentation video: dashboard, drill-down, on-time rate, stock, Excel export and mobile view"></video>
-    <figcaption class="caption"><span lang="es">Vídeo de presentación: el dashboard, el desglose de cada cifra, la puntualidad, el stock por unidad de medida, la exportación a Excel y la versión para móvil.</span><span lang="en">Presentation video: the dashboard, the drill-down behind each figure, on-time rate, stock by unit of measure, Excel export and the mobile view.</span></figcaption>
-  </figure>
-
-  <section class="panel" aria-labelledby="pruebalo">
-    <div class="panel-head"><h2 id="pruebalo"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2><span class="label"><span lang="es">Versión reducida · datos de ejemplo</span><span lang="en">Mini version · example data</span></span></div>
-    <p class="lead" lang="es">Cambia el periodo o el almacén y pulsa cualquier cifra: se abre la lista exacta de albaranes que la forman, como en Odoo.</p>
-    <p class="lead" lang="en">Change the period or the warehouse and click any figure: the exact list of transfers behind it opens, just as in Odoo.</p>
-    <div class="md" id="md">
+<main>
+<header class="hero2 dash"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">Toca <em>cualquier número</em></span><span lang="en">Tap <em>any number</em></span></h1>
+    <p class="sub" lang="es">Es mi módulo de logística para Odoo 18. Detrás de cada cifra están los albaranes que la forman, uno a uno.</p><p class="sub" lang="en">This is my logistics module for Odoo 18. Behind every figure are the transfers that make it up, one by one.</p>
+    <ul class="facts"><li><span lang="es">Próximamente en la Odoo App Store</span><span lang="en">Coming soon to the Odoo App Store</span></li></ul>
+  </div>
+  <div class="mdw"><div class="md" id="md">
       <div class="md-bar">
         <strong><span lang="es">Dashboard logístico</span><span lang="en">Logistics dashboard</span></strong>
         <div class="md-filters">
@@ -410,350 +80,88 @@ dialog form{display:flex; justify-content:space-between; align-items:center; gap
         <div class="md-table-wrap"><table><thead><tr><th><span lang="es">Referencia</span><span lang="en">Reference</span></th><th><span lang="es">Contacto</span><span lang="en">Contact</span></th><th><span lang="es">Fecha prevista</span><span lang="en">Scheduled</span></th><th><span lang="es">Fecha límite</span><span lang="en">Deadline</span></th><th><span lang="es">Estado</span><span lang="en">Status</span></th></tr></thead><tbody id="md-rows"></tbody></table></div>
       </div>
     </div>
-  </section>
+  <p class="note" lang="es">Versión reducida con datos de ejemplo.</p><p class="note" lang="en">A mini version with example data.</p></div>
+</div></header>
 
-  <section class="panel" aria-labelledby="que-muestra">
-    <div class="panel-head"><h2 id="que-muestra"><span lang="es">Qué muestra</span><span lang="en">What it shows</span></h2><span class="label"><span lang="es">Una pantalla, todo el almacén</span><span lang="en">One screen, the whole warehouse</span></span></div>
-    <p class="lead" lang="es">Lo que tu equipo de logística consulta cada mañana, reunido en un único dashboard. Y sin tener que fiarse de un número: al pulsar cualquier cifra se abre la lista de albaranes, movimientos o productos que la forman.</p>
-    <p class="lead" lang="en">Everything your logistics team checks every morning, gathered in a single dashboard. And no need to take a number on trust: click any figure and Odoo opens the list of transfers, moves or products behind it.</p>
+<section class="band" aria-labelledby="cuentas" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="cuentas"><span lang="es">¿Cuadrarían <em>tus cuentas?</em></span><span lang="en">Would <em>your figures</em> add up?</span></h2>
+  <p class="sub" lang="es">Cuatro casos de almacén en los que muchos informes fallan. ¿Qué número pondrías?</p><p class="sub" lang="en">Four warehouse cases where many reports go wrong. Which number would you show?</p>
+  <div id="sums" class="sums"></div>
+</div></section>
 
-    <div class="shots">
-      <figure class="shot wide">
-        <button class="zoom" type="button"><picture><source srcset="../img/logistics-dashboard/dashboard.webp" type="image/webp"><img src="../img/logistics-dashboard/dashboard.png" width="1440" height="1030" alt="Dashboard completo con las tarjetas de recepciones, entregas, stock, puntualidad y próximas llegadas" data-alt-en="Full dashboard with the receipts, deliveries, stock, on-time and upcoming arrivals cards" loading="lazy"></picture></button>
-        <figcaption class="caption"><span lang="es">El dashboard completo.</span><span lang="en">The full dashboard.</span></figcaption>
-      </figure>
-      <figure class="shot wide">
-        <button class="zoom" type="button"><picture><source srcset="../img/logistics-dashboard/drill_down.webp" type="image/webp"><img src="../img/logistics-dashboard/drill_down.png" width="1440" height="400" alt="Lista de albaranes que se abre al pulsar una cifra del dashboard" data-alt-en="List of transfers that opens when a dashboard figure is clicked" loading="lazy"></picture></button>
-        <figcaption class="caption"><span lang="es">Al pulsar una cifra se abre exactamente la lista de registros que la forman.</span><span lang="en">Clicking a figure opens exactly the list of records behind it.</span></figcaption>
-      </figure>
-    </div>
+<section class="story" aria-label="El módulo en Odoo" data-label-en="The module in Odoo"><div class="pin"><div class="wrap">
+  <div class="layers">
+    <img class="fit"  src="../img/logistics-dashboard/dashboard.webp" alt="Dashboard completo en Odoo" data-alt-en="Full dashboard in Odoo">
+    <svg data-step="1" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#F5F6F8"/><text lang="es" x="250" y="180" class="g" text-anchor="start" font-size="44">con retraso</text><text lang="en" x="250" y="180" class="g" text-anchor="start" font-size="44">late</text><text x="80" y="205" class="r" text-anchor="start" font-size="190">6</text><rect x="80" y="260" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="303" class="mk2" text-anchor="start" font-size="32">WH/IN/00011</text><text x="520" y="303" class="g" text-anchor="start" font-size="34">Ready Mat</text><rect x="80" y="338" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="381" class="mk2" text-anchor="start" font-size="32">WH/IN/00002</text><text x="520" y="381" class="g" text-anchor="start" font-size="34">Wood Corner</text><rect x="80" y="416" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="459" class="mk2" text-anchor="start" font-size="32">WH/IN/00012</text><text x="520" y="459" class="g" text-anchor="start" font-size="34">Azure Interior</text><rect x="80" y="494" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="537" class="mk2" text-anchor="start" font-size="32">WH/IN/00004</text><text x="520" y="537" class="g" text-anchor="start" font-size="34">Wood Corner</text><rect x="80" y="572" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="615" class="mk2" text-anchor="start" font-size="32">WH/IN/00003</text><text x="520" y="615" class="g" text-anchor="start" font-size="34">Wood Corner</text><rect x="80" y="650" width="864" height="64" rx="12" fill="#fff"/><text x="110" y="693" class="mk2" text-anchor="start" font-size="32">WH/IN/00006</text><text x="520" y="693" class="g" text-anchor="start" font-size="34">Ready Mat</text></svg>
+    <img class="fit" data-step="2" src="../img/logistics-dashboard/folded_cards.webp" alt="Dashboard con dos tarjetas plegadas" data-alt-en="Dashboard with two folded cards">
+    <img class="fit" data-step="3" src="../img/logistics-dashboard/phone.webp" alt="El dashboard en el móvil" data-alt-en="The dashboard on a phone">
+    <span class="scan2" aria-hidden="true"></span>
+  </div>
+  <div><div class="steps2">
+    <article><h2 class="big"><span lang="es">Todo <em>en una pantalla</em></span><span lang="en">Everything <em>on one screen</em></span></h2><p class="sub" lang="es">Lo que un equipo de logística mira cada mañana: qué llega, qué sale, qué va tarde y qué hay.</p><p class="sub" lang="en">What a logistics team checks every morning: what’s coming in, going out, running late and in stock.</p></article>
+    <article><h2 class="big"><span lang="es">Cada cifra, <em>su lista</em></span><span lang="en">Every figure, <em>its list</em></span></h2><p class="sub" lang="es">Pone «6 con retraso» y al tocarlo salen esos seis. No hay que fiarse.</p><p class="sub" lang="en">It says “6 late” and tapping it shows those six. No need to take it on trust.</p></article>
+    <article><h2 class="big"><span lang="es">Pliega <em>lo que no uses</em></span><span lang="en">Fold <em>what you don’t use</em></span></h2><p class="sub" lang="es">Cada persona encuentra sus tarjetas y sus filtros como los dejó.</p><p class="sub" lang="en">Everyone finds their cards and filters the way they left them.</p></article>
+    <article><h2 class="big"><span lang="es">También <em>desde el almacén</em></span><span lang="en">Also <em>from the warehouse floor</em></span></h2><p class="sub" lang="es">En el móvil las tarjetas se ponen en una columna.</p><p class="sub" lang="en">On a phone, the cards stack in a single column.</p></article>
+  </div><div class="ticks" aria-hidden="true"></div></div>
+</div></div></section>
 
-    <div class="zones">
-      <div class="zone"><h3><span lang="es">Tarjetas superiores</span><span lang="en">Top cards</span></h3><p lang="es">Recepciones y entregas pendientes y retrasadas, llegadas de esta semana e incidencias.</p><p lang="en">Pending and late receipts and deliveries, arrivals this week and issues.</p></div>
-      <div class="zone"><h3><span lang="es">Operaciones</span><span lang="en">Operations</span></h3><p lang="es">Lo que hay que hacer hoy y lo realizado en el periodo elegido.</p><p lang="en">What's due today and what was done in the selected period.</p></div>
-      <div class="zone"><h3><span lang="es">Puntualidad</span><span lang="en">On-time rate</span></h3><p lang="es">Porcentaje de entregas y recepciones a tiempo.</p><p lang="en">Percentage of deliveries and receipts on time.</p></div>
-      <div class="zone"><h3><span lang="es">Movimientos recientes</span><span lang="en">Recent moves</span></h3><p lang="es">Las últimas entradas y salidas de stock.</p><p lang="en">The latest stock moves in and out.</p></div>
-      <div class="zone"><h3><span lang="es">Stock</span><span lang="en">Stock</span></h3><p lang="es">Stock y reservado por unidad de medida y por almacén, y productos bajo mínimo.</p><p lang="en">On-hand and reserved stock by unit of measure and by warehouse, and products below minimum.</p></div>
-      <div class="zone"><h3><span lang="es">Próximas llegadas</span><span lang="en">Upcoming arrivals</span></h3><p lang="es">Qué llega y cuándo, con su pedido de compra e Incoterm.</p><p lang="en">What's arriving and when, with its purchase order and Incoterm.</p></div>
-      <div class="zone"><h3><span lang="es">Resumen</span><span lang="en">Summary</span></h3><p lang="es">Ventas por entregar, compras por recibir, devoluciones y tiempos medios.</p><p lang="en">Sales to deliver, purchases to receive, returns and average lead times.</p></div>
-      <div class="zone"><h3><span lang="es">Filtros</span><span lang="en">Filters</span></h3><p lang="es">Por almacén y por periodo: hoy, esta semana, este mes, el mes pasado, los últimos 90 días o este año. Cada usuario encuentra sus filtros como los dejó.</p><p lang="en">By warehouse and by period: today, this week, this month, last month, the last 90 days or this year. Each user finds their filters as they left them.</p></div>
-    </div>
-  </section>
+<section class="band" aria-labelledby="video" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="video"><span lang="es">El módulo, <em>en 36 segundos</em></span><span lang="en">The module, <em>in 36 seconds</em></span></h2>
+  <p class="sub" lang="es">Grabado en Odoo, con datos de demostración.</p><p class="sub" lang="en">Recorded in Odoo, with demo data.</p>
+  <video class="wide" data-auto muted loop playsinline preload="none" width="1920" height="1080" poster="../img/logistics-dashboard/demo-poster.webp" src="../img/logistics-dashboard/demo.mp4" aria-label="Vídeo del módulo en Odoo" data-label-en="Video of the module in Odoo"></video>
+</div></section>
 
-  <section class="panel" aria-labelledby="fiables">
-    <div class="panel-head"><h2 id="fiables"><span lang="es">Por qué las cifras son fiables</span><span lang="en">Why you can trust the figures</span></h2><span class="label"><span lang="es">Cuadra con Odoo</span><span lang="en">It adds up in Odoo</span></span></div>
-    <p class="lead" lang="es">Un dashboard solo sirve si sus números coinciden con la realidad del almacén. Estos son los casos en los que muchos informes fallan y este no:</p>
-    <p class="lead" lang="en">A dashboard is only useful if its numbers match what's really happening in the warehouse. These are the cases where many reports get it wrong, and this one doesn't:</p>
-    <ul class="checks">
-      <li><span class="n">01</span><p lang="es"><b>Cada envío cuenta una vez.</b> Si entregas en dos o tres pasos (preparación, empaquetado, salida), cuenta como una sola entrega. Las operaciones se clasifican por ubicaciones de origen y destino, no por el tipo de operación.</p><p lang="en"><b>Each shipment counts once.</b> If you deliver in two or three steps (pick, pack, ship), it counts as a single delivery. Operations are classified by source and destination locations, not by operation type.</p></li>
-      <li><span class="n">02</span><p lang="es"><b>Envíos directos, devoluciones y consigna, cada uno en su sitio.</b> Los envíos directos cuentan como entregas, las devoluciones van aparte y los traslados a un almacén de consigna no se cuentan dos veces.</p><p lang="en"><b>Dropship, returns and consignment, each in its place.</b> Dropship orders count as deliveries, returns are shown separately and transfers to a consignment warehouse aren't counted twice.</p></li>
-      <li><span class="n">03</span><p lang="es"><b>No mezcla unidades de medida.</b> Kilos, litros y unidades se muestran por separado, en lugar de sumarse en una cifra sin sentido.</p><p lang="en"><b>Units of measure are never mixed.</b> Kilograms, litres and units are shown separately instead of being added up into a meaningless total.</p></li>
-      <li><span class="n">04</span><p lang="es"><b>Respeta a cada usuario.</b> Usa su zona horaria e idioma, la multicompañía y sus permisos: cada persona ve solo lo que puede ver en Odoo.</p><p lang="en"><b>It respects each user.</b> It uses their time zone and language, multi-company and their access rights: each person only sees what they can see in Odoo.</p></li>
-      <li><span class="n">05</span><p lang="es"><b>Rápido con mucho volumen.</b> En las pruebas, cada carga tarda menos de 1 segundo con 100.000 albaranes.</p><p lang="en"><b>Fast with large volumes.</b> In testing, each load takes under 1 second with 100,000 transfers.</p></li>
-    </ul>
-  </section>
-
-  <section class="panel" aria-labelledby="funciones">
-    <div class="panel-head"><h2 id="funciones"><span lang="es">Funciones</span><span lang="en">Features</span></h2></div>
-    <div class="features">
-      <div class="feature">
-        <h3><span lang="es">Tarjetas plegables</span><span lang="en">Foldable cards</span></h3>
-        <p lang="es">Pliega las tarjetas que no necesitas y se quedarán plegadas para ese usuario.</p>
-        <p lang="en">Fold the cards you don't need and they stay folded for that user.</p>
-        <button class="zoom" type="button"><picture><source srcset="../img/logistics-dashboard/folded_cards.webp" type="image/webp"><img src="../img/logistics-dashboard/folded_cards.png" width="1440" height="975" alt="Dashboard con varias tarjetas plegadas" data-alt-en="Dashboard with several cards folded" loading="lazy"></picture></button>
-      </div>
-      <div class="feature">
-        <h3><span lang="es">También en el móvil</span><span lang="en">On your phone too</span></h3>
-        <p lang="es">Las tarjetas se colocan en cuatro, dos o una columna según la pantalla, para consultarlo también desde el móvil o la tablet.</p>
-        <p lang="en">Cards are laid out in four, two or one column depending on the screen, so you can also check it from a phone or tablet.</p>
-        <button class="zoom" type="button"><picture><source srcset="../img/logistics-dashboard/phone.webp" type="image/webp"><img src="../img/logistics-dashboard/phone.png" width="585" height="996" alt="El dashboard visto en un teléfono móvil" data-alt-en="The dashboard on a mobile phone" loading="lazy"></picture></button>
-      </div>
-      <div class="feature">
-        <h3><span lang="es">Exportación a Excel</span><span lang="en">Excel export</span></h3>
-        <p lang="es">Descarga en Excel el resumen, el stock, las incidencias, las llegadas y los movimientos.</p>
-        <p lang="en">Download the summary, stock, issues, arrivals and moves to Excel.</p>
-        <ul class="list" style="margin-top:12px">
-          <li lang="es">Refresco automático: las cifras se actualizan solas.</li>
-          <li lang="en">Auto-refresh: the figures update on their own.</li>
-          <li lang="es">Filtros de periodo y almacén que se recuerdan por usuario.</li>
-          <li lang="en">Period and warehouse filters remembered per user.</li>
-          <li lang="es">En español e inglés.</li>
-          <li lang="en">In English and Spanish.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="instalacion">
-    <div class="panel-head"><h2 id="instalacion"><span lang="es">Instalación y configuración</span><span lang="en">Installation and setup</span></h2><span class="label"><span lang="es">Unos minutos</span><span lang="en">A few minutes</span></span></div>
-    <div class="install">
-      <ol class="steps">
-        <li><p lang="es"><b>Requisitos:</b> Odoo 18 con Inventario, Ventas y Compras. Si falta alguno, se instala automáticamente con el módulo.</p><p lang="en"><b>Requirements:</b> Odoo 18 with Inventory, Sales and Purchase. If any is missing, it's installed automatically with the module.</p></li>
-        <li><p lang="es"><b>Instala el módulo</b> desde Aplicaciones, como cualquier otra app de Odoo.</p><p lang="en"><b>Install the module</b> from Apps, like any other Odoo app.</p></li>
-        <li><p lang="es"><b>Ajusta la configuración</b> en <i>Inventario › Configuración › Ajustes</i>: los días de retraso a partir de los cuales un albarán cuenta como incidencia (3 por defecto), cada cuántos minutos se refresca y si quieres ver las compras internacionales en curso (las de proveedores de fuera de tu país).</p><p lang="en"><b>Adjust the settings</b> in <i>Inventory › Configuration › Settings</i>: how many days late a transfer must be to count as an issue (3 by default), how often it refreshes and whether to show international purchases in progress (from vendors outside your country).</p></li>
-        <li><p lang="es"><b>Revisa la zona horaria</b> del contacto de tu compañía: la puntualidad se calcula con ella.</p><p lang="en"><b>Check the time zone</b> of your company's contact: on-time figures are calculated with it.</p></li>
-        <li><p lang="es"><b>Abre <i>Inventario › Dashboard</i></b> y elige periodo y almacén. Se quedarán guardados para la próxima vez. Incluye datos de demostración para probarlo.</p><p lang="en"><b>Open <i>Inventory › Dashboard</i></b> and choose a period and warehouse. They'll be saved for next time. Demo data is included so you can try it out.</p></li>
-      </ol>
-      <figure class="shot">
-        <button class="zoom" type="button"><picture><source srcset="../img/logistics-dashboard/settings.webp" type="image/webp"><img src="../img/logistics-dashboard/settings.png" width="1012" height="369" alt="Ajustes del módulo en Inventario: días para incidencia, refresco automático y compras internacionales" data-alt-en="Module settings in Inventory: days before an issue, auto-refresh and international purchases" loading="lazy"></picture></button>
-        <figcaption class="caption"><span lang="es">Ajustes del módulo en Inventario.</span><span lang="en">Module settings in Inventory.</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="faq">
-    <div class="panel-head"><h2 id="faq"><span lang="es">Preguntas frecuentes</span><span lang="en">FAQ</span></h2></div>
-    <details class="faq">
-      <summary><span><span lang="es">¿Para qué versiones de Odoo está disponible?</span><span lang="en">Which Odoo versions are supported?</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<section class="band" aria-labelledby="ficha"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Decidí qué debía contar cada cifra y qué no, y lo convertí en un módulo que funciona en Community y en Enterprise. Lo desarrollé con ayuda de IA, revisando y probando el resultado. Trabajo con Odoo a diario, como consultora.</p><p class="sub" lang="en">I decided what each figure should and shouldn’t count, and turned it into a module that works on Community and Enterprise. I built it with AI assistance, reviewing and testing the result. I work with Odoo every day, as a consultant.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Rápido con volumen:</b> en las pruebas, cada carga tarda menos de 1 segundo con 100.000 albaranes.</p><p class="sub" style="margin-top:16px" lang="en"><b>Fast at volume:</b> in testing, each load takes under 1 second with 100,000 transfers.</p>
+    <a class="cta" id="soporte" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener"><span lang="es">Escríbeme si tienes dudas</span><span lang="en">Write to me with questions</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Versión</span><span lang="en">Version</span></dt><dd>Odoo 18.0</dd></div><div><dt><span lang="es">Ediciones</span><span lang="en">Editions</span></dt><dd>Community · Enterprise</dd></div><div><dt><span lang="es">Nombre técnico</span><span lang="en">Technical name</span></dt><dd>logistics_dashboard</dd></div><div><dt><span lang="es">Necesita</span><span lang="en">Requires</span></dt><dd><span lang="es">Inventario, Ventas y Compras</span><span lang="en">Inventory, Sales and Purchase</span></dd></div><div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div><div><dt><span lang="es">Exporta a</span><span lang="en">Exports to</span></dt><dd>Excel</dd></div><div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Sin publicar todavía</span><span lang="en">Not published yet</span></dd></div></dl>
+</div>
+<div class="wrap qa"><h2><span lang="es">Preguntas y puesta en marcha</span><span lang="en">Questions and setup</span></h2>
+<details><summary><span lang="es">¿Cómo se configura?</span><span lang="en">How is it set up?</span></summary><p class="sub" lang="es">Se instala desde Aplicaciones, como cualquier otra. Después, en Inventario › Configuración › Ajustes eliges a partir de cuántos días de retraso avisa (3 por defecto) y cada cuánto se refresca. Revisa la zona horaria del contacto de tu compañía: la puntualidad se calcula con ella.</p><p class="sub" lang="en">Install it from Apps, like any other. Then, in Inventory › Configuration › Settings you choose how many days late counts as an incident (3 by default) and how often it refreshes. Check the time zone on your company’s contact: the on-time rate uses it.</p></details>
+<details>
+      <summary><span><span lang="es">¿Para qué versiones de Odoo está disponible?</span><span lang="en">Which Odoo versions are supported?</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="faq-body">
         <p lang="es">Por ahora, para Odoo 18.0, tanto Community como Enterprise. La versión para Odoo 19.0 llegará más adelante. En la Odoo App Store cada versión de Odoo se compra por separado.</p>
         <p lang="en">For now, Odoo 18.0, both Community and Enterprise. An Odoo 19.0 version will follow later. On the Odoo App Store, each Odoo version is purchased separately.</p>
       </div>
-    </details>
-    <details class="faq">
-      <summary><span><span lang="es">¿Y si no uso Ventas o Compras?</span><span lang="en">What if I don't use Sales or Purchase?</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    </details><details>
+      <summary><span><span lang="es">¿Y si no uso Ventas o Compras?</span><span lang="en">What if I don't use Sales or Purchase?</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="faq-body">
         <p lang="es">El módulo necesita Inventario, Ventas y Compras, así que Odoo instala automáticamente los que falten. No hace falta que los uses: las recepciones, las entregas, el stock y la puntualidad funcionan igual, y las cifras que salen de pedidos (ventas por entregar, compras por recibir y tiempos medios desde el pedido) se quedarán vacías.</p>
         <p lang="es">Además, las cifras de ventas y compras solo se muestran a los usuarios que tienen acceso a esas aplicaciones.</p>
         <p lang="en">The module needs Inventory, Sales and Purchase, so Odoo installs any that are missing. You don't have to use them: receipts, deliveries, stock and on-time performance work the same, and the figures that come from orders (sales to deliver, purchases to receive and average times from the order) will simply be empty.</p>
         <p lang="en">Also, sales and purchase figures are only shown to users who have access to those apps.</p>
       </div>
-    </details>
-    <details class="faq">
-      <summary><span><span lang="es">¿Por qué la puntualidad usa la fecha límite?</span><span lang="en">Why is the on-time rate based on the deadline?</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    </details><details>
+      <summary><span><span lang="es">¿Por qué la puntualidad usa la fecha límite?</span><span lang="en">Why is the on-time rate based on the deadline?</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="faq-body">
         <p lang="es">Porque la fecha límite es la que se ha comprometido: en las entregas sale de la fecha de compromiso del pedido de venta y en las recepciones, de la fecha prevista del pedido de compra. La fecha programada del albarán, en cambio, se puede mover cada vez que se reprograma, y medir contra ella haría que un envío retrasado pareciera puntual.</p>
         <p lang="es">Si un albarán no tiene fecha límite, se usa su fecha programada. Para que la puntualidad sea lo más real posible, te recomiendo usar la fecha de compromiso en los pedidos de venta.</p>
         <p lang="en">Because the deadline is the date that was committed: for deliveries it comes from the commitment date of the sales order, and for receipts from the expected date of the purchase order. The transfer's scheduled date, on the other hand, can move every time it's rescheduled, and measuring against it would make a late shipment look on time.</p>
         <p lang="en">If a transfer has no deadline, its scheduled date is used. For the most accurate on-time figures, use commitment dates on your sales orders.</p>
       </div>
-    </details>
-  </section>
+    </details></div>
+<div class="wrap"><p class="note" lang="es">Odoo es una marca registrada de Odoo S.A.</p><p class="note" lang="en">Odoo is a registered trademark of Odoo S.A.</p></div></section>
 
-  <section class="panel" id="soporte" aria-labelledby="soporte-h">
-    <div class="panel-head"><h2 id="soporte-h"><span lang="es">Soporte y contacto</span><span lang="en">Support and contact</span></h2></div>
-    <p class="lead" lang="es">¿Tienes una duda antes de comprarlo, un problema con la instalación o una idea de mejora? Escríbeme y te respondo personalmente. Para ayudarte antes, indica tu versión de Odoo (Community o Enterprise) y, si puedes, adjunta una captura.</p>
-    <p class="lead" lang="en">Got a question before buying, a problem installing it or an idea for an improvement? Write to me and I'll get back to you personally. To help me help you faster, tell me your Odoo version (Community or Enterprise) and attach a screenshot if you can.</p>
-    <div class="contact">
-      <div>
-        <span class="label">LinkedIn</span>
-        <div class="cell-val"><a href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener">Victoria Carbonell ↗</a></div>
-      </div>
-      <div>
-        <span class="label">GitHub</span>
-        <div class="cell-val"><a href="https://github.com/victoriacarbonell" target="_blank" rel="noopener">victoriacarbonell ↗</a></div>
-      </div>
-    </div>
-  </section>
-
+<div class="end2"><div class="sheet">
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
-    <a class="prev" href="../#logistics"><span class="label"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
+    <a class="prev" href="../#logistics"><span class="label">← Portfolio</span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
     <a class="next" href="../mcp-connectors/"><span class="label">PL-02 →</span><strong><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></strong></a>
   </nav>
 
-  <footer class="mono"><span>Logistics Control Dashboard · <span lang="es">por</span><span lang="en">by</span> <a href="../">Victoria Carbonell Sánchez</a></span><span><span lang="es">Odoo es una marca registrada de Odoo S.A.</span><span lang="en">Odoo is a registered trademark of Odoo S.A.</span></span></footer>
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-01</span></footer>
+</div></div>
 </main>
 
-<dialog id="viewer">
-  <div class="v-stage">
-    <img id="viewer-img" alt="">
-    <button class="v-nav prev" id="viewer-prev" type="button" aria-label="Imagen anterior" data-label-en="Previous image"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button class="v-nav next" id="viewer-next" type="button" aria-label="Imagen siguiente" data-label-en="Next image"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-  <form method="dialog"><span class="caption" id="viewer-cap"></span><span class="v-count" id="viewer-count" aria-hidden="true"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
-</dialog>
-
-<script>
-(function(){
-  /* Language: same preference as the CV (localStorage "cv-lang", ?lang=, browser language). */
-  var META={
-    es:{title:'Logistics Control Dashboard · Módulo para Odoo 18', desc:'Dashboard logístico para Odoo 18 Community y Enterprise: recepciones, entregas, stock, puntualidad y próximas llegadas en una pantalla. Cada cifra abre los registros que la forman.'},
-    en:{title:'Logistics Control Dashboard · Odoo 18 module', desc:'Logistics dashboard for Odoo 18 Community and Enterprise: receipts, deliveries, stock, on-time rate and upcoming arrivals on one screen. Every figure opens the records behind it.'}
-  };
-  function setLang(l){
-    document.documentElement.lang=l;
-    document.title=META[l].title;
-    var d=document.querySelector('meta[name="description"]'); if(d) d.setAttribute('content',META[l].desc);
-    document.querySelectorAll('[data-alt-en]').forEach(function(e){
-      if(e.dataset.altEs===undefined) e.dataset.altEs=e.getAttribute('alt');
-      e.setAttribute('alt', l==='en'?e.dataset.altEn:e.dataset.altEs);
-    });
-    document.querySelectorAll('[data-label-en]').forEach(function(e){
-      if(e.dataset.labelEs===undefined) e.dataset.labelEs=e.getAttribute('aria-label');
-      e.setAttribute('aria-label', l==='en'?e.dataset.labelEn:e.dataset.labelEs);
-    });
-    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
-    try{localStorage.setItem('cv-lang',l);}catch(e){}
-  }
-  document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
-  var start='es', q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='es'){start=q;}
-  else{ var saved=null; try{saved=localStorage.getItem('cv-lang');}catch(e){}
-    if(saved==='en'||saved==='es'){start=saved;} else if(!/^es\b/i.test(navigator.language||'es')){start='en';} }
-  setLang(start);
-
-  /* Disabled App Store button while the module isn't published. */
-  var store=document.getElementById('appstore-link');
-  store.addEventListener('click',function(e){ if(store.getAttribute('aria-disabled')==='true') e.preventDefault(); });
-
-  /* Mini dashboard (Try it). Example transfers; "today" is 25 Nov 2026. Pending figures follow the warehouse filter;
-     done figures (on-time rate) follow the period too. Every figure is a filter over the same list. */
-  (function(){
-    var md=document.getElementById('md'); if(!md) return;
-    var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var TODAY='2026-11-25', WEEK=['2026-11-23','2026-11-29'], PERIOD={month:['2026-11-01','2026-11-30'], quarter:['2026-10-01','2026-12-31']};
-    var P=['Wood Corner','Gemini Furniture','The Jackson Group','Azure Interior','Deco Addict','Ready Mat','Lumber Inc'];
-    var R=[];
-    function add(ref,partner,type,wh,sched,deadline,done){ R.push({ref:ref,partner:partner,type:type,wh:wh,sched:sched,deadline:deadline,done:done||null}); }
-    // Pending receipts: 8 (6 late), 5 scheduled this week
-    add('WH/IN/00010','Wood Corner','in','WH','2026-11-18','2026-11-20');
-    add('WH/IN/00012','Ready Mat','in','WH','2026-11-19','2026-11-21');
-    add('WH/IN/00014','Azure Interior','in','WH','2026-11-23','2026-11-24');
-    add('WH/IN/00015','Deco Addict','in','WH','2026-11-24','2026-11-24');
-    add('WH/IN/00017','Wood Corner','in','WH','2026-11-26','2026-11-28');
-    add('HUB/IN/00003','Gemini Furniture','in','HUB','2026-11-17','2026-11-19');
-    add('HUB/IN/00004','Lumber Inc','in','HUB','2026-11-24','2026-11-24');
-    add('HUB/IN/00005','The Jackson Group','in','HUB','2026-11-28','2026-12-01');
-    // Pending deliveries: 15 (8 late): WH 10 (5 late), HUB 5 (3 late)
-    function seq(prefix,start,n,wh,type,lateN,mk){ for(var i=0;i<n;i++){ var late=i<lateN; var d1=late? '2026-11-'+String(12+i).padStart(2,'0') : '2026-11-'+String(25+(i%5)).padStart(2,'0');
-      var dl=late? '2026-11-'+String(14+i).padStart(2,'0') : '2026-11-'+String(27+(i%4)).padStart(2,'0'); add(prefix+String(start+i).padStart(5,'0'),P[(start+i)%P.length],type,wh,d1,dl, mk?mk(i):null); } }
-    seq('WH/OUT/',31,10,'WH','out',5); seq('HUB/OUT/',12,5,'HUB','out',3);
-    // Done in the period: day of completion vs deadline decides on-time
-    function done(prefix,start,n,wh,type,onTime,month){ for(var i=0;i<n;i++){ var day=String(3+i*2).padStart(2,'0'), mm=month; var dl=mm+'-'+day, dn=i<onTime? dl : mm+'-'+String(4+i*2).padStart(2,'0');
-      add(prefix+String(start+i).padStart(5,'0'),P[(start+i+3)%P.length],type,wh,dl,dl,dn); } }
-    done('WH/OUT/',11,7,'WH','out',6,'2026-11'); done('HUB/OUT/',2,3,'HUB','out',2,'2026-11');
-    done('WH/IN/',6,3,'WH','in',2,'2026-11');    done('HUB/IN/',1,1,'HUB','in',1,'2026-11');
-    done('WH/OUT/',1,9,'WH','out',7,'2026-10');  done('HUB/OUT/',101,5,'HUB','out',4,'2026-10');
-    done('WH/IN/',1,5,'WH','in',4,'2026-10');    done('HUB/IN/',101,3,'HUB','in',2,'2026-10');
-    var STOCK={WH:4000, HUB:1653};
-    var state={period:'month', wh:'all'}, open=null;
-    var en=function(){ return document.documentElement.lang==='en'; };
-    function inWh(r){ return state.wh==='all' || r.wh===state.wh; }
-    function inPeriod(r){ var p=PERIOD[state.period]; return r.done && r.done>=p[0] && r.done<=p[1]; }
-    var Q={
-      rec_pending:function(r){ return r.type==='in' && !r.done; },
-      rec_late:function(r){ return r.type==='in' && !r.done && r.deadline<TODAY; },
-      del_pending:function(r){ return r.type==='out' && !r.done; },
-      del_late:function(r){ return r.type==='out' && !r.done && r.deadline<TODAY; },
-      arrivals:function(r){ return r.type==='in' && !r.done && r.sched>=WEEK[0] && r.sched<=WEEK[1]; },
-      del_done:function(r){ return r.type==='out' && inPeriod(r); },
-      rec_done:function(r){ return r.type==='in' && inPeriod(r); }
-    };
-    var TITLE={rec_pending:['Recepciones pendientes','Pending receipts'], rec_late:['Recepciones con retraso','Late receipts'], del_pending:['Entregas pendientes','Pending deliveries'],
-      del_late:['Entregas con retraso','Late deliveries'], arrivals:['Llegadas esta semana','Arrivals this week'], del_done:['Entregas realizadas en el periodo','Deliveries done in the period'], rec_done:['Recepciones realizadas en el periodo','Receipts done in the period']};
-    function rows(q){ return R.filter(function(r){ return inWh(r) && Q[q](r); }); }
-    function fmtDate(d){ var m=+d.slice(5,7), day=+d.slice(8,10); var es=['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic'], e=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      return en()? e[m-1]+' '+day : day+' '+es[m-1]; }
-    function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en()? ',' : '.'); }
-    function tween(el, to, suffix){
-      var from=parseFloat(el.dataset.n||to); el.dataset.n=to; if(reduce || from===to){ el.textContent=num(to)+(suffix||''); return; }
-      var t0=performance.now(), d=600; (function st(t){ var p=Math.min(1,(t-t0)/d), v=Math.round(from+(to-from)*(1-Math.pow(1-p,3))); el.textContent=num(v)+(suffix||''); if(p<1) requestAnimationFrame(st); })(t0);
-    }
-    function set(key, val, suffix){ [].forEach.call(md.querySelectorAll('[data-v="'+key+'"]'), function(el){ if(typeof val==='number') tween(el,val,suffix); else el.textContent=val; }); }
-    function update(){
-      ['rec_pending','rec_late','del_pending','del_late','arrivals'].forEach(function(k){ set(k, rows(k).length); });
-      var next=rows('arrivals').filter(function(r){ return r.sched>=TODAY; }).sort(function(a,b){ return a.sched<b.sched?-1:1; })[0];
-      set('next', next? fmtDate(next.sched) : '—');
-      ['del','rec'].forEach(function(k){
-        var all=rows(k+'_done'), ok=all.filter(function(r){ return r.done<=r.deadline; }).length, pct=all.length? Math.round(ok/all.length*100) : 0;
-        set(k+'_pct', pct, ' %'); set(k+'_frac', ok+' / '+all.length);
-        md.querySelector('[data-arc="'+k+'"]').style.strokeDashoffset=(163.4*(1-pct/100)).toFixed(1);
-      });
-      var whs=state.wh==='all'? ['WH','HUB'] : [state.wh], max=Math.max(STOCK.WH,STOCK.HUB), bars=document.getElementById('md-bars');
-      bars.innerHTML=whs.map(function(w){ return '<div><span>'+w+'</span><i style="transform:scaleX('+(STOCK[w]/max).toFixed(3)+')"></i><em>'+num(STOCK[w])+'</em></div>'; }).join('');
-      set('stock_total', whs.reduce(function(s,w){ return s+STOCK[w]; },0));
-      if(open) show(open);
-    }
-    function show(q){
-      open=q; var list=rows(q), isDone=q.indexOf('_done')>-1;
-      document.getElementById('md-list-title').textContent=TITLE[q][en()?1:0]+' · '+list.length;
-      document.getElementById('md-rows').innerHTML=list.map(function(r){
-        var tag;
-        if(isDone){ var ok=r.done<=r.deadline; tag='<span class="md-tag '+(ok?'ok':'late')+'">'+(ok?(en()?'On time':'A tiempo'):(en()?'Late':'Con retraso'))+'</span>'; }
-        else { var late=r.deadline<TODAY; tag='<span class="md-tag'+(late?' late':'')+'">'+(late?(en()?'Late':'Con retraso'):(en()?'Ready':'Preparado'))+'</span>'; }
-        return '<tr><td>'+r.ref+'</td><td>'+r.partner+'</td><td>'+fmtDate(isDone?r.done:r.sched)+'</td><td>'+fmtDate(r.deadline)+'</td><td>'+tag+'</td></tr>';
-      }).join('');
-      [].forEach.call(md.querySelectorAll('.md-card, .md-ring'),function(c){ c.classList.toggle('on', c.dataset.q===q); });
-      var box=document.getElementById('md-list'); var wasHidden=box.hidden; box.hidden=false;
-      if(wasHidden && box.getBoundingClientRect().top>innerHeight-80) box.scrollIntoView({behavior:reduce?'auto':'smooth', block:'nearest'});
-    }
-    md.addEventListener('click',function(e){
-      var sub=e.target.closest('.md-sub[data-q]'); if(sub){ e.stopPropagation(); show(sub.dataset.q); return; }
-      var c=e.target.closest('[data-q]'); if(c && md.contains(c)) show(c.dataset.q);
-    });
-    document.getElementById('md-close').addEventListener('click',function(){ open=null; document.getElementById('md-list').hidden=true; [].forEach.call(md.querySelectorAll('.on'),function(c){ c.classList.remove('on'); }); });
-    [].forEach.call(md.querySelectorAll('.md-seg button'),function(b){ b.addEventListener('click',function(){
-      var grp=b.parentNode; [].forEach.call(grp.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed',String(x===b)); });
-      if(b.dataset.period) state.period=b.dataset.period; if(b.dataset.wh) state.wh=b.dataset.wh; update();
-    }); });
-    [].forEach.call(document.querySelectorAll('.lang-switch button'),function(b){ b.addEventListener('click',function(){ setTimeout(update,0); }); });
-    // Fill the rings when the dashboard comes into view (they show their values at rest without JS too).
-    if('IntersectionObserver' in window && !reduce){
-      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); update(); } }); },{threshold:.3}); io.observe(md);
-    } else update();
-  })();
-
-  /* Demo video: the full-resolution presentation, muted and looping while it is on screen (on every device).
-     With "reduce motion" it stays on the poster until the visitor presses play. */
-  var vid=document.getElementById('demo-video'), still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(vid && !still && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){
-      if(e.isIntersecting){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); } else vid.pause();
-    }); },{threshold:.4}).observe(vid);
-  }
-
-  /* Screenshot viewer */
-  var dlg=document.getElementById('viewer'), img=document.getElementById('viewer-img'), cap=document.getElementById('viewer-cap');
-  /* Browse every image on the page without closing the viewer (arrows, keyboard and swipe). */
-  var zooms=[].slice.call(document.querySelectorAll('.zoom')), vIdx=0,
-      vPrev=document.getElementById('viewer-prev'), vNext=document.getElementById('viewer-next'), vCount=document.getElementById('viewer-count');
-  function vShow(n){
-    vIdx=(n+zooms.length)%zooms.length; var b=zooms[vIdx], i=b.querySelector('img'), src=b.querySelector('source:not([media])');
-    /* Lazy images may not be loaded yet: prefer the WebP source over the PNG fallback. */
-    img.src=i.currentSrc||(src&&src.getAttribute('srcset'))||i.src; img.alt=i.alt; cap.textContent=i.alt;
-    vCount.textContent=(vIdx+1)+' / '+zooms.length;
-  }
-  zooms.forEach(function(b,n){
-    b.addEventListener('click',function(){
-      vShow(n);
-      if(!dlg.showModal){ window.open(img.src,'_blank'); return; }
-      var r=document.documentElement; r.style.setProperty('--sbw',(innerWidth-r.clientWidth)+'px');
-      dlg.showModal(); r.classList.add('viewer-open');
-    });
-  });
-  vPrev.hidden=vNext.hidden=zooms.length<2;
-  vPrev.addEventListener('click',function(){vShow(vIdx-1);});
-  vNext.addEventListener('click',function(){vShow(vIdx+1);});
-  dlg.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft'){vShow(vIdx-1); e.preventDefault();}
-    if(e.key==='ArrowRight'){vShow(vIdx+1); e.preventDefault();}
-  });
-  var tx=null, ty=null, stage=dlg.querySelector('.v-stage');
-  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){tx=e.touches[0].clientX; ty=e.touches[0].clientY;} },{passive:true});
-  stage.addEventListener('touchend',function(e){
-    if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vShow(vIdx+(dx<0?1:-1));
-  },{passive:true});
-  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
-  dlg.addEventListener('close',function(){ document.documentElement.classList.remove('viewer-open'); });
-})();
-</script>
-
-<script>
-(function(){
-  function gc(path){ try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:path, event:true}); }catch(e){} }
-  document.addEventListener('click', function(e){
-    var a=e.target.closest('a, summary, .lang-switch button'); if(!a) return;
-    if(a.id==='appstore-link'){ gc('lcd-appstore'); return; }
-    if(a.matches('.lang-switch button')){ gc('lcd-idioma-'+a.dataset.lang); return; }
-    if(a.tagName==='SUMMARY'){ if(!a.parentElement.open) gc('lcd-faq'); return; }
-    if(a.tagName==='A' && a.hostname && a.hostname!==location.hostname){ gc('lcd-enlace-'+a.hostname.replace(/\W+/g,'-')); }
-  });
-})();
-</script>
-<script src="../assets/fx.js"></script>
+<script src="../assets/project.js"></script>
 <script src="../assets/play.js"></script>
-<script src="../assets/cotas.js"></script>
+<script src="../assets/case.js"></script>
+<script src="mini.js"></script>
+<script src="sums.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

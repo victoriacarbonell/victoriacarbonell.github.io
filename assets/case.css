@@ -76,7 +76,7 @@ body.case{padding:0; background-color:#1B2433}
 .cta:hover{background:#fff}
 .spec{margin:0; border-top:1px solid #3A465B; display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:20px}
 .spec > div{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,9.5em) minmax(0,1fr); grid-template-columns:subgrid; padding:14px 0; border-bottom:1px solid #3A465B; align-items:baseline}
-.spec dt{color:#A7AFBD; font-size:.92rem} .spec dd{margin:0; font:500 1.08rem/1.35 var(--display)}
+.spec dt{color:#A7AFBD; font-size:.92rem} .spec dd{margin:0; overflow-wrap:anywhere; font:500 1.08rem/1.35 var(--display)}
 .end2{padding:clamp(48px, 7vw, 84px) 16px 56px}
 .end2 .sheet{max-width:1208px}
 .end2 .pager{grid-template-columns:minmax(0,1fr)} .end2 .pager .next{display:none} /* the card already leads to the next project */

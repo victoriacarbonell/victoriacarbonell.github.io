@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"
+<html lang="es" data-theme="dark"
   data-title-es="Inspecciones automatizadas en un laboratorio ISO 17025 · Victoria Carbonell Sánchez"
   data-title-en="Automated inspections in an ISO 17025 laboratory · Victoria Carbonell Sánchez"
   data-desc-es="TFG con Matrícula de Honor: aplicación web que automatiza las inspecciones de un laboratorio ISO 17025. Flask, Streamlit, MySQL y Azure."
   data-desc-en="Bachelor’s thesis graded 10/10 with honours: a web app that automates inspections at an ISO 17025 laboratory. Flask, Streamlit, MySQL and Azure.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inspecciones automatizadas en un laboratorio ISO 17025 · Victoria Carbonell Sánchez</title>
 <meta name="description" content="TFG con Matrícula de Honor: aplicación web que automatiza las inspecciones de un laboratorio ISO 17025. Flask, Streamlit, MySQL y Azure.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/inspection-app/">
@@ -28,58 +28,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
-<link rel="stylesheet" href="../assets/fx.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="report.css">
 </head>
-<body>
+<body class="case">
 
-<main class="sheet">
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#tfg">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
-  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
-    <a class="mono" href="../#tfg"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </nav>
+<main>
+<header class="hero2 rep" id="rep"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">El informe <em>se escribe solo</em></span><span lang="en">The report <em>writes itself</em></span></h1>
+    <p class="sub" lang="es">Contesta tres preguntas y míralo. En un laboratorio de verdad, esto se hacía a mano.</p><p class="sub" lang="en">Answer three questions and watch. In a real laboratory, this was done by hand.</p>
+    <form class="fm" novalidate>
+      <div class="fh"><span class="st"></span><button type="button" class="bk"><span lang="es">Atrás</span><span lang="en">Back</span></button></div>
+      <fieldset data-s="0"><legend><span lang="es">¿Qué máquina inspeccionas?</span><span lang="en">Which machine are you inspecting?</span></legend><div class="opts" data-f="type"></div></fieldset>
+      <fieldset data-s="1"><legend><span lang="es">¿En qué comunidad?</span><span lang="en">In which region?</span></legend><div class="opts" data-f="reg"></div></fieldset>
+      <div data-s="2"><label for="exp"><span lang="es">¿Número de expediente?</span><span lang="en">File number?</span></label><div class="ip"><input id="exp" type="text" inputmode="text" autocomplete="off" maxlength="9" placeholder="0123/25" aria-describedby="exph"><span class="try"><button type="button" data-v="123-25">123-25</button><button type="button" data-v="0123/25">0123/25</button></span></div><p id="exph" aria-live="polite"></p></div>
+    </form>
+  </div>
+  <div class="desk">
+    <div class="paper2" aria-live="polite"></div>
+    <button type="button" class="send" disabled><span lang="es">Generar y enviar</span><span lang="en">Generate and send</span></button>
+    <p class="note" lang="es">Es una versión en miniatura con datos inventados. El documento es un ejemplo, no un informe del laboratorio.</p><p class="note" lang="en">This is a miniature version with made-up data. The document is an example, not a laboratory report.</p>
+  </div>
+</div></header>
 
-  <header class="cajetin">
-    <div class="ref"><span><b>PL-05</b> · <span lang="es">TFG</span><span lang="en">Bachelor’s thesis</span></span><span lang="es">2024 – 2025</span><span lang="en">2024 – 2025</span></div>
-    <div class="head">
-      <h1><span lang="es">Inspecciones automatizadas en un laboratorio ISO 17025</span><span lang="en">Automated inspections in an ISO 17025 laboratory</span></h1>
-      <p class="thesis" lang="es">Aplicación web que sustituye la redacción manual de informes de inspección por un formulario guiado que <em>valida los datos, genera el informe en PDF y lo envía al cliente</em>.</p><p class="thesis" lang="en">A web app that replaces manually written inspection reports with a guided form that <em>validates the data, generates the PDF report and emails it to the client</em>.</p>
-    </div>
-    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Trabajo Fin de Grado</span><span lang="en">Bachelor’s thesis</span><small>GITI · UPCT</small></div></div><div class="cell"><span class="label"><span lang="es">Calificación</span><span lang="en">Grade</span></span><div class="cell-val"><span lang="es">10 · Matrícula de Honor</span><span lang="en">10/10 with honours</span></div></div><div class="cell"><span class="label"><span lang="es">Laboratorio</span><span lang="en">Laboratory</span></span><div class="cell-val">LEMAR<small><span lang="es">Laboratorio acreditado por ENAC</span><span lang="en">ENAC-accredited laboratory</span></small></div></div><div class="cell"><span class="label"><span lang="es">Tecnología</span><span lang="en">Stack</span></span><div class="cell-val">Flask · Streamlit<small>MySQL · Azure</small></div></div>
-  </header>
+<section class="story" aria-label="Del papel a la aplicación" data-label-en="From paper to app"><div class="pin"><div class="wrap">
+  <div class="layers">
+    <svg  viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#5B6475"/><g transform="rotate(-3 400 384)"><rect x="110" y="90" width="520" height="600" rx="10" fill="#F5F6F8"/><text lang="es" x="150" y="175" class="k" text-anchor="start" font-size="54">Informe</text><text lang="en" x="150" y="175" class="k" text-anchor="start" font-size="54">Report</text><path d="M150 250 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 308 q40 -26 80 0 t80 0 t80 0 t80 0 t60 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 366 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 424 q40 -26 80 0 t80 0 t80 0 t80 0 t60 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 482 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 540 q40 -26 80 0 t80 0 t80 0 t80 0 t60 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/><path d="M150 598 q40 -26 80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5B6475" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(700 210) rotate(28)"><rect width="46" height="330" rx="8" fill="#E84C88"/><path d="M0 330 h46 l-23 64z" fill="#F5F6F8"/></g></svg>
+    <svg data-step="1" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#1B2433"/><text x="512" y="300" class="w8" text-anchor="middle" font-size="92">ISO/IEC</text><text x="512" y="460" class="p" text-anchor="middle" font-size="170">17025</text><text lang="es" x="512" y="590" class="mu" text-anchor="middle" font-size="42">la norma de los laboratorios</text><text lang="en" x="512" y="590" class="mu" text-anchor="middle" font-size="42">the standard for test laboratories</text></svg>
+    <svg data-step="2" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#222D3F"/><path d="M512 100 V670" fill="none" stroke="#A7AFBD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="222" y="70" width="580" height="116" rx="20" fill="#F5F6F8"/><text lang="es" x="512.0" y="144.1" class="k" text-anchor="middle" font-size="46">Formulario guiado</text><text lang="en" x="512.0" y="144.1" class="k" text-anchor="middle" font-size="46">Guided form</text><rect x="222" y="235" width="580" height="116" rx="20" fill="#F5F6F8"/><text lang="es" x="512.0" y="309.1" class="k" text-anchor="middle" font-size="46">Comprobación</text><text lang="en" x="512.0" y="309.1" class="k" text-anchor="middle" font-size="46">Checks</text><rect x="222" y="400" width="580" height="116" rx="20" fill="#F5F6F8"/><text lang="es" x="512.0" y="474.1" class="k" text-anchor="middle" font-size="46">Informe en PDF</text><text lang="en" x="512.0" y="474.1" class="k" text-anchor="middle" font-size="46">PDF report</text><rect x="222" y="565" width="580" height="116" rx="20" fill="#E84C88"/><text lang="es" x="512.0" y="639.1" class="k" text-anchor="middle" font-size="46">Correo al cliente</text><text lang="en" x="512.0" y="639.1" class="k" text-anchor="middle" font-size="46">Email to the client</text></svg>
+    <svg data-step="3" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#1B2433"/><path d="M512 400 L210 560 M512 400 V560 M512 400 L814 560 M620 384 H760" fill="none" stroke="#A7AFBD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="110" width="300" height="130" rx="20" fill="#F5F6F8"/><text lang="es" x="210.0" y="188.3" class="k" text-anchor="middle" font-size="38">Pantallas</text><text lang="en" x="210.0" y="188.3" class="k" text-anchor="middle" font-size="38">Screens</text><text x="210" y="285" class="mu" text-anchor="middle" font-size="34">Streamlit</text><rect x="372" y="318" width="280" height="130" rx="20" fill="#E84C88"/><text x="512" y="397" class="k" text-anchor="middle" font-size="52">Flask</text><rect x="716" y="318" width="250" height="130" rx="20" fill="#F5F6F8"/><text lang="es" x="841.0" y="397.0" class="k" text-anchor="middle" font-size="40">MySQL</text><text lang="en" x="841.0" y="397.0" class="k" text-anchor="middle" font-size="40">MySQL</text><rect x="60" y="560" width="280" height="120" rx="20" fill="#F5F6F8"/><text lang="es" x="200.0" y="632.6" class="k" text-anchor="middle" font-size="36">Correo</text><text lang="en" x="200.0" y="632.6" class="k" text-anchor="middle" font-size="36">Email</text><rect x="372" y="560" width="280" height="120" rx="20" fill="#F5F6F8"/><text lang="es" x="512.0" y="632.6" class="k" text-anchor="middle" font-size="36">PDF</text><text lang="en" x="512.0" y="632.6" class="k" text-anchor="middle" font-size="36">PDF</text><rect x="684" y="560" width="280" height="120" rx="20" fill="#F5F6F8"/><text lang="es" x="824.0" y="632.6" class="k" text-anchor="middle" font-size="36">Accesos</text><text lang="en" x="824.0" y="632.6" class="k" text-anchor="middle" font-size="36">Sign-in</text><path d="M210 300 V384 H360" fill="none" stroke="#A7AFBD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="scan2" aria-hidden="true"></span>
+  </div>
+  <div><div class="steps2">
+    <article><h2 class="big"><span lang="es">Antes, <em>a mano</em></span><span lang="en">Before, <em>by hand</em></span></h2><p class="sub" lang="es">LEMAR ensaya máquinas recreativas. Cada inspección acababa en un informe redactado a mano.</p><p class="sub" lang="en">LEMAR tests gaming machines. Every inspection ended in a report written by hand.</p></article>
+    <article><h2 class="big"><span lang="es">Primero, <em>entenderlo</em></span><span lang="en">First, <em>understand it</em></span></h2><p class="sub" lang="es">Me formé en la norma y participé en ensayos acreditados antes de diseñar la aplicación.</p><p class="sub" lang="en">I trained in the standard and took part in accredited tests before designing the app.</p></article>
+    <article><h2 class="big"><span lang="es">Después, <em>un solo camino</em></span><span lang="en">Then, <em>a single path</em></span></h2><p class="sub" lang="es">El formulario comprueba cada dato al escribirlo. El informe sale hecho y llega al cliente.</p><p class="sub" lang="en">The form checks each value as it’s typed. The report comes out finished and reaches the client.</p></article>
+    <article><h2 class="big"><span lang="es">Por dentro, <em>piezas separadas</em></span><span lang="en">Inside, <em>separate parts</em></span></h2><p class="sub" lang="es">Las pantallas van por un lado y el servidor por otro. Todo desplegado en Azure con Docker.</p><p class="sub" lang="en">The screens are on one side and the server on the other. All of it deployed on Azure with Docker.</p></article>
+  </div><div class="ticks" aria-hidden="true"></div></div>
+</div></div></section>
 
-  <section class="panel" aria-labelledby="flujo"><div class="panel-head"><h2 id="flujo"><span lang="es">El proceso, de principio a fin</span><span lang="en">The process, end to end</span></h2></div>
-<div class="fx-flow" id="fx-flow"><div><b>01</b><strong><span lang="es">Formulario guiado</span><span lang="en">Guided form</span></strong><span><span lang="es">Valida cada dato al introducirlo</span><span lang="en">Checks each value as it is entered</span></span></div><div><b>02</b><strong><span lang="es">Verificación</span><span lang="en">Verification</span></strong><span><span lang="es">Requisitos de la norma ISO 17025</span><span lang="en">ISO 17025 requirements</span></span></div><div><b>03</b><strong><span lang="es">Informe PDF</span><span lang="en">PDF report</span></strong><span><span lang="es">Se genera automáticamente</span><span lang="en">Generated automatically</span></span></div><div><b>04</b><strong><span lang="es">Envío al cliente</span><span lang="en">Sent to the client</span></strong><span><span lang="es">Por correo, sin pasos manuales</span><span lang="en">By email, with no manual steps</span></span></div></div></section>
+<section class="band" aria-labelledby="real" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="real"><span lang="es">Así es <em>la de verdad</em></span><span lang="en">This is <em>the real one</em></span></h2>
+  <p class="sub" lang="es">El formulario cambia según el tipo de máquina, y solo se entra con usuario y contraseña.</p><p class="sub" lang="en">The form changes with the type of machine, and you need a username and password to get in.</p>
+  <div class="real2"><figure><img src="../img/tfg_formulario.jpg" width="820" height="1100" alt="Formulario de inspección con sesión iniciada" data-alt-en="Inspection form with a session started"></figure><figure><img src="../img/tfg_login.jpg" width="1100" height="1028" alt="Pantalla de acceso con usuario y contraseña" data-alt-en="Sign-in screen with username and password"></figure></div>
+</div></section>
 
-  <section class="panel" aria-labelledby="capturas"><div class="panel-head"><h2 id="capturas"><span lang="es">Capturas</span><span lang="en">Screenshots</span></h2></div>
-<div class="shots" style="--cols:3"><figure class="shot "><button class="zoom" type="button"><img src="../img/tfg_formulario.jpg" alt="Formulario de inspección con sesión iniciada" data-alt-en="Inspection form with an active session" loading="lazy"></button><figcaption class="caption"><span lang="es">Formulario de inspección con sesión iniciada</span><span lang="en">Inspection form with an active session</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/tfg_login.jpg" alt="Acceso con autenticación por token JWT" data-alt-en="Login with JWT token authentication" loading="lazy"></button><figcaption class="caption"><span lang="es">Acceso con autenticación por token JWT</span><span lang="en">Login with JWT token authentication</span></figcaption></figure><figure class="shot "><button class="zoom" type="button"><img src="../img/tfg_arquitectura.jpg" alt="Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL" data-alt-en="Architecture: Streamlit frontend, Flask backend with REST API and MySQL" loading="lazy"></button><figcaption class="caption"><span lang="es">Arquitectura: frontend Streamlit, backend Flask con API REST y MySQL</span><span lang="en">Architecture: Streamlit frontend, Flask backend with REST API and MySQL</span></figcaption></figure></div></section>
+<section class="band" aria-labelledby="nota"><div class="wrap ten">
+  <b class="n10" data-count="10">10</b>
+  <div><h2 class="big" id="nota"><span lang="es">Y <em>Matrícula de Honor</em></span><span lang="en">With <em>honours</em></span></h2>
+  <ol class="way"><li><b>1</b><p><span lang="es">Empezó en mis prácticas en LEMAR, en 2024.</span><span lang="en">It started in my internship at LEMAR, in 2024.</span></p></li><li><b>2</b><p><span lang="es">Siguió con una beca de colaboración en la UPCT.</span><span lang="en">It continued with a collaboration grant at UPCT.</span></p></li><li><b>3</b><p><span lang="es">Terminó siendo mi Trabajo Fin de Grado, en 2025.</span><span lang="en">It ended up as my bachelor’s thesis, in 2025.</span></p></li></ol></div>
+</div></section>
 
-<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
-<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">LEMAR es un laboratorio de ensayos de máquinas recreativas acreditado según ISO/IEC 17025. Sus informes de inspección se redactaban a mano.</p><p lang="en">LEMAR is a testing laboratory for gaming machines, accredited under ISO/IEC 17025. Its inspection reports were written by hand.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Me formé en la norma y participé en ensayos acreditados para entender el proceso antes de digitalizarlo. Después diseñé, desarrollé, probé y desplegué la aplicación.</p><p lang="en">I trained in the standard and took part in accredited tests to understand the process before digitalising it. Then I designed, built, tested and deployed the app.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Empezó en mis prácticas en LEMAR (2024), siguió con una beca de colaboración en la UPCT y se convirtió en mi TFG, calificado con un 10 y Matrícula de Honor.</p><p lang="en">It started during my internship at LEMAR (2024), continued with a research grant at UPCT and became my bachelor’s thesis, graded 10/10 with honours.</p></div></div>
-</section>
-<section class="panel" aria-labelledby="solucion"><div class="panel-head"><h2 id="solucion"><span lang="es">La aplicación</span><span lang="en">The app</span></h2></div>
-<ul class="list" lang="es"><li>Formulario guiado que valida los datos, genera automáticamente el informe en PDF y lo envía por correo al cliente.</li><li>Frontend en Streamlit y backend en Flask con API REST, autenticación JWT y MySQL.</li><li>Pruebas unitarias, de integración y de rendimiento, y verificación de los requisitos de la norma.</li><li>Despliegue en Azure App Service, Azure Database for MySQL y Container Registry con Docker, y CI/CD en GitHub Actions.</li></ul>
-<ul class="list" lang="en"><li>A guided form that validates the data, generates the PDF report automatically and emails it to the client.</li><li>Streamlit frontend and Flask backend with a REST API, JWT authentication and MySQL.</li><li>Unit, integration and performance tests, and verification of the standard's requirements.</li><li>Deployed on Azure App Service, Azure Database for MySQL and Container Registry with Docker, with CI/CD on GitHub Actions.</li></ul><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Docker</span><span class="tag">Azure</span><span class="tag">GitHub Actions</span><span class="tag">ISO/IEC 17025</span></div>
-</section>
+<section class="band" aria-labelledby="ficha" style="background:#222D3F"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">La diseñé, la desarrollé, la probé y la desplegué: el formulario, el servidor, la base de datos, los informes, el envío y los accesos.</p><p class="sub" lang="en">I designed it, built it, tested it and deployed it: the form, the server, the database, the reports, the emails and the sign-in.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Cómo la comprobé:</b> con pruebas automáticas y revisando que cumplía los requisitos de la norma.</p><p class="sub" style="margin-top:16px" lang="en"><b>How I checked it:</b> with automated tests and by verifying it met the standard’s requirements.</p>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Años</span><span lang="en">Years</span></dt><dd>2024 – 2025</dd></div><div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">Trabajo Fin de Grado, UPCT</span><span lang="en">Bachelor’s thesis, UPCT</span></dd></div><div><dt><span lang="es">Pantallas</span><span lang="en">Front end</span></dt><dd>Streamlit</dd></div><div><dt><span lang="es">Servidor</span><span lang="en">Back end</span></dt><dd><span lang="es">Flask, con API REST</span><span lang="en">Flask, with a REST API</span></dd></div><div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd>MySQL</dd></div><div><dt><span lang="es">Accesos</span><span lang="en">Sign-in</span></dt><dd>JWT</dd></div><div><dt><span lang="es">Nube</span><span lang="en">Cloud</span></dt><dd>Azure · Docker</dd></div><div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">Unitarias, de integración y de rendimiento</span><span lang="en">Unit, integration and performance</span></dd></div><div><dt><span lang="es">Despliegue</span><span lang="en">Deployment</span></dt><dd>GitHub Actions</dd></div></dl>
+</div></section>
 
+<div class="end2"><div class="sheet">
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
-    <a class="prev" href="../nutri-app/"><span class="label">← PL-04</span><strong>NutriApp</strong></a>
+    <a class="prev" href="../nutri-app/"><span class="label">← PL-04</span><strong><span lang="es">NutriApp</span><span lang="en">NutriApp</span></strong></a>
     <a class="next" href="../machine-vision/"><span class="label">PL-06 →</span><strong><span lang="es">Inspección de piezas con visión artificial</span><span lang="en">Machine vision part inspection</span></strong></a>
   </nav>
 
   <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-05</span></footer>
+</div></div>
 </main>
 
-<dialog id="viewer">
-  <img alt="">
-  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
-</dialog>
-
 <script src="../assets/project.js"></script>
-<script src="../assets/fx.js"></script>
 <script src="../assets/play.js"></script>
-<script src="../assets/cotas.js"></script>
+<script src="../assets/case.js"></script>
+<script src="report.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

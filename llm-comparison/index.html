@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"
+<html lang="es" data-theme="dark"
   data-title-es="Modelos base, instruct y de razonamiento · Victoria Carbonell Sánchez"
   data-title-en="Base, instruct and reasoning models · Victoria Carbonell Sánchez"
   data-desc-es="Experimento en Hugging Face: tres preguntas a un modelo base, uno instruct y uno de razonamiento para ver qué cambia en la práctica."
   data-desc-en="Hugging Face experiment: three prompts to a base, an instruct and a reasoning model to see what changes in practice.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Modelos base, instruct y de razonamiento · Victoria Carbonell Sánchez</title>
 <meta name="description" content="Experimento en Hugging Face: tres preguntas a un modelo base, uno instruct y uno de razonamiento para ver qué cambia en la práctica.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/llm-comparison/">
@@ -28,52 +28,77 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
-<link rel="stylesheet" href="../assets/fx.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="quiz.css">
 </head>
-<body>
+<body class="case">
 
-<main class="sheet">
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#llm">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
-  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
-    <a class="mono" href="../#llm"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </nav>
+<main>
+<header class="hero2 puz" id="puz"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">¿Razonas mejor <em>que una IA?</em></span><span lang="en">Do you reason better <em>than an AI?</em></span></h1>
+    <p class="riddle" lang="es">Ana mira a María. María mira a Clara. Ana está casada. Clara no.</p><p class="riddle" lang="en">Ana is looking at María. María is looking at Clara. Ana is married. Clara isn’t.</p>
+    <p class="ask" lang="es">¿Hay una persona casada mirando a una que no lo está?</p><p class="ask" lang="en">Is a married person looking at an unmarried one?</p>
+  </div>
+  <div class="ex">
+    <div class="trio" aria-hidden="true"></div>
+    <div class="ans" role="group" aria-label="Tu respuesta" data-label-en="Your answer"><button type="button" data-a="si"><span lang="es">Sí</span><span lang="en">Yes</span></button><button type="button" data-a="no"><span lang="es">No</span><span lang="en">No</span></button><button type="button" data-a="ns"><span lang="es">No se puede saber</span><span lang="en">Can’t be known</span></button></div>
+    <div class="sol" aria-live="polite" hidden></div>
+  </div>
+</div></header>
 
-  <header class="cajetin">
-    <div class="ref"><span><b>PL-07</b> · <span lang="es">Experimento</span><span lang="en">Experiment</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
-    <div class="head">
-      <h1><span lang="es">Modelos base, instruct y de razonamiento</span><span lang="en">Base, instruct and reasoning models</span></h1>
-      <p class="thesis" lang="es">Tres preguntas sencillas a tres tipos de modelo para ver en la práctica <em>qué cambia entre preentrenar, ajustar a instrucciones y entrenar para razonar</em>.</p><p class="thesis" lang="en">Three simple prompts to three types of model, to see in practice <em>what changes between pre-training, instruction tuning and training for reasoning</em>.</p>
-    </div>
-    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Experimento propio</span><span lang="en">Personal experiment</span></div></div><div class="cell"><span class="label"><span lang="es">Plataforma</span><span lang="en">Platform</span></span><div class="cell-val">Hugging Face</div></div><div class="cell"><span class="label"><span lang="es">Modelos</span><span lang="en">Models</span></span><div class="cell-val">3<small>Llama 3.2 · DeepSeek R1</small></div></div><div class="cell"><span class="label"><span lang="es">Publicado en</span><span lang="en">Published on</span></span><div class="cell-val"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
-  </header>
+<section class="band" aria-labelledby="quien" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="quien"><span lang="es">¿Quién <em>contestó esto?</em></span><span lang="en">Who <em>answered this?</em></span></h2>
+  <p class="sub" lang="es">Hice tres preguntas sencillas a tres modelos de Hugging Face. Empareja cada respuesta con el suyo.</p><p class="sub" lang="en">I asked three Hugging Face models three simple questions. Match each answer to its model.</p>
+  <div id="who" class="wh"></div>
+</div></section>
 
-<section class="panel" aria-labelledby="pruebas"><div class="panel-head"><h2 id="pruebas"><span lang="es">Las tres pruebas</span><span lang="en">The three tests</span></h2></div>
-<div class="tests"><div class="test"><div class="kind"><b>BASE</b><a href="https://huggingface.co/meta-llama/Llama-3.2-3B" target="_blank" rel="noopener">Llama 3.2 3B</a></div><p lang="es">Le dije <q>Hola</q> y empezó una receta en inglés. Continúa texto, no conversa.</p><p lang="en">I said <q>Hola</q> and it started writing a recipe in English. It continues text; it doesn't hold a conversation.</p></div><div class="test"><div class="kind"><b>INSTRUCT</b><a href="https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct" target="_blank" rel="noopener">Llama 3.2 3B Instruct</a></div><p lang="es">Explicó un motor de combustión «para un niño de 10 años», pero con errores técnicos. Seguir instrucciones no garantiza acertar.</p><p lang="en">It explained a combustion engine “for a 10-year-old”, but with technical mistakes. Following instructions doesn't guarantee being right.</p></div><div class="test"><div class="kind"><b><span lang="es">RAZONAMIENTO</span><span lang="en">REASONING</span></b><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B" target="_blank" rel="noopener">DeepSeek R1 Distill Qwen 7B</a></div><p lang="es">Acertó un problema de lógica con un razonamiento que partía de una suposición falsa. Una respuesta correcta no implica un razonamiento correcto.</p><p lang="en">It solved a logic puzzle correctly, but its reasoning started from a false assumption. A correct answer doesn't imply correct reasoning.</p></div></div><p class="caption" style="margin-top:12px"><span lang="es">Pruebas exploratorias con ejemplos concretos, no un benchmark.</span><span lang="en">Exploratory tests with specific examples, not a benchmark.</span></p>
-</section>
+<section class="story" aria-label="Por qué contestan así" data-label-en="Why they answer like that"><div class="pin"><div class="wrap">
+  <div class="layers">
+    <svg  viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#F5F6F8"/><text lang="es" x="100" y="250" class="k" text-anchor="start" font-size="80">El cielo es…</text><text lang="en" x="100" y="250" class="k" text-anchor="start" font-size="80">The sky is…</text><rect x="100" y="330" width="620" height="80" rx="14" fill="#E84C88"/><text lang="es" x="130" y="384" class="k" text-anchor="start" font-size="44">azul</text><text lang="en" x="130" y="384" class="k" text-anchor="start" font-size="44">blue</text><rect x="100" y="440" width="330" height="80" rx="14" fill="#A7AFBD"/><text lang="es" x="130" y="494" class="k" text-anchor="start" font-size="44">gris</text><text lang="en" x="130" y="494" class="k" text-anchor="start" font-size="44">grey</text><rect x="100" y="550" width="210" height="80" rx="14" fill="#A7AFBD"/><text lang="es" x="130" y="604" class="k" text-anchor="start" font-size="44">el</text><text lang="en" x="130" y="604" class="k" text-anchor="start" font-size="44">the</text></svg>
+    <svg data-step="1" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#1B2433"/><rect x="330" y="90" width="614" height="130" rx="36" fill="#F5F6F8"/><text lang="es" x="637" y="172" class="k" text-anchor="middle" font-size="48">Explícame esto</text><text lang="en" x="637" y="172" class="k" text-anchor="middle" font-size="48">Explain this to me</text><rect x="80" y="260" width="614" height="130" rx="36" fill="#E84C88"/><text lang="es" x="387" y="342" class="k" text-anchor="middle" font-size="48">Claro: primero…</text><text lang="en" x="387" y="342" class="k" text-anchor="middle" font-size="48">Sure: first…</text><rect x="330" y="450" width="614" height="130" rx="36" fill="#F5F6F8" opacity=".45"/><rect x="80" y="620" width="614" height="130" rx="36" fill="#E84C88" opacity=".45"/></svg>
+    <svg data-step="2" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#222D3F"/><rect x="100" y="90" width="824" height="106" rx="20" fill="#2B3850"/><text lang="es" x="140" y="158" class="w" text-anchor="start" font-size="42">Primero, lo que sé…</text><text lang="en" x="140" y="158" class="w" text-anchor="start" font-size="42">First, what I know…</text><rect x="160" y="230" width="764" height="106" rx="20" fill="#2B3850"/><text lang="es" x="200" y="298" class="w" text-anchor="start" font-size="42">Entonces, si…</text><text lang="en" x="200" y="298" class="w" text-anchor="start" font-size="42">So, if…</text><rect x="220" y="370" width="704" height="106" rx="20" fill="#2B3850"/><text lang="es" x="260" y="438" class="w" text-anchor="start" font-size="42">Espera, reviso…</text><text lang="en" x="260" y="438" class="w" text-anchor="start" font-size="42">Wait, let me check…</text><rect x="280" y="530" width="644" height="140" rx="20" fill="#E84C88"/><text lang="es" x="330" y="620" class="k" text-anchor="start" font-size="58">Respuesta: sí</text><text lang="en" x="330" y="620" class="k" text-anchor="start" font-size="58">Answer: yes</text></svg>
+    <svg data-step="3" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#F5F6F8"/><text lang="es" x="512" y="300" class="k" text-anchor="middle" font-size="110">Acertar</text><text lang="en" x="512" y="300" class="k" text-anchor="middle" font-size="110">Being right</text><text x="512" y="440" class="r" text-anchor="middle" font-size="150">≠</text><text lang="es" x="512" y="590" class="k" text-anchor="middle" font-size="110">razonar bien</text><text lang="en" x="512" y="590" class="k" text-anchor="middle" font-size="110">reasoning well</text></svg>
+    <span class="scan2" aria-hidden="true"></span>
+  </div>
+  <div><div class="steps2">
+    <article><h2 class="big"><span lang="es">El base <em>continúa</em></span><span lang="en">The base one <em>continues</em></span></h2><p class="sub" lang="es">Ha leído muchísimo texto y sabe seguirlo, palabra a palabra. Nadie le ha enseñado a conversar.</p><p class="sub" lang="en">It has read huge amounts of text and knows how to carry on, word by word. Nobody taught it to hold a conversation.</p></article>
+    <article><h2 class="big"><span lang="es">El instruct <em>obedece</em></span><span lang="en">The instruct one <em>obeys</em></span></h2><p class="sub" lang="es">Es el mismo modelo con más entrenamiento, a base de peticiones y buenas respuestas. Obedecer no es saber.</p><p class="sub" lang="en">It’s the same model with extra training, on requests and good answers. Obeying isn’t knowing.</p></article>
+    <article><h2 class="big"><span lang="es">El de razonamiento <em>piensa por escrito</em></span><span lang="en">The reasoning one <em>thinks in writing</em></span></h2><p class="sub" lang="es">Escribe los pasos antes de contestar. El que probé aprendió de los que escribía un modelo mayor.</p><p class="sub" lang="en">It writes out the steps before answering. The one I tried learned from those written by a larger model.</p></article>
+    <article><h2 class="big"><span lang="es">Y aun así, <em>se equivoca</em></span><span lang="en">And still, <em>it gets things wrong</em></span></h2><p class="sub" lang="es">Una respuesta puede ser correcta y venir de un razonamiento falso. En una empresa, eso hay que comprobarlo.</p><p class="sub" lang="en">An answer can be right and come from faulty reasoning. In a company, that has to be checked.</p></article>
+  </div><div class="ticks" aria-hidden="true"></div></div>
+</div></div></section>
 
-<section class="panel" aria-labelledby="infografia"><div class="panel-head"><h2 id="infografia"><span lang="es">Infografía</span><span lang="en">Infographic</span></h2></div>
-<div class="shots duo" style="--cols:2"><figure class="shot "><button class="zoom" type="button"><img src="../img/hf_infografia.jpg" alt="Infografía publicada en LinkedIn con las tres pruebas" data-alt-en="Infographic published on LinkedIn with the three tests" width="1620" height="2025" loading="lazy"></button><figcaption class="caption"><span lang="es">Infografía publicada en LinkedIn con las tres pruebas</span><span lang="en">Infographic published on LinkedIn with the three tests</span></figcaption></figure><div><p lang="es">Publiqué el experimento en LinkedIn con esta infografía, que resume las tres pruebas.</p><p lang="en">I published the experiment on LinkedIn with this infographic, which sums up the three tests.</p><div class="tags"><span class="tag">Hugging Face</span><span class="tag">LLM</span><span class="tag">Llama</span><span class="tag">DeepSeek</span></div><div class="links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/" target="_blank" rel="noopener"><span lang="es">Ver la publicación ↗</span><span lang="en">See the post ↗</span></a></div></div></div>
-</section>
+<section class="band" aria-labelledby="ficha"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Elegí los modelos y las preguntas, comparé lo que contestaban y lo conté en LinkedIn. Lo hice desde la web de Hugging Face: ni programé ni entrené nada.</p><p class="sub" lang="en">I chose the models and the questions, compared what they answered and wrote about it on LinkedIn. I did it from the Hugging Face website: I didn’t program or train anything.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Qué no demuestra:</b> son tres ejemplos sueltos, uno por modelo y con preguntas distintas. Sirven para entender la diferencia, no para decir cuál es mejor.</p><p class="sub" style="margin-top:16px" lang="en"><b>What it doesn’t prove:</b> these are three one-off examples, one per model and with different questions. They help you understand the difference, not say which is better.</p>
+    <a class="cta" href="https://www.linkedin.com/feed/update/urn:li:activity:7523410860556632066/" target="_blank" rel="noopener"><span lang="es">Ver la publicación</span><span lang="en">See the post</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Fecha</span><span lang="en">Date</span></dt><dd><span lang="es">Nov 2026</span><span lang="en">Nov 2026</span></dd></div><div><dt><span lang="es">Dónde</span><span lang="en">Where</span></dt><dd>Hugging Face</dd></div><div><dt><span lang="es">Base</span><span lang="en">Base</span></dt><dd>Llama 3.2 3B</dd></div><div><dt><span lang="es">Instruct</span><span lang="en">Instruct</span></dt><dd>Llama 3.2 3B Instruct</dd></div><div><dt><span lang="es">Razonamiento</span><span lang="en">Reasoning</span></dt><dd>DeepSeek R1 Distill Qwen 7B</dd></div></dl>
+</div></section>
 
+<div class="end2"><div class="sheet">
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
     <a class="prev" href="../machine-vision/"><span class="label">← PL-06</span><strong><span lang="es">Inspección de piezas con visión artificial</span><span lang="en">Machine vision part inspection</span></strong></a>
-    <a class="next" href="../xmas-lottery-tracker/"><span class="label">PL-08 →</span><strong><span lang="es">Décimos de Navidad compartidos</span><span lang="en">Shared Christmas Lottery tickets</span></strong></a>
+    <a class="next" href="../xmas-lottery-tracker/"><span class="label">PL-08 →</span><strong><span lang="es">Loterías compartidas, todo el año</span><span lang="en">Shared lottery tickets, all year round</span></strong></a>
   </nav>
 
   <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-07</span></footer>
+</div></div>
 </main>
 
-<dialog id="viewer">
-  <img alt="">
-  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
-</dialog>
-
 <script src="../assets/project.js"></script>
-<script src="../assets/fx.js"></script>
 <script src="../assets/play.js"></script>
-<script src="../assets/cotas.js"></script>
+<script src="../assets/case.js"></script>
+<script src="quiz.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
