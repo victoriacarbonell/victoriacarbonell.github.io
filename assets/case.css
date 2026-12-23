@@ -1,0 +1,78 @@
+/* Case-study layout for project pages: the project in action first, then something to touch, then the story told
+   with scroll, and what I did with the technical data as the closing part. Loaded after project.css. */
+body.case{padding:0; background-color:#1B2433}
+.case-top{position:absolute; inset:0 0 auto; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); max-width:1240px; margin:0 auto}
+.case-top a{text-decoration:none; padding:8px 0}
+.wrap{max-width:1240px; margin:0 auto; padding-inline:16px}
+.case h1{font-size:clamp(2.5rem, 6.4vw, 4.6rem); line-height:1; margin:0}
+.case h1 em, .case .big em{font-style:normal; color:var(--accent)}
+.case .big{font-size:clamp(1.9rem, 4.6vw, 3.2rem); line-height:1.05; letter-spacing:-.02em; margin:0 0 14px; text-wrap:balance}
+.case .sub{font-size:1.06rem; line-height:1.55; color:#D6DAE1; max-width:56ch; margin:0}
+.band{padding-block:clamp(64px, 11vw, 130px)}
+
+/* Hero */
+.hero2{min-height:100svh; display:grid; align-items:center; padding-block:76px 28px}
+.hero2 .wrap{width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:clamp(20px, 4vw, 56px); align-items:center}
+.hero2 .txt{display:grid; gap:18px; align-content:center}
+.facts{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+.facts li{font:500 .8rem var(--mono); border:1px solid #3A465B; border-radius:999px; padding:6px 12px}
+@media (max-width:860px){
+  .hero2 .wrap{grid-template-columns:minmax(0,1fr); gap:22px}
+  .hero2 .live{margin-inline:-16px; border-radius:0}
+}
+
+/* Live comparison: one video holds both views, a canvas shows one on each side of a line you can drag */
+.live{position:relative; border-radius:16px; overflow:hidden; background:#fff; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none}
+.live canvas{display:block; width:100%; height:auto; aspect-ratio:413/310}
+.live video{position:absolute; width:2px; height:2px; opacity:0; pointer-events:none}
+.live .bar{position:absolute; top:0; bottom:0; width:4px; margin-left:-2px; background:var(--accent); pointer-events:none}
+.live .grip{position:absolute; top:50%; left:50%; width:48px; height:48px; margin:-24px 0 0 -24px; border-radius:50%; background:var(--accent); display:grid; place-items:center}
+.live .grip svg{width:24px; height:24px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.live .tag2{position:absolute; bottom:12px; font:500 .74rem var(--mono); background:#1B2433; color:#F5F6F8; padding:5px 10px; border-radius:999px; transition:opacity .2s; pointer-events:none}
+.live .tag2.l{left:12px} .live .tag2.r{right:12px}
+.live:focus-visible{outline-offset:-4px}
+
+/* Scroll story: a pinned picture whose layers are revealed by the page's own scroll */
+.story{position:relative; height:calc(100svh * var(--n) + 40svh)}
+.story .pin{position:sticky; top:0; height:100svh; display:grid; align-items:center; overflow:hidden}
+.story .wrap{width:100%; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(20px, 4vw, 56px); align-items:center}
+.layers{position:relative; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#fff}
+.layers > *{position:absolute; inset:0; width:100%; height:100%; display:block}
+.layers .scan2{width:4px; margin-left:-2px; right:auto; background:var(--accent); opacity:0}
+.steps2{position:relative; min-height:230px}
+.steps2 article{position:absolute; inset:0; display:grid; align-content:center; opacity:0; transform:translateY(24px); transition:opacity .35s, transform .35s; pointer-events:none}
+.steps2 article.on{opacity:1; transform:none; pointer-events:auto}
+.steps2 article.past{transform:translateY(-24px)}
+.ticks{display:flex; gap:5px; margin-top:16px}
+.ticks i{flex:1; height:4px; border-radius:2px; background:#3A465B; overflow:hidden}
+.ticks i b{display:block; height:100%; background:#F5F6F8; transform-origin:left; transform:scaleX(0)}
+@media (max-width:860px){
+  .story .wrap{grid-template-columns:minmax(0,1fr); gap:20px}
+  .story .layers{margin-inline:-16px; border-radius:0}
+  .steps2 article{align-content:start}
+}
+
+/* Photo with numbered parts */
+.setup{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px, 5vw, 72px); align-items:center}
+.setup figure{position:relative; margin:0}
+.setup img{display:block; width:100%; height:auto; aspect-ratio:3/4; border-radius:16px; background:#2B3850}
+.setup .pin2{position:absolute; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%; background:var(--accent); color:#fff; font:700 1rem/1 var(--display); display:grid; place-items:center; box-shadow:0 0 0 5px rgba(232,76,136,.28)}
+.setup ol{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:16px}
+.setup li{display:grid; grid-template-columns:32px minmax(0,1fr); gap:12px}
+.setup li > b:first-child{width:32px; height:32px; border-radius:50%; border:2px solid var(--accent); font:700 1rem/1 var(--display); display:grid; place-items:center}
+.setup li p{margin:0; color:#D6DAE1} .setup li p b{color:#F5F6F8}
+@media (max-width:860px){ .setup{grid-template-columns:minmax(0,1fr)} }
+
+/* Closing part: what I did next to the technical data, then the next project */
+.close2{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(28px, 6vw, 88px); align-items:start}
+.close2 .sub b{color:#F5F6F8}
+.cta{display:inline-flex; align-items:center; gap:.4em; min-height:48px; margin-top:24px; padding:10px 22px; border-radius:999px; background:#F5F6F8; color:#1B2433; font-weight:600; text-decoration:none}
+.cta:hover{background:#fff}
+.spec{margin:0; border-top:1px solid #3A465B; display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:20px}
+.spec > div{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,9.5em) minmax(0,1fr); grid-template-columns:subgrid; padding:14px 0; border-bottom:1px solid #3A465B; align-items:baseline}
+.spec dt{color:#A7AFBD; font-size:.92rem} .spec dd{margin:0; font:500 1.08rem/1.35 var(--display)}
+.end2{padding:clamp(48px, 7vw, 84px) 16px 56px}
+.end2 .sheet{max-width:1208px}
+.end2 .pager{grid-template-columns:minmax(0,1fr)} .end2 .pager .next{display:none} /* the card already leads to the next project */
+@media (max-width:860px){ .close2{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion: reduce){ .steps2 article{transition:none; transform:none} }

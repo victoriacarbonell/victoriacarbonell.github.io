@@ -66,7 +66,8 @@
   function check(){
     if(fired) return;
     var max=document.documentElement.scrollHeight-innerHeight;
-    if(max>0 && scrollY/max<0.85) return;
+    var nx=document.body.classList.contains('case') && document.querySelector('.pl-next');
+    if(nx ? nx.getBoundingClientRect().top>innerHeight*.75 : max>0 && scrollY/max<0.85) return;
     fired=true; var first=!done[me.id]; done[me.id]=true; store.set('read',done);
     if(!first) return;
     var n=readCount(); gc('project-read-'+me.id);
