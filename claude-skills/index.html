@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"
+<html lang="es" data-theme="dark"
   data-title-es="Skills para Claude · Victoria Carbonell Sánchez"
   data-title-en="Skills for Claude · Victoria Carbonell Sánchez"
   data-desc-es="Tres skills para Claude: model-router, scheduled-task-watchdog e interactive-study-guide. Repositorio abierto con licencia MIT."
   data-desc-en="Three skills for Claude: model-router, scheduled-task-watchdog and interactive-study-guide. Open repository, MIT license.">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skills para Claude · Victoria Carbonell Sánchez</title>
 <meta name="description" content="Tres skills para Claude: model-router, scheduled-task-watchdog e interactive-study-guide. Repositorio abierto con licencia MIT.">
 <link rel="canonical" href="https://victoriacarbonell.github.io/claude-skills/">
@@ -28,131 +28,98 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/project.css">
-<link rel="stylesheet" href="../assets/fx.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="skills.css">
 </head>
-<body>
+<body class="case">
 
-<main class="sheet">
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#skills">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
-  <nav class="topbar" aria-label="Navegación" data-label-en="Navigation">
-    <a class="mono" href="../#skills"><span lang="es">← <i>Portfolio</i></span><span lang="en">← Portfolio</span></a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  </nav>
+<main>
+<header class="hero2 deal" id="deal"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">¿A quién se lo <em>darías?</em></span><span lang="en">Who would you <em>give it to?</em></span></h1>
+    <p class="sub" lang="es">No todo necesita el modelo más caro. Reparte seis tareas y compara con lo que haría mi skill.</p><p class="sub" lang="en">Not everything needs the most expensive model. Hand out six tasks and compare with what my skill would do.</p>
+  </div>
+  <div class="tbl">
+    <div class="cardz" aria-live="polite"></div>
+    <div class="piles" role="group" aria-label="Elige quién hace la tarea" data-label-en="Choose who does the task"></div>
+    <p class="note" lang="es">Las tareas son ejemplos míos. Las respuestas siguen las reglas escritas en model-router.</p><p class="note" lang="en">The tasks are my own examples. The answers follow the rules written in model-router.</p>
+  </div>
+</div></header>
 
-  <header class="cajetin">
-    <div class="ref"><span><b>PL-03</b> · <span lang="es">IA aplicada</span><span lang="en">Applied AI</span></span><span lang="es">nov 2026</span><span lang="en">Nov 2026</span></div>
-    <div class="head">
-      <h1><span lang="es">Skills para Claude</span><span lang="en">Skills for Claude</span></h1>
-      <p class="thesis" lang="es">Instrucciones reutilizables que creo y uso en mi trabajo, <em>publicadas para que cualquiera pueda instalarlas y adaptarlas</em>.</p><p class="thesis" lang="en">Reusable instructions I build and use in my own work, <em>published so anyone can install and adapt them</em>.</p>
-    </div>
-    <div class="cell"><span class="label"><span lang="es">Tipo</span><span lang="en">Type</span></span><div class="cell-val"><span lang="es">Repositorio abierto</span><span lang="en">Open repository</span><small><span lang="es">Licencia MIT</span><span lang="en">MIT license</span></small></div></div><div class="cell"><span class="label"><span lang="es">Contenido</span><span lang="en">Contents</span></span><div class="cell-val">3 skills<small>SKILL.md + README.md</small></div></div><div class="cell"><span class="label"><span lang="es">Funciona en</span><span lang="en">Works in</span></span><div class="cell-val">Claude Code<small><span lang="es">y apps de Claude</span><span lang="en">and Claude apps</span></small></div></div><div class="cell"><span class="label"><span lang="es">Código</span><span lang="en">Code</span></span><div class="cell-val"><a href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener">claude-skills ↗</a></div></div>
-  </header>
+<section class="story" aria-label="La prueba" data-label-en="The benchmark"><div class="pin"><div class="wrap">
+  <div class="layers">
+    <svg  viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#5B6475"/><rect x="80" y="110" width="864" height="548" rx="28" fill="#F5F6F8"/><text lang="es" x="140" y="210" class="k" text-anchor="start" font-size="58">El encargo</text><text lang="en" x="140" y="210" class="k" text-anchor="start" font-size="58">The assignment</text><text lang="es" x="140" y="310" class="g" text-anchor="start" font-size="44">Documentar una app entera</text><text lang="en" x="140" y="310" class="g" text-anchor="start" font-size="44">Document a whole app</text><text x="140" y="470" class="n" text-anchor="start" font-size="130">35</text><text lang="es" x="330" y="466" class="g" text-anchor="start" font-size="44">archivos</text><text lang="en" x="330" y="466" class="g" text-anchor="start" font-size="44">files</text><text x="140" y="610" class="n" text-anchor="start" font-size="130">40</text><text lang="es" x="330" y="606" class="g" text-anchor="start" font-size="44">rutas del servidor</text><text lang="en" x="330" y="606" class="g" text-anchor="start" font-size="44">server endpoints</text></svg>
+    <svg data-step="1" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#1B2433"/><rect x="150" y="150" width="724" height="230" rx="30" fill="#2B3850"/><text x="512" y="245" class="d" text-anchor="middle" font-size="56">model-router</text><text lang="es" x="512" y="325" class="mu" text-anchor="middle" font-size="42">instalada, sin usar</text><text lang="en" x="512" y="325" class="mu" text-anchor="middle" font-size="42">installed, not used</text><rect x="300" y="480" width="424" height="130" rx="65" fill="#E84C88"/><text x="512" y="566" class="dk" text-anchor="middle" font-size="58">“split it”</text></svg>
+    <svg data-step="2" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#F5F6F8"/><text lang="es" x="80" y="104" class="g" text-anchor="start" font-size="36">Opus solo · A</text><text lang="en" x="80" y="104" class="g" text-anchor="start" font-size="36">Opus alone · A</text><rect x="80" y="120" width="547" height="52" rx="10" fill="#A7AFBD"/><text lang="es" x="648.5280665280666" y="162" class="k" text-anchor="start" font-size="46">4,24 $</text><text lang="en" x="648.5280665280666" y="162" class="k" text-anchor="start" font-size="46">$4.24</text><text lang="es" x="80" y="236" class="g" text-anchor="start" font-size="36">Opus solo · B1</text><text lang="en" x="80" y="236" class="g" text-anchor="start" font-size="36">Opus alone · B1</text><rect x="80" y="252" width="406" height="52" rx="10" fill="#A7AFBD"/><text lang="es" x="508.029106029106" y="294" class="k" text-anchor="start" font-size="46">3,15 $</text><text lang="en" x="508.029106029106" y="294" class="k" text-anchor="start" font-size="46">$3.15</text><text lang="es" x="80" y="368" class="g" text-anchor="start" font-size="36">Opus solo · B2</text><text lang="en" x="80" y="368" class="g" text-anchor="start" font-size="36">Opus alone · B2</text><rect x="80" y="384" width="409" height="52" rx="10" fill="#A7AFBD"/><text lang="es" x="510.60706860706864" y="426" class="k" text-anchor="start" font-size="46">3,17 $</text><text lang="en" x="510.60706860706864" y="426" class="k" text-anchor="start" font-size="46">$3.17</text><text lang="es" x="80" y="500" class="g" text-anchor="start" font-size="36">Repartido, todo Opus</text><text lang="en" x="80" y="500" class="g" text-anchor="start" font-size="36">Split, all Opus</text><rect x="80" y="516" width="620" height="52" rx="10" fill="#A7AFBD"/><text lang="es" x="722.0" y="558" class="k" text-anchor="start" font-size="46">4,81 $</text><text lang="en" x="722.0" y="558" class="k" text-anchor="start" font-size="46">$4.81</text><text lang="es" x="80" y="632" class="k" text-anchor="start" font-size="36">model-router</text><text lang="en" x="80" y="632" class="k" text-anchor="start" font-size="36">model-router</text><rect x="80" y="648" width="343" height="52" rx="10" fill="#E84C88"/><text lang="es" x="444.8690228690229" y="690" class="k" text-anchor="start" font-size="46">2,66 $</text><text lang="en" x="444.8690228690229" y="690" class="k" text-anchor="start" font-size="46">$2.66</text></svg>
+    <svg data-step="3" viewBox="0 0 1024 768" aria-hidden="true"><rect width="1024" height="768" fill="#222D3F"/><text lang="es" x="104" y="150" class="w" text-anchor="start" font-size="48">Opus solo</text><text lang="en" x="104" y="150" class="w" text-anchor="start" font-size="48">Opus alone</text><circle cx="150" cy="240" r="46" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="6"/><circle cx="280" cy="240" r="46" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="6"/><circle cx="410" cy="240" r="46" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="6"/><circle cx="540" cy="240" r="46" fill="#F5F6F8" stroke="#F5F6F8" stroke-width="6"/><text x="700" y="264" class="w8" text-anchor="start" font-size="84">4/4</text><text lang="es" x="104" y="450" class="w" text-anchor="start" font-size="48">model-router</text><text lang="en" x="104" y="450" class="w" text-anchor="start" font-size="48">model-router</text><circle cx="150" cy="540" r="46" fill="#E84C88" stroke="#E84C88" stroke-width="6"/><circle cx="280" cy="540" r="46" fill="#E84C88" stroke="#E84C88" stroke-width="6"/><circle cx="410" cy="540" r="46" fill="none" stroke="#A7AFBD" stroke-width="6"/><circle cx="540" cy="540" r="46" fill="none" stroke="#A7AFBD" stroke-width="6"/><text x="700" y="564" class="p" text-anchor="start" font-size="84">2/4</text></svg>
+    <span class="scan2" aria-hidden="true"></span>
+  </div>
+  <div><div class="steps2">
+    <article><h2 class="big"><span lang="es">¿Funciona? <em>La puse a prueba</em></span><span lang="en">Does it work? <em>I tested it</em></span></h2><p class="sub" lang="es">El mismo encargo grande, con la skill y sin ella. Cinco ejecuciones, una por condición.</p><p class="sub" lang="en">The same large assignment, with and without the skill. Five runs, one per condition.</p></article>
+    <article><h2 class="big"><span lang="es">Primero, <em>ni se activó</em></span><span lang="en">First, <em>it didn’t even activate</em></span></h2><p class="sub" lang="es">Hubo que pedírselo con dos palabras. Y al principio tenía un error de formato mío, que encontré y corregí.</p><p class="sub" lang="en">It had to be asked, in two words. And at first it had a formatting mistake of mine, which I found and fixed.</p></article>
+    <article><h2 class="big"><span lang="es">Después, <em>la más barata</em></span><span lang="en">Then, <em>the cheapest</em></span></h2><p class="sub" lang="es">Y la más rápida: 7 min 36 s. Con una sola ejecución es una pista, no una media.</p><p class="sub" lang="en">And the fastest: 7 min 36 s. One run is a clue, not an average.</p></article>
+    <article><h2 class="big"><span lang="es">Pero se dejó <em>dos fallos</em></span><span lang="en">But it missed <em>two bugs</em></span></h2><p class="sub" lang="es">De los cuatro que solo se ven leyendo dos archivos a la vez. Repartir tiene un precio.</p><p class="sub" lang="en">Out of the four you only see by reading two files at once. Splitting has a price.</p></article>
+  </div><div class="ticks" aria-hidden="true"></div></div>
+</div></div></section>
 
-  <figure class="hero"><div class="plate"><pre class="tree"><b>claude-skills/</b>
-├── <b>model-router/</b>  <i>●</i> <span lang="es">benchmark A/B</span><span lang="en">A/B benchmark</span>
-│   ├── SKILL.md
-│   ├── README.md
-│   └── BENCHMARK.md
-├── <b>scheduled-task-watchdog/</b>
-│   ├── SKILL.md
-│   └── README.md
-└── <b>interactive-study-guide/</b>
-    ├── SKILL.md
-    └── README.md</pre></div>
-  <figcaption class="caption"><span lang="es">Cada skill vive en su carpeta: SKILL.md son las instrucciones que sigue Claude y README.md explica qué hace, cómo usarla y sus limitaciones.</span><span lang="en">Each skill lives in its own folder: SKILL.md holds the instructions Claude follows and README.md explains what it does, how to use it and its limits.</span></figcaption></figure>
+<section class="band" aria-labelledby="fallos" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="fallos"><span lang="es">¿Los encuentras <em>tú?</em></span><span lang="en">Can <em>you</em> find them?</span></h2>
+  <p class="sub" lang="es">Son esos cuatro fallos, en versión corta. Toca la pieza que no encaja entre los dos archivos. El código ya está corregido.</p><p class="sub" lang="en">These are those four bugs, in short form. Tap the piece that doesn’t match between the two files. The code has since been fixed.</p>
+  <div id="find-bugs"><div class="fb-dots" aria-hidden="true"></div><div class="fb-stage"></div></div>
+</div></section>
 
-<section class="panel" aria-labelledby="resumen"><div class="panel-head"><h2 id="resumen"><span lang="es">En resumen</span><span lang="en">In short</span></h2></div>
-<div class="summary"><div><span class="label"><span lang="es">Contexto</span><span lang="en">Context</span></span><p lang="es">Una skill es un conjunto de instrucciones que Claude carga cuando una tarea lo necesita, para hacerla siempre de la misma forma.</p><p lang="en">A skill is a set of instructions Claude loads when a task calls for it, so the task is always done the same way.</p></div><div><span class="label"><span lang="es">Qué hice</span><span lang="en">What I did</span></span><p lang="es">Escribí tres skills que uso en mi propio trabajo, cada una con su documentación de uso, requisitos y limitaciones. A model-router le hice un benchmark.</p><p lang="en">I wrote three skills that I use in my own work, each with its own documentation on usage, requirements and limits. I benchmarked model-router.</p></div><div><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Publicadas en un repositorio abierto con licencia MIT. Se instalan copiando la carpeta o subiéndola como skill personalizada.</p><p lang="en">Published in an open repository under the MIT license. They install by copying the folder or uploading it as a custom skill.</p></div></div>
-</section>
-<section class="panel" aria-labelledby="skills"><div class="panel-head"><h2 id="skills"><span lang="es">Las skills</span><span lang="en">The skills</span></h2><span class="label">3</span></div>
-<article class="part" id="model-router">
-<div class="part-head"><h3>model-router</h3><span class="label"><span lang="es">Ahorro de consumo en tareas grandes</span><span lang="en">Saving usage on large tasks</span></span></div>
-<p class="lead" lang="es">En tareas grandes, el modelo de la conversación hace de orquestador: divide el trabajo, delega cada parte al modelo más barato capaz de hacerla bien (Haiku o Sonnet) mediante subagentes, y revisa y une los resultados.</p><p class="lead" lang="en">On large tasks, the conversation's model acts as an orchestrator: it splits the work, delegates each part to the cheapest model that can do it well (Haiku or Sonnet) through subagents, then reviews and merges the results.</p>
-<ul class="list" lang="es"><li>Solo se activa con tareas que se pueden dividir en al menos 2 o 3 partes independientes; las pequeñas, ambiguas o muy dependientes del contexto las hace el propio modelo.</li><li>El trabajo mecánico va a Haiku, la mayor parte del código y la redacción a Sonnet, y el orquestador se queda con el diseño, las decisiones y la unión final.</li><li>Cada subagente recibe un encargo autocontenido con objetivo, entradas, formato de salida y criterio de «terminado», y guarda su trabajo en archivos para no llenar el contexto.</li><li>Se puede dirigir con frases como «split it», «do it with haiku» o «no delegation», en cualquier idioma.</li></ul>
-<ul class="list" lang="en"><li>It only activates on tasks that split into at least 2 or 3 self-contained parts; small, ambiguous or context-heavy tasks are done by the model itself.</li><li>Mechanical work goes to Haiku, most coding and drafting to Sonnet, and the orchestrator keeps design, judgment calls and the final merge.</li><li>Each subagent gets a self-contained brief with a goal, inputs, an output format and a “done” criterion, and saves its work to files to keep the context small.</li><li>It can be steered with phrases such as “split it”, “do it with haiku” or “no delegation”, in any language.</li></ul>
-<div class="status"><span class="label">Benchmark</span><p lang="es">Prueba A/B documentando un repositorio, con una ejecución por condición. No llegó a activarse sola. Al forzarla con «split it» fue la ejecución más barata y rápida (2,66 $ frente a 3,15–4,24 $ con Opus solo) y con cobertura completa, pero se le escaparon dos de cuatro errores que solo aparecen al leer varios archivos juntos.</p><p lang="en">An A/B test documenting a repository, one run per condition. It never activated by itself. When forced with “split it”, it was the cheapest and fastest run ($2.66 against $3.15–4.24 for Opus alone) with complete coverage, but it missed two of four bugs that only show up when several files are read together.</p></div>
-<div class="fx-bench" aria-label="Coste estimado de cada ejecución del benchmark" data-label-en="Estimated cost of each benchmark run"><div class=""><span><span lang="es">Opus solo · A</span><span lang="en">Opus alone · A</span></span><i style="--w:0.881"></i><em><span lang="es">4,24 $</span><span lang="en">$4.24</span></em></div><div class=""><span><span lang="es">Opus solo · B1</span><span lang="en">Opus alone · B1</span></span><i style="--w:0.655"></i><em><span lang="es">3,15 $</span><span lang="en">$3.15</span></em></div><div class=""><span><span lang="es">Opus solo · B2</span><span lang="en">Opus alone · B2</span></span><i style="--w:0.659"></i><em><span lang="es">3,17 $</span><span lang="en">$3.17</span></em></div><div class=""><span><span lang="es">Dividido, todo en Opus · F1</span><span lang="en">Split, all on Opus · F1</span></span><i style="--w:1.000"></i><em><span lang="es">4,81 $</span><span lang="en">$4.81</span></em></div><div class="win"><span><span lang="es">model-router · F2</span><span lang="en">model-router · F2</span></span><i style="--w:0.553"></i><em><span lang="es">2,66 $</span><span lang="en">$2.66</span></em></div></div><p class="caption"><span lang="es">Coste estimado de cada ejecución en dólares, según Claude Code. Una ejecución por condición.</span><span lang="en">Estimated cost of each run in US dollars, as reported by Claude Code. One run per condition.</span></p>
-<div class="tags"><span class="tag">Claude Code</span><span class="tag"><span lang="es">Subagentes</span><span lang="en">Subagents</span></span><span class="tag">Benchmark</span></div>
-<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/model-router/BENCHMARK.md" target="_blank" rel="noopener"><span lang="es">Ver el benchmark ↗</span><span lang="en">See the benchmark ↗</span></a></div>
-</article>
-<article class="part" id="watchdog">
-<div class="part-head"><h3>scheduled-task-watchdog</h3><span class="label"><span lang="es">Reintento de tareas programadas</span><span lang="en">Retrying scheduled tasks</span></span></div>
-<p class="lead" lang="es">Las tareas programadas se lanzan a una hora fija. Si a esa hora se ha alcanzado el límite de uso, la ejecución falla y nadie la repite. Esta skill crea una tarea vigía que las vuelve a lanzar cuando el uso se recupera.</p><p class="lead" lang="en">Scheduled tasks fire at a fixed time. If the usage limit has been reached at that moment, the run fails and nothing retries it. This skill creates a watchdog task that re-runs them once usage is back.</p>
-<ul class="list" lang="es"><li>Pregunta lo imprescindible: zona horaria, horas de revisión (por defecto 4 al día, cada unas 4 horas) y modelo (por defecto el más barato).</li><li>Solo relanza tareas recurrentes que han fallado por el límite de uso en las últimas 24 horas; si fallan por otro motivo, avisa en lugar de reintentar en bucle.</li><li>No molesta: solo envía un mensaje cuando ha relanzado algo o detecta un fallo distinto.</li></ul>
-<ul class="list" lang="en"><li>Asks for the essentials: time zone, check times (4 a day by default, about 4 hours apart) and model (the cheapest by default).</li><li>It only re-runs recurring tasks that failed because of the usage limit in the last 24 hours; if they failed for another reason, it reports it instead of retrying in a loop.</li><li>It stays quiet: it only sends a message when it has re-run something or finds a different failure.</li></ul>
-<div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">Las tareas recuperadas se ejecutan en la siguiente revisión, no a su hora habitual, y la propia revisión también puede fallar si el uso sigue agotado.</p><p lang="en">Recovered tasks run at the next check, not at their usual time, and a check can itself fail if usage is still exhausted.</p></div>
-<div class="tags"><span class="tag">Claude</span><span class="tag"><span lang="es">Tareas programadas</span><span lang="en">Scheduled tasks</span></span></div>
-<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a></div>
-</article>
-<article class="part" id="study-guide">
-<div class="part-head"><h3>interactive-study-guide</h3><span class="label"><span lang="es">Guías de estudio a partir del temario</span><span lang="en">Study guides from course material</span></span></div>
-<p class="lead" lang="es">Convierte el temario de una asignatura (PDF, PPTX, apuntes) en una única página de estudio interactiva: resumen detallado de cada tema, explicaciones visuales y pequeños simuladores, tests que se pueden barajar, un examen de prueba y tarjetas de repaso.</p><p class="lead" lang="en">Turns a course syllabus (PDFs, PPTX, notes) into a single interactive study page: a detailed summary of each topic, visual explainers and small simulators, quizzes you can reshuffle, a mock exam and review flashcards.</p>
-<ul class="list" lang="es"><li>Lee todo el material y lo organiza en 8 a 15 temas con la misma estructura; marca lo que no está en el temario y las posibles erratas.</li><li>Banco de preguntas con tres niveles de dificultad, test por tema, simulacro de examen configurable y tarjetas con las cifras clave.</li><li>Comprueba la página antes de entregarla: valida el código, la ejecuta en jsdom y verifica que cada dato clave sale del material.</li><li>Genera un único HTML que funciona sin conexión, en modo claro y oscuro y en el móvil, para compartirlo con compañeros que no usan Claude.</li></ul>
-<ul class="list" lang="en"><li>Reads all the material and groups it into 8 to 15 topics with the same structure; flags what is beyond the syllabus and likely errata.</li><li>A question bank with three difficulty levels, a quiz per topic, a configurable mock exam and flashcards with the key figures.</li><li>Checks the page before delivering it: validates the code, runs it in jsdom and makes sure every key figure comes from the material.</li><li>Produces a single HTML file that works offline, in light and dark mode and on phones, so it can be shared with classmates who don't use Claude.</li></ul>
-<div class="status"><span class="label"><span lang="es">Estado</span><span lang="en">Status</span></span><p lang="es">La calidad depende del material: si el temario está incompleto, la guía también. Lo que viene solo en imágenes se marca como aproximado.</p><p lang="en">Quality depends on the material: if the syllabus is incomplete, so is the guide. Content that only exists as images is marked as approximate.</p></div>
-<div class="tags"><span class="tag">Claude</span><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
-<div class="links"><a href="https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide" target="_blank" rel="noopener"><span lang="es">Ver la skill ↗</span><span lang="en">See the skill ↗</span></a></div>
-</article>
-</section>
+<section class="band" aria-labelledby="otras"><div class="wrap">
+  <h2 class="big" id="otras"><span lang="es">Otras dos <em>que uso</em></span><span lang="en">Two more <em>I use</em></span></h2>
+  <div class="two">
+    <article>
+      <h3><span lang="es">Un vigía para lo que falla</span><span lang="en">A watchdog for what fails</span></h3>
+      <p class="sub" lang="es">Si una tarea programada se queda sin uso, nadie la repite. Esta la vuelve a lanzar cuando se puede.</p><p class="sub" lang="en">If a scheduled task hits the usage limit, nothing retries it. This one runs it again once it can.</p>
+      <div class="wd" aria-label="Ejemplo: la tarea de las 9:00 falla, la revisión de las 11:47 la relanza" data-label-en="Example: the 9:00 task fails and the 11:47 check runs it again" role="img"><i class="track"></i><span class="ev bad" style="left:12%"><b>9:00</b><span lang="es">falla</span><span lang="en">fails</span></span><span class="ev ok" style="left:44%"><b>11:47</b><span lang="es">relanzada</span><span lang="en">re-run</span></span><span class="ev" style="left:68%"><b>15:47</b><span lang="es">nada</span><span lang="en">nothing</span></span><span class="ev" style="left:90%"><b>19:47</b><span lang="es">nada</span><span lang="en">nothing</span></span></div>
+      <p class="note" lang="es">Si el fallo es por otro motivo, no insiste: avisa.</p><p class="note" lang="en">If it failed for another reason, it doesn’t insist: it reports it.</p>
+      <a class="lk" href="https://github.com/victoriacarbonell/claude-skills/tree/main/scheduled-task-watchdog" target="_blank" rel="noopener">scheduled-task-watchdog ↗</a>
+    </article>
+    <article>
+      <h3><span lang="es">Un temario convertido en juego</span><span lang="en">A syllabus turned into a game</span></h3>
+      <p class="sub" lang="es">Lee los apuntes y crea una página de estudio con niveles que se abren al acertar. Así:</p><p class="sub" lang="en">It reads the notes and builds a study page with levels that open when you get it right. Like this:</p>
+      <div class="lv" id="level"></div>
+      <a class="lk" href="https://github.com/victoriacarbonell/claude-skills/tree/main/interactive-study-guide" target="_blank" rel="noopener">interactive-study-guide ↗</a>
+    </article>
+  </div>
+</div></section>
 
-<section class="panel" aria-labelledby="fallos" id="find-bugs">
-<style>
-#find-bugs .fb-dots{display:flex; gap:4px; margin:0 0 12px}
-#find-bugs .fb-dots i{flex:1; height:4px; border-radius:2px; background:var(--line)}
-#find-bugs .fb-dots i.d{background:var(--ink)} #find-bugs .fb-dots i.c{background:var(--accent)}
-#find-bugs .fb-top{display:flex; flex-direction:column; gap:2px}
-#find-bugs .fb-top b{font:700 1.25rem var(--display)}
-#find-bugs .fb-ask{color:var(--muted); margin:4px 0 12px}
-#find-bugs .fb-files{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
-#find-bugs figure{margin:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#1B2433; min-width:0}
-#find-bugs figcaption{font:500 .7rem var(--mono); color:#A7AFBD; padding:7px 10px; border-bottom:1px solid #2E394B}
-#find-bugs pre{margin:0; padding:10px; color:#D6DAE1; font:400 .8rem/1.9 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere}
-#find-bugs .tk{font:inherit; color:#F5F6F8; background:rgba(245,246,248,.08); border:1px dashed rgba(245,246,248,.35); border-radius:4px; padding:1px 4px; cursor:pointer; min-height:28px}
-#find-bugs .tk:hover:not(:disabled){border-color:#F5F6F8; background:rgba(245,246,248,.16)}
-#find-bugs .tk.bug{background:#E84C88; border:1px solid #E84C88; color:#fff; animation:fb-pop .4s cubic-bezier(.3,1.6,.5,1)}
-#find-bugs .tk.miss{border-style:solid; opacity:.55; text-decoration:line-through}
-#find-bugs .tk:disabled{cursor:default}
-@keyframes fb-pop{40%{transform:scale(1.15)}}
-#find-bugs .fb-out{margin-top:12px}
-#find-bugs .fb-out p{margin:4px 0}
-#find-bugs .fb-res{font:700 1.05rem var(--display)}
-#find-bugs .fb-who{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
-#find-bugs .fb-who span{border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.84rem; background:var(--sheet)}
-#find-bugs .fb-who span.k{border-color:var(--accent)}
-#find-bugs .fb-next{font:600 .88rem var(--body); background:var(--ink); color:var(--on-ink); border:0; border-radius:999px; padding:10px 16px; cursor:pointer; min-height:44px}
-#find-bugs .fb-score{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px}
-#find-bugs .fb-score div{border:1px solid var(--line); border-radius:6px; padding:10px; background:var(--sheet)}
-#find-bugs .fb-score div.k{border-color:var(--accent)}
-#find-bugs .fb-score b{display:block; font:700 1.9rem/1.1 var(--display)}
-#find-bugs .fb-score span{font-size:.78rem; color:var(--muted)}
-#find-bugs code{font-family:var(--mono); font-size:.85em; background:var(--chip); padding:0 4px; border-radius:3px}
-@media (max-width:720px){ #find-bugs .fb-files{grid-template-columns:1fr} }
-</style>
-<div class="panel-head"><h2 id="fallos"><span lang="es">Reto: encuentra los 4 fallos</span><span lang="en">Challenge: find the 4 bugs</span></h2><span class="label"><span lang="es">del benchmark real</span><span lang="en">from the real benchmark</span></span></div>
-<p class="lead" lang="es">En el benchmark de model-router había cuatro fallos que solo se ven leyendo dos archivos a la vez. Opus trabajando solo encontró los cuatro; al repartir la tarea, model-router se dejó dos. ¿Cuántos encuentras tú? Fragmentos simplificados del código revisado, que ya está corregido.</p>
-<p class="lead" lang="en">The model-router benchmark had four bugs that only show up when you read two files together. Opus working alone found all four; splitting the task, model-router missed two. How many can you find? Simplified excerpts of the reviewed code, which has since been fixed.</p>
-<div class="fb-dots" aria-hidden="true"></div>
-<div class="fb-stage"></div>
-</section>
+<section class="band" aria-labelledby="ficha" style="background:#222D3F"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Una skill son instrucciones que Claude carga cuando una tarea las necesita, para hacerla siempre igual. Escribí estas tres para mi propio trabajo, con su documentación y sus límites, y las publiqué para que cualquiera las use.</p><p class="sub" lang="en">A skill is a set of instructions Claude loads when a task calls for it, so it’s always done the same way. I wrote these three for my own work, with their documentation and limits, and published them for anyone to use.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Qué mejoraría:</b> que model-router se active sola, y repetir la prueba varias veces para tener medias.</p><p class="sub" style="margin-top:16px" lang="en"><b>What I’d improve:</b> getting model-router to activate by itself, and repeating the test several times to have averages.</p>
+    <a class="cta" href="https://github.com/victoriacarbonell/claude-skills" target="_blank" rel="noopener"><span lang="es">Ver las skills</span><span lang="en">See the skills</span> ↗</a>
+    <a class="cta ghost" href="https://github.com/victoriacarbonell/claude-skills/blob/main/model-router/BENCHMARK.md" target="_blank" rel="noopener"><span lang="es">Leer la prueba</span><span lang="en">Read the benchmark</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Fecha</span><span lang="en">Date</span></dt><dd><span lang="es">Nov 2026</span><span lang="en">Nov 2026</span></dd></div><div><dt><span lang="es">Contenido</span><span lang="en">Contents</span></dt><dd>3 skills</dd></div><div><dt><span lang="es">Funcionan en</span><span lang="en">Work in</span></dt><dd><span lang="es">Claude Code y apps de Claude</span><span lang="en">Claude Code and Claude apps</span></dd></div><div><dt><span lang="es">Prueba</span><span lang="en">Benchmark</span></dt><dd><span lang="es">5 ejecuciones, Opus y Sonnet</span><span lang="en">5 runs, Opus and Sonnet</span></dd></div><div><dt><span lang="es">Licencia</span><span lang="en">License</span></dt><dd>MIT</dd></div></dl>
+</div></section>
+
+<div class="end2"><div class="sheet">
   <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
     <a class="prev" href="../mcp-connectors/"><span class="label">← PL-02</span><strong><span lang="es">Conectores MCP para Claude</span><span lang="en">MCP connectors for Claude</span></strong></a>
-    <a class="next" href="../nutri-app/"><span class="label">PL-04 →</span><strong>NutriApp</strong></a>
+    <a class="next" href="../nutri-app/"><span class="label">PL-04 →</span><strong><span lang="es">NutriApp</span><span lang="en">NutriApp</span></strong></a>
   </nav>
 
   <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-03</span></footer>
+</div></div>
 </main>
 
-<dialog id="viewer">
-  <img alt="">
-  <form method="dialog"><span class="caption"></span><button class="btn" type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form>
-</dialog>
-
 <script src="../assets/project.js"></script>
-<script src="../assets/fx.js"></script>
 <script src="../assets/play.js"></script>
+<script src="../assets/case.js"></script>
+<script src="deal.js"></script>
 <script src="bugs.js"></script>
-<script src="../assets/cotas.js"></script>
+<script src="level.js"></script>
 <script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
