@@ -9,20 +9,21 @@
 .pl-confetti{position:fixed; inset:0; z-index:59; pointer-events:none}
 
 /* Next project card, before the pager */
-.pl-next{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:0; background:#1B2433; color:#F5F6F8; border-radius:14px; overflow:hidden; text-decoration:none; border:1px solid #2E394B; position:relative}
+.pl-next{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:0; background:#1B2433; color:#F5F6F8; border-radius:14px; overflow:hidden; text-decoration:none; border:1px solid #2E394B; position:relative}
 .pl-next .tx{padding:22px 22px 20px; display:flex; flex-direction:column; gap:8px; justify-content:center}
 .pl-next .k{font:400 .72rem var(--mono); color:#A7AFBD}
 .pl-next .k b{color:#E84C88; font-weight:400}
 .pl-next strong{font:700 clamp(1.3rem, 3vw, 1.7rem)/1.15 var(--display)}
 .pl-next .go{align-self:flex-start; margin-top:6px; background:#F5F6F8; color:#1B2433; border-radius:999px; padding:8px 14px; font:600 .85rem var(--body)}
 .pl-next .go i{font-style:normal; color:#E84C88}
-.pl-next .im{position:relative; min-height:170px; background:#222D3F}
-.pl-next .im img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left top; transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.pl-next .im{position:relative; min-height:250px; overflow:hidden; background:#1B2433}
+.pl-next .im img{position:absolute; top:0; right:-3.3%; width:200%; max-width:none; height:100%; object-fit:cover; object-position:right center; /* the picture side of the share image */ transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.pl-next .im img[src*="reels"]{right:0}
 .pl-next:hover .im img{transform:scale(1.04)}
 .pl-next .bars{display:flex; gap:3px; margin-bottom:4px}
 .pl-next .bars i{flex:1; height:3px; border-radius:2px; background:rgba(245,246,248,.22)}
 .pl-next .bars i.s{background:#F5F6F8}.pl-next .bars i.c{background:#E84C88}
-@media (max-width:640px){ .pl-next{grid-template-columns:1fr} .pl-next .im{min-height:150px; order:-1} }
+@media (max-width:640px){ .pl-next{grid-template-columns:1fr} .pl-next .im{min-height:240px; order:-1} }
 
 @media (prefers-reduced-motion: reduce){ .pl-toast,.pl-next .im img{transition:none} }
 @media print{ .pl-toast,.pl-next{display:none} }

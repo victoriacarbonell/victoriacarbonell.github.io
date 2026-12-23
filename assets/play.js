@@ -54,7 +54,7 @@
       '<span class="k">'+bi('siguiente proyecto · <b>PL-0'+(idx+2)+'</b>', 'next project · <b>PL-0'+(idx+2)+'</b>')+'</span>'+
       '<strong>'+bi(target.es, target.en)+'</strong>'+
       '<span class="go">'+bi('Siguiente','Next')+' <i>→</i></span></span>'+
-      (next ? '<span class="im"><img src="../img/og/'+next.og+'.png" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"><img src="../img/og/reels.png" alt="" loading="lazy" decoding="async"></span>');
+      (next ? '<span class="im"><img src="../img/og/'+next.og+'.png?v=3" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"><img src="../img/og/reels.png" alt="" loading="lazy" decoding="async"></span>');
     if(!next) card.querySelector('.k').innerHTML=bi('fin del recorrido','end of the tour');
     card.addEventListener('click', function(){ gc('project-next-'+me.id); });
     card.addEventListener('click', function(){ if(!next) card.href='../'+q()+'#fin'; else card.href='../'+next.dir+'/'+q(); });
