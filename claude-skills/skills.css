@@ -11,8 +11,8 @@
 .cardz .c.fly{transition:transform .35s cubic-bezier(.5,0,.8,.4), opacity .35s; opacity:0}
 .cardz .c.v{align-content:start} .cardz .c.v b{font:700 1.5rem/1.2 var(--display)} .cardz .c.v p{margin:0; line-height:1.5} .cardz .c.v.ok b{color:#C22F68}
 .cardz button{justify-self:start; min-height:46px; border:0; border-radius:999px; background:#1B2433; color:#F5F6F8; font:600 1rem var(--body); padding:10px 22px; cursor:pointer}
-.piles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px}
-.piles button{display:grid; align-content:start; gap:2px; min-width:0; min-height:118px; padding:14px 10px; border-radius:16px; border:1px solid #5B6475; background:#2B3850; color:#F5F6F8; text-align:left; cursor:pointer; font:500 .88rem/1.35 var(--body)}
+.piles{display:grid; grid-template-columns:repeat(3,minmax(min-content,1fr)); gap:8px; margin-top:12px}
+.piles button{display:grid; align-content:start; gap:2px; min-width:0; min-height:118px; padding:14px 8px 14px 10px; border-radius:16px; border:1px solid #5B6475; background:#2B3850; color:#F5F6F8; text-align:left; cursor:pointer; font:500 .88rem/1.35 var(--body)}
 .piles button b{font:700 1.15rem var(--display)} .piles button span{color:#A7AFBD} .piles button:not(:disabled):hover{border-color:#F5F6F8} .piles button:not(:disabled):active{scale:.96} .piles button:disabled{cursor:default; color:#D6DAE1}
 .piles .got{display:flex; flex-wrap:wrap; gap:4px; margin-top:8px} .piles .got i{width:20px; height:26px; border-radius:4px; background:#F5F6F8; display:grid; place-items:center; font:700 .8rem var(--display); color:#1B2433; animation:dealin .3s} .piles .got i.x{background:none; border:1.5px solid #A7AFBD; color:#A7AFBD}
 .piles button.right{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
