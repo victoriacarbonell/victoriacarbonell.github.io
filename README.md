@@ -1,3 +1,5 @@
+<img src="img/readme/banner.svg" alt="Portfolio of Victoria Carbonell Sánchez" width="100%">
+
 # Portfolio · Victoria Carbonell Sánchez
 
 Source code of my portfolio, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
