@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://victoriacarbonell.github.io/">
 <meta property="og:title" content="Victoria Carbonell Sánchez · Portfolio">
 <meta property="og:description" content="Consultora ERP · IA aplicada a procesos de negocio. Desliza, proyecto a proyecto.">
-<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/reels.png?v=1">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/reels.png?v=2">
 <meta property="og:image:alt" content="Portfolio de Victoria Carbonell Sánchez en formato reels: el reel de presentación y el de trayectoria en dos móviles">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -478,10 +478,7 @@ var R = [
    text:t('App de escritorio que separa cada pieza del fondo y la clasifica en tiempo real con una cámara industrial a contraluz.',
           'A desktop app that separates each part from the background and classifies it in real time with a backlit industrial camera.'),
    hash:['CSharp','EmguCV','OpenCV'], sound:t('trabajo de Lenguajes de Programación · GITI','Programming Languages course project · UPCT'), link:'machine-vision/',
-   scene:
-   '<div class="sc vis"><span class="label rise">'+t('detección en tiempo real','real-time detection')+'</span><div class="frame rise cyc" style="--d:.1s"><span class="scan"></span>'+
-   ['vision_piezas','vision_contornos','vision_id_14','vision_id_34','vision_id_60'].map(function(n,i){return '<img src="'+IMG+n+'.jpg" alt=""'+(i?' loading="lazy"':'')+'>';}).join('')+
-   '</div><div class="detect rise" style="--d:.25s">'+t('detectado:','detected:')+' <b id="det"></b></div></div>' },
+   scene:'<div class="sc vidsc"><video class="rise" muted loop playsinline preload="none" poster="'+IMG+'machine-vision/demo-poster.webp" aria-label="'+t('Grabación de la app: detecta y nombra siete tipos de pieza en directo y muestra la imagen binarizada','Screen recording of the app: it detects and names seven types of part live and shows the binarised image')+'"><source src="'+IMG+'machine-vision/demo.mp4" type="video/mp4"></video></div>' },
 
  { id:'fin', tag:t('fin','the end'), title:t('¿Hablamos?','Shall we talk?'),
    text:t('Si algo te ha llamado la atención, escríbeme por LinkedIn. El CV en PDF tiene todo el detalle.','If something caught your eye, message me on LinkedIn. The PDF CV has all the details.'),
@@ -608,8 +605,7 @@ var play = {
     later(1300,grow); },
   nutri:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   loterias:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
-  vision:function(el){ var names=t('tornillos, tuercas, arandelas…|contornos detectados|arandela + placa en L|varias piezas a la vez|gancho, tuerca, tornillos','screws, nuts, washers…|contours detected|washer + L-shaped plate|several parts at once|hook, nut, screws').split('|'), det=el.querySelector('#det');
-    cycle(el.querySelector('.cyc'),1600,function(i){ det.textContent=names[i]; }); },
+  vision:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   ruta:function(el){ var ops=el.querySelectorAll('.op'); ops.forEach(function(o){o.classList.remove('lit');}); ops.forEach(function(o,i){ if(reduce) o.classList.add('lit'); else later(250+i*560,function(){o.classList.add('lit');}); }); },
   fin:function(el){ el.querySelectorAll('[data-count]').forEach(countUp); summary(el); }
 };
