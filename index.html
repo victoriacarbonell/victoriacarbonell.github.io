@@ -260,6 +260,16 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 .st{background:var(--graf); border:1px solid var(--line); border-radius:12px; padding:10px; font-size:.84rem; font-weight:600}
 .st:last-child{border-color:var(--rasp)}
 
+/* Candela: green and red only inside the app's own panel */
+.can .mk,.can .wl{width:100%; background:#111A16; border:1px solid #24332C; border-radius:16px; color:#EAF3EE}
+.can .mk{padding:16px} .can .mk small{display:block; font-size:.8rem; color:#92A69C} .can .mk > b{display:block; font:700 2.4rem/1.1 var(--display)}
+.can .dn{color:#1FD286} .can .up{color:#FF5C70} .can .mk .dn{font-size:.84rem; font-weight:600}
+.can svg{display:block; width:100%; height:auto; margin-top:10px; overflow:visible}
+.can path{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round} .can .la{stroke:#92A69C; stroke-dasharray:4 5; stroke-width:1.5} .can .no{stroke:#1FD286; stroke-width:3; stroke-dasharray:1; stroke-dashoffset:1}
+.can .ar,.can circle{fill:#1FD286; opacity:0} .on .can .no{animation:draw 1.8s .3s ease-out forwards} .on .can circle{animation:fade .3s 2s forwards} .on .can .ar{animation:candela .8s 1.6s forwards}
+@keyframes candela{to{opacity:.16}}
+.can .wl{padding:4px 16px} .can .wl div{display:grid; grid-template-columns:1fr auto 5.2em; gap:10px; padding:9px 0; font-size:.88rem; font-variant-numeric:tabular-nums} .can .wl div + div{border-top:1px solid #24332C} .can .wl i{font-style:normal; text-align:right}
+
 /* Route */
 .route{width:100%; display:flex; flex-direction:column; gap:0; position:relative; padding-left:26px}
 .route::before{content:""; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:var(--line)}
@@ -324,7 +334,7 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 <script>
 (function(){
 /* Old links to sections of the previous home (#proyectos, #trayectoria…) go to the classic view. */
-var REEL_IDS=['hola','logistics','llm','mcp','skills','nutri','loterias','tfg','vision','ruta','fin'];
+var REEL_IDS=['hola','logistics','llm','mcp','skills','candela','nutri','loterias','tfg','vision','ruta','fin'];
 var h0=location.hash.slice(1);
 if(h0 && REEL_IDS.indexOf(h0)<0){ location.replace('classic/'+location.search+location.hash); return; }
 
@@ -448,6 +458,14 @@ var R = [
    '<div class="r"><span>'+t('Opus solo','Opus alone')+'</span><div class="bar"><i class="range" data-w="100">'+t('3,15–4,24 $','$3.15–4.24')+'</i></div></div>'+
    '<div class="r"><span>model-router</span><div class="bar"><i class="k" data-w="63">'+t('2,66 $','$2.66')+'</i></div></div></div></div>' },
 
+ { id:'candela', tag:t('PL-09 · App web','PL-09 · Web app'), title:t('Tus gastos, como si fueran la bolsa','Your spending, as a stock market'),
+   text:t('App web de finanzas personales: el gasto del mes es una línea y el objetivo es no pasar la del mes pasado. Con sincronización cifrada, apagada en la demo.',
+          'A personal finance web app: the month’s spending is a line, and the goal is to stay below last month’s. With encrypted sync, switched off in the demo.'),
+   hash:['React','TypeScript','PWA'], sound:t('datos inventados · demo abierta','made-up data · open demo'), link:'candela-finance/',
+   scene:'<div class="sc can"><div class="mk rise"><small>'+t('Te queda por gastar','Left to spend')+'</small><b>'+t('252 €','€252')+'</b><span class="dn">'+t('▼ 6 % frente al mes pasado','▼ 6% vs last month')+'</span>'+
+     '<svg viewBox="0 0 300 150" role="img" aria-label="'+t('Gráfica: el gasto de este mes queda por debajo del mes pasado','Chart: this month’s spending stays below last month’s')+'"><path class="ar" d="M0 122 L30 118 L60 104 L90 100 L120 84 L150 80 L180 66 L210 62 L240 46 L240 150 L0 150Z"/><path class="la" d="M0 122 L30 114 L60 98 L90 92 L120 72 L150 64 L180 48 L210 40 L240 26 L270 18 L300 8"/><path class="no" pathLength="1" d="M0 122 L30 118 L60 104 L90 100 L120 84 L150 80 L180 66 L210 62 L240 46"/><circle cx="240" cy="46" r="5"/></svg></div>'+
+     '<div class="wl">'+t([['Casa','585 €','▼ 2 %'],['Comida','307 €','▼ 6 %'],['Compras','124 €','▲ 159 %']],[['Housing','€585','▼ 2%'],['Food','€307','▼ 6%'],['Shopping','€124','▲ 159%']]).map(function(r,i){ return '<div class="rise" style="--d:'+(.9+i*.15)+'s"><span>'+r[0]+'</span><b>'+r[1]+'</b><i class="'+(r[2][0]==='▲'?'up':'dn')+'">'+r[2]+'</i></div>'; }).join('')+'</div></div>' },
+
  { id:'nutri', tag:t('PL-04 · App web','PL-04 · Web app'), title:'NutriApp',
    text:t('PWA para el móvil que registra comidas, ejercicio y peso, y estima calorías y macros a partir de la foto de un plato. En curso.',
           'A mobile PWA that logs meals, exercise and weight, and estimates calories and macros from a photo of a meal. In progress.'),
@@ -485,7 +503,7 @@ var R = [
    hash:['ERP',t('IA','AI'),'Odoo'], sound:t('gracias por verlo hasta el final','thanks for watching to the end'),
    scene:
    '<div class="sc fin"><span class="label rise" id="finLabel"></span><h1 class="rise" style="--d:.1s"></h1>'+
-   '<div class="stats rise" style="--d:.2s"><div><b data-count="8">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
+   '<div class="stats rise" style="--d:.2s"><div><b data-count="9">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
    '<div><b data-count="12">0</b><span>'+t('certificados, 8 de Anthropic Academy','certificates, 8 from Anthropic Academy')+'</span></div><div><b>C2</b><span>'+t('de inglés (Cambridge CPE)','English (Cambridge CPE)')+'</span></div></div>'+
    '<p class="you rise" style="--d:.3s" id="you"></p>'+
    '<div class="ctas rise" style="--d:.4s"><a class="main" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener" data-gc="reels-linkedin">'+t('Escríbeme por LinkedIn ↗','Message me on LinkedIn ↗')+'</a>'+

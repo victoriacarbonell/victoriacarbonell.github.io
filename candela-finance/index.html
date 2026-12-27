@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" data-theme="dark"
+  data-title-es="Candela: tus gastos como una gráfica de bolsa · Victoria Carbonell Sánchez"
+  data-title-en="Candela: your spending as a stock chart · Victoria Carbonell Sánchez"
+  data-desc-es="Candela: app web de finanzas personales con aspecto de terminal de bolsa. Hecha con React y TypeScript, con sincronización cifrada de extremo a extremo. Demo abierta con datos inventados."
+  data-desc-en="Candela: a personal finance web app with the look of a trading terminal. Built with React and TypeScript, with end-to-end encrypted sync. Open demo with made-up data.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candela: tus gastos como una gráfica de bolsa · Victoria Carbonell Sánchez</title>
+<meta name="description" content="Candela: app web de finanzas personales con aspecto de terminal de bolsa. Hecha con React y TypeScript, con sincronización cifrada de extremo a extremo. Demo abierta con datos inventados.">
+<link rel="canonical" href="https://victoriacarbonell.github.io/candela-finance/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/candela-finance/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Candela: tus gastos como una gráfica de bolsa · Victoria Carbonell Sánchez">
+<meta property="og:description" content="App web de finanzas personales con aspecto de terminal de bolsa. Demo abierta con datos inventados.">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/pl-09.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Candela · Victoria Carbonell Sánchez">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="candela.css">
+</head>
+<body class="case">
+
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#candela">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
+
+<main>
+<header class="hero2 month" id="month"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">Tus gastos, como si fueran <em>la bolsa</em></span><span lang="en">Your spending, as if it were <em>the stock market</em></span></h1>
+    <p class="sub" lang="es">Gástate el mes. Cada toque son tres días, y la línea discontinua es el mes pasado.</p><p class="sub" lang="en">Spend your month. Each tap is three days, and the dashed line is last month.</p>
+  </div>
+  <div class="play">
+    <div class="mkt"><div class="top"><div><small><span lang="es">Te queda por gastar</span><span lang="en">Left to spend</span></small><b class="left"></b></div><span class="diff"></span></div>
+      <svg viewBox="0 0 600 230" aria-hidden="true"></svg><div class="days" aria-hidden="true"><span>1</span><span>15</span><span>30</span></div></div>
+    <p class="say" aria-live="polite"></p>
+    <div class="buy" role="group" aria-label="En qué gastas" data-label-en="What you spend on"><button type="button" data-eur="0"><span lang="es">Nada</span><span lang="en">Nothing</span><small></small></button><button type="button" data-eur="9"><span lang="es">Café</span><span lang="en">Coffee</span><small></small></button><button type="button" data-eur="28"><span lang="es">Cena</span><span lang="en">Dinner</span><small></small></button><button type="button" data-eur="46"><span lang="es">Súper</span><span lang="en">Groceries</span><small></small></button><button type="button" data-eur="65"><span lang="es">Gasolina</span><span lang="en">Petrol</span><small></small></button><button type="button" data-eur="95"><span lang="es">Zapatillas</span><span lang="en">Trainers</span><small></small></button></div>
+    <button class="again" type="button" hidden><span lang="es">Empezar otro mes</span><span lang="en">Start another month</span></button>
+    <p class="note" lang="es">Es una versión reducida del panel de la app, con importes inventados.</p><p class="note" lang="en">This is a small version of the app’s dashboard, with made-up amounts.</p>
+  </div>
+</div></header>
+
+<section class="band" aria-labelledby="movil" style="background:#222D3F"><div class="wrap phone2">
+  <div><h2 class="big" id="movil"><span lang="es">Y así es <em>la app</em></span><span lang="en">And this is <em>the app</em></span></h2>
+  <p class="sub" lang="es">Apuntas una cena y cambia todo: lo que te queda, la línea del mes y la categoría. Los pagos fijos se marcan con un toque y se apuntan solos.</p><p class="sub" lang="en">Log a dinner and everything changes: what you have left, the line of the month and the category. Recurring payments take one tap and log themselves.</p>
+  <p class="note" lang="es">Es una grabación de la app con datos inventados. La demo se abre sin registrarse y empieza limpia cada vez.</p><p class="note" lang="en">This is a recording of the app in Spanish, with made-up data. The demo is also in English, needs no sign-up and starts clean every time.</p>
+  <a class="cta" href="https://candela-finance.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la demo</span><span lang="en">Open the demo</span> ↗</a></div>
+  <div class="phone"><video data-auto muted loop playsinline preload="none" poster="../img/candela-finance/demo-poster.webp" src="../img/candela-finance/demo.mp4" width="780" height="1688" aria-label="Grabación de la app: se apunta una cena, se marca un pago fijo y se consulta el ahorro" data-label-en="Recording of the app: logging a dinner, ticking a recurring payment and checking the savings"></video></div>
+</div></section>
+
+<section class="band" aria-labelledby="codigo"><div class="wrap">
+  <h2 class="big" id="codigo"><span lang="es">Tres problemas, <em>con su código</em></span><span lang="en">Three problems, <em>with their code</em></span></h2>
+  <p class="sub" lang="es">La app puede sincronizar varios dispositivos sin que el servidor lea nada. En la demo está apagado, porque no hace falta cuenta. Esto es lo que hay detrás.</p><p class="sub" lang="en">The app can sync several devices without the server reading anything. It’s switched off in the demo, which needs no account. This is what’s behind it.</p>
+  <div class="cuts">
+    <article class="cut"><div><h3><span lang="es">Una clave, dos cerraduras</span><span lang="en">One key, two locks</span></h3><p lang="es">Todo se cifra con una clave al azar, y esa clave se guarda dos veces: cerrada con la contraseña y cerrada con un código de recuperación.</p><p lang="en">Everything is encrypted with one random key, and that key is stored twice: locked with the password and locked with a recovery code.</p><p lang="es">Así, cambiar la contraseña es cambiar una cerradura. No hay que volver a cifrar los datos, y el servidor nunca ve la clave abierta.</p><p lang="en">So changing the password means changing one lock. The data doesn’t have to be encrypted again, and the server never sees the key unlocked.</p></div>
+    <figure class="code"><figcaption>src/crypto/keyset.ts</figcaption><pre tabindex="0" role="group" aria-label="Código de src/crypto/keyset.ts" data-label-en="Code from src/crypto/keyset.ts"><i>/**
+ * Each user has one random data key, which encrypts everything else. It is stored twice, locked
+ * with the password and with the recovery code, so either of them opens the data and changing the
+ * password does not mean encrypting everything again.
+ */</i>
+<b>export</b> <b>interface</b> Keyset {
+  <i>/** Also fixes the algorithms and the PBKDF2 iterations. */</i>
+  version: 1;
+  password: LockedKey;
+  recovery: LockedKey;
+}
+
+<b>export</b> <b>async</b> <b>function</b> changePassword(
+  keyset: Keyset,
+  userId: string,
+  current: string,
+  next: string,
+): Promise&lt;Keyset&gt; {
+  requirePassword(next);
+  <b>const</b> dataKey = <b>await</b> unlock(keyset, userId, <s>'password'</s>, current, <s>'extractable'</s>);
+  <b>return</b> { ...keyset, password: <b>await</b> lock(dataKey, userId, <s>'password'</s>, next) };
+}</pre></figure></article>
+    <article class="cut"><div><h3><span lang="es">El alquiler no se paga dos veces</span><span lang="en">The rent isn’t paid twice</span></h3><p lang="es">Si marcas el alquiler como pagado en el móvil y en el portátil, sin conexión, al juntarse aparecerían dos gastos.</p><p lang="en">If you tick the rent as paid on your phone and on your laptop, both offline, you’d end up with two expenses once they sync.</p><p lang="es">La solución es que el gasto no lleve un identificador al azar, sino uno que sale del pago y del mes. Los dos dispositivos crean el mismo, y se queda en uno.</p><p lang="en">The fix is to give the expense an identifier that comes from the payment and the month instead of a random one. Both devices create the same one, so only one remains.</p></div>
+    <figure class="code"><figcaption>src/domain/recurring.ts</figcaption><pre tabindex="0" role="group" aria-label="Código de src/domain/recurring.ts" data-label-en="Code from src/domain/recurring.ts"><i>/** The same on every device, so ticking a payment on two of them creates one transaction. */</i>
+<b>const</b> transactionId = ({ paymentKey }: RecurringPayment, month: string) =&gt; `${paymentKey}:${month}`;
+
+<i>/** Ticking a payment adds its expense, on the due date unless that is still to come. */</i>
+<b>export</b> <b>function</b> tick(payment: RecurringPayment, month: string, today: string): Change {
+  <b>const</b> due = dueDate(payment, month);
+  <b>const</b> id = transactionId(payment, month);
+  <b>return</b> {
+    kind: <s>'transaction'</s>,
+    id,
+    value: {
+      id,
+      type: <s>'expense'</s>,
+      amountCents: payment.amountCents,
+      categoryId: payment.categoryId,
+      note: payment.name,
+      date: month === monthOf(today) &amp;&amp; due &gt; today ? today : due,
+    },
+  };
+}</pre></figure></article>
+    <article class="cut"><div><h3><span lang="es">Probar que nadie puede leerlo</span><span lang="en">Testing that nobody can read it</span></h3><p lang="es">Decir que algo va cifrado es fácil. Esta prueba guarda datos desde un móvil simulado y busca en el servidor los nombres, las fechas y los identificadores.</p><p lang="en">Saying something is encrypted is easy. This test saves data from a simulated phone and searches the server for the names, the dates and the identifiers.</p><p lang="es">Si aparece uno solo, falla. Después abre los mismos datos en un portátil simulado y comprueba que llegan enteros.</p><p lang="en">If a single one shows up, it fails. Then it opens the same data on a simulated laptop and checks that everything arrives intact.</p></div>
+    <figure class="code"><figcaption>src/sync/planItems.test.ts</figcaption><pre tabindex="0" role="group" aria-label="Código de src/sync/planItems.test.ts" data-label-en="Code from src/sync/planItems.test.ts">it(<s>'reach another device, with nothing readable on the server'</s>, <b>async</b> () =&gt; {
+  <b>const</b> dataKey = <b>await</b> createDataKey(USER);
+  <b>const</b> server = <b>new</b> FakeServer();
+  <b>const</b> open = () =&gt;
+    createSyncedRepository({ userId: USER, dataKey, local: <b>new</b> FakeDevice(), remote: server });
+  <b>const</b> phone = open();
+  <b>await</b> phone.load();
+  <b>await</b> phone.save(data);
+  <b>await</b> phone.sync();
+  phone.stop();
+  expect(server.rows.size).toBe(changes.length);
+  expect(JSON.stringify([...server.rows])).not.toMatch(<s>/Secret|2027-01|22222222/</s>);
+
+  <b>const</b> laptop = open();
+  expect(<b>await</b> laptop.load()).toEqual(data);
+  laptop.stop();
+});</pre></figure></article>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="pantallas" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="pantallas"><span lang="es">Más allá de <em>la gráfica</em></span><span lang="en">Beyond <em>the chart</em></span></h2>
+  <p class="sub" lang="es">Categorías con presupuesto, huchas que guardan lo que sobra, ahorro y deudas.</p><p class="sub" lang="en">Categories with a budget, piggy banks that keep what’s left over, savings and debts.</p>
+  </div><div class="rail" tabindex="0" role="group" aria-label="Capturas de la aplicación" data-label-en="App screenshots"><figure><img src="../img/candela-finance/dashboard.webp" width="780" height="1688" loading="lazy" alt="Panel: lo que queda por gastar y la línea del mes" data-alt-en="Dashboard: what is left to spend and the line of the month"><figcaption><b><span lang="es">Panel</span><span lang="en">Dashboard</span></b><span lang="es">Lo que queda por gastar y la línea del mes</span><span lang="en">What is left to spend and the line of the month</span></figcaption></figure><figure><img src="../img/candela-finance/activity.webp" width="780" height="1688" loading="lazy" alt="Movimientos: con buscador en todos los meses" data-alt-en="Activity: with a search across every month"><figcaption><b><span lang="es">Movimientos</span><span lang="en">Activity</span></b><span lang="es">Con buscador en todos los meses</span><span lang="en">With a search across every month</span></figcaption></figure><figure><img src="../img/candela-finance/recurring.webp" width="780" height="1688" loading="lazy" alt="Pagos fijos: se marcan y se apuntan solos" data-alt-en="Recurring payments: tick them and they log themselves"><figcaption><b><span lang="es">Pagos fijos</span><span lang="en">Recurring payments</span></b><span lang="es">Se marcan y se apuntan solos</span><span lang="en">Tick them and they log themselves</span></figcaption></figure><figure><img src="../img/candela-finance/categories.webp" width="780" height="1688" loading="lazy" alt="Categorías: con presupuesto y hucha" data-alt-en="Categories: with a budget and a piggy bank"><figcaption><b><span lang="es">Categorías</span><span lang="en">Categories</span></b><span lang="es">Con presupuesto y hucha</span><span lang="en">With a budget and a piggy bank</span></figcaption></figure><figure><img src="../img/candela-finance/savings.webp" width="780" height="1688" loading="lazy" alt="Ahorro: efectivo, inversión y deuda pagada" data-alt-en="Savings: cash, investment and debt paid"><figcaption><b><span lang="es">Ahorro</span><span lang="en">Savings</span></b><span lang="es">Efectivo, inversión y deuda pagada</span><span lang="en">Cash, investment and debt paid</span></figcaption></figure><figure><img src="../img/candela-finance/debts.webp" width="780" height="1688" loading="lazy" alt="Deudas: lo que debes y lo que te deben" data-alt-en="Debts: what you owe and what you are owed"><figcaption><b><span lang="es">Deudas</span><span lang="en">Debts</span></b><span lang="es">Lo que debes y lo que te deben</span><span lang="en">What you owe and what you are owed</span></figcaption></figure></div>
+</section>
+
+<section class="band" aria-labelledby="ficha"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Definí qué tenía que hacer la app y cómo debía usarse en el móvil, la desarrollé con apoyo de IA y la fui probando en mi iPhone, fase a fase.</p><p class="sub" lang="en">I defined what the app had to do and how it should work on a phone, built it with AI support and tested it on my iPhone, phase by phase.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Qué no hace:</b> no se conecta con el banco, los gastos se apuntan a mano. Y la demo no guarda nada: al recargar, vuelve al principio.</p><p class="sub" style="margin-top:16px" lang="en"><b>What it doesn’t do:</b> it doesn’t connect to your bank, so expenses are logged by hand. And the demo saves nothing: reload it and it starts over.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>El código es privado,</b> pero lo enseño con gusto en una entrevista.</p><p class="sub" style="margin-top:16px" lang="en"><b>The code is private,</b> but I’m happy to walk you through it in an interview.</p>
+    <a class="cta" href="https://candela-finance.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la demo</span><span lang="en">Open the demo</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Demo publicada, dic 2026</span><span lang="en">Demo live, Dec 2026</span></dd></div><div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">App web para móvil y ordenador</span><span lang="en">Web app for phone and desktop</span></dd></div><div><dt><span lang="es">Lenguaje</span><span lang="en">Language</span></dt><dd>React · TypeScript</dd></div><div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div><div><dt><span lang="es">Sin conexión</span><span lang="en">Offline</span></dt><dd><span lang="es">Sí, instalable</span><span lang="en">Yes, installable</span></dd></div><div><dt><span lang="es">Cuentas</span><span lang="en">Accounts</span></dt><dd><span lang="es">Hechas y probadas, apagadas en la demo</span><span lang="en">Built and tested, switched off in the demo</span></dd></div><div><dt><span lang="es">Cifrado</span><span lang="en">Encryption</span></dt><dd><span lang="es">De extremo a extremo, AES-GCM de 256 bits</span><span lang="en">End-to-end, 256-bit AES-GCM</span></dd></div><div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">Más de 380 automáticas</span><span lang="en">More than 380 automated</span></dd></div><div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">Repositorio privado</span><span lang="en">Private repository</span></dd></div></dl>
+</div></section>
+
+<div class="end2"><div class="sheet">
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../lottery-tracker/"><span class="label">← PL-08</span><strong><span lang="es">Loterías compartidas, todo el año</span><span lang="en">Shared lottery tickets, all year round</span></strong></a>
+    <a class="next" href="../candela-finance/"><span class="label">PL-09 →</span><strong><span lang="es">Candela, tus gastos como la bolsa</span><span lang="en">Candela, your spending as a stock market</span></strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-09</span></footer>
+</div></div>
+</main>
+
+<script src="../assets/project.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/case.js"></script>
+<script src="month.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

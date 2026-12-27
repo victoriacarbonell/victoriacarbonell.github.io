@@ -1,0 +1,31 @@
+/* Candela page: the month you can spend, the recording and the code excerpts. Green and red only inside the app's own panel */
+.note{font-size:.86rem; line-height:1.5; color:#A7AFBD; margin:14px 0 0; max-width:64ch}
+.play{display:grid; gap:14px; min-width:0} .play .note{margin:0}
+.mkt{--c:#1FD286; background:#111A16; border:1px solid #24332C; border-radius:18px; padding:clamp(14px,2.4vw,22px); color:#EAF3EE}
+.mkt.up{--c:#FF5C70}
+.mkt .top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:4px 16px}
+.mkt .top small{display:block; font-size:.86rem; color:#92A69C}
+.mkt .top b{font:700 clamp(2rem,5vw,2.9rem)/1.1 var(--display); font-variant-numeric:tabular-nums}
+.mkt .diff{font:600 1.02rem var(--body); color:var(--c); font-variant-numeric:tabular-nums}
+.mkt svg{display:block; width:100%; height:auto; margin-top:10px; overflow:visible}
+.mkt .last{fill:none; stroke:#92A69C; stroke-width:2; stroke-dasharray:5 6}
+.mkt .now{fill:none; stroke:var(--c); stroke-width:3.5; stroke-linejoin:round; stroke-linecap:round}
+.mkt .area{fill:var(--c); opacity:.16} .mkt .end{fill:var(--c)}
+.mkt .days{display:flex; justify-content:space-between; font-size:.8rem; color:#92A69C; margin-top:6px}
+.buy{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.buy button{min-height:60px; display:grid; align-content:center; gap:2px; padding:8px 6px; border-radius:14px; border:1px solid #3A465B; background:#2B3850; color:#F5F6F8; font:600 .95rem var(--body); cursor:pointer}
+.buy button small{font:500 .84rem var(--mono); color:#D6DAE1} .buy button:active{scale:.96} .buy button:disabled{opacity:.4; cursor:default}
+.say{margin:0; font:500 1.12rem/1.45 var(--display); min-height:2.9em; text-wrap:pretty}
+.again{justify-self:start; min-height:44px; padding:8px 18px; border:1px solid #3A465B; border-radius:999px; background:none; color:#F5F6F8; font:600 .95rem var(--body); cursor:pointer}
+.phone2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); align-items:center}
+.phone{justify-self:center; width:min(78vw,320px); border:9px solid #0B0F16; border-radius:44px; overflow:hidden; background:#0B0F16} .phone video{display:block; width:100%; height:auto; border-radius:35px; aspect-ratio:780/1688}
+.rail img{background:#0A0F0D}
+.cuts{display:grid; gap:clamp(40px,6vw,72px); margin-top:clamp(28px,4vw,48px)}
+.cut{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:18px clamp(20px,4vw,56px); align-items:start}
+.cut h3{font-size:1.45rem; line-height:1.15; margin:0 0 10px}
+.cut p{color:#D6DAE1; margin:0 0 10px}
+.code{margin:0; min-width:0; background:#0B0F16; border-radius:16px; overflow:hidden}
+.code figcaption{padding:12px 18px; border-bottom:1px solid #222D3F; font:500 .8rem var(--mono); color:#A7AFBD; overflow-wrap:anywhere}
+.code pre{margin:0; padding:16px 18px 20px; overflow-x:auto; font:400 .84rem/1.65 var(--mono); color:#F5F6F8; tab-size:2; scrollbar-width:thin; scrollbar-color:#5B6475 transparent}
+.code i{font-style:normal; color:#A7AFBD} .code b{font-weight:500; color:#F39ABD} .code s{text-decoration:none; color:#BFD9B8}
+@media (max-width:860px){ .phone2,.cut{grid-template-columns:minmax(0,1fr)} .month .wrap{gap:18px} }

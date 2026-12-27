@@ -3,7 +3,7 @@
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  /* Drawing order (PL-01 … PL-08), the same as each page's pager */
+  /* Drawing order (PL-01 … PL-09), the same as each page's pager */
   var P = [
     {dir:'logistics-control-dashboard', id:'logistics', es:'Logistics Control Dashboard', en:'Logistics Control Dashboard', og:'pl-01'},
     {dir:'mcp-connectors', id:'mcp', es:'Conectores MCP para Claude', en:'MCP connectors for Claude', og:'pl-02'},
@@ -12,7 +12,8 @@
     {dir:'inspection-app', id:'tfg', es:'Inspecciones en un laboratorio ISO 17025', en:'Inspections in an ISO 17025 laboratory', og:'pl-05'},
     {dir:'machine-vision', id:'vision', es:'Inspección de piezas con visión artificial', en:'Machine vision part inspection', og:'pl-06'},
     {dir:'llm-comparison', id:'llm', es:'Modelos base, instruct y de razonamiento', en:'Base, instruct and reasoning models', og:'pl-07'},
-    {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'}
+    {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'},
+    {dir:'candela-finance', id:'candela', es:'Candela, tus gastos como la bolsa', en:'Candela, your spending as a stock market', og:'pl-09'}
   ];
   var parts = location.pathname.split('/').filter(Boolean), dir = parts[parts.length-1];
   var idx = -1; P.forEach(function(p,i){ if(p.dir===dir) idx=i; });
