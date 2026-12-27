@@ -25,17 +25,19 @@
     a:['No puedo: este conector solo puede leer. Tendrías que borrarlo tú en Garmin Connect.','I can’t: this connector can only read. You’d have to delete it yourself in Garmin Connect.']},
    {svc:'Garmin',ic:'watch',own:1,q:['¿He corrido más que la semana pasada?','Did I run more than last week?'],tool:'get_training_summary',why:['Es la que suma los entrenos y compara dos periodos.','It’s the one that adds up workouts and compares two periods.'],
     args:'{ "start_date": "2026-11-23",\n  "end_date": "2026-11-29",\n  "activity_type": "running",\n  "compare_from": "2026-11-16" }',key:KEYG,
-    data:'{ "garmin_data": null,\n  "own_calculations": { …,\n    "change": {\n      "distance_meters": {\n        "difference": 3200.0,\n        "percent": 21.1 }, … } } }',back:['Garmin le da los entrenos, pero la suma no es suya. Por eso va en su propio apartado.','Garmin hands over the workouts, but the sum isn’t Garmin’s. That’s why it goes in its own section.'],
+    data:'{ "garmin_data": null,\n  "own_calculations": { …,\n    "change": {\n      "distance_meters": {\n        "difference": 3200.0,\n        "percent": 21.1 }, … } } }',raw:'[ { "distance": 6240.0, … },\n  … ]',got:['Las carreras de las dos semanas, una a una. Garmin no da el total.','The runs from both weeks, one by one. Garmin doesn’t give the total.'],back:['La suma no es de Garmin. Por eso va en su propio apartado.','The sum isn’t Garmin’s. That’s why it goes in its own section.'],
     a:['Sí: <b>18,4 km</b> frente a 15,2 km. Son 3,2 km más, un 21 %.','Yes: <b>18.4 km</b> against 15.2 km. That’s 3.2 km more, or 21%.']} ];
   var qs=root.querySelector('.qs'), route=root.querySelector('.route'), stop=root.querySelector('.stop'), dots=root.querySelector('.dots'), cur=0, step=0, T=0;
   function list(s){
     var me='<div class="say2 me">'+bi(s.q[0],s.q[1])+'</div>', an='<div class="say2">'+bi(s.a[0],s.a[1])+'</div>';
     if(s.no) return [ [0,bi('Tú preguntas','You ask'),me], [1,bi('Claude mira el menú','Claude checks the menu'),'<p>'+bi('Hay doce herramientas y todas son de lectura. Ninguna borra.','There are twelve tools and all of them only read. None deletes.')+'</p><pre>list_activities\nget_activity_laps\nget_training_summary\nget_health_range\n'+bi('… y 8 más','… and 8 more')+'</pre>',1], [0,bi('Y te lo dice','And tells you so'),an] ];
-    return [ [0,bi('Tú preguntas','You ask'),me],
+    var L=[ [0,bi('Tú preguntas','You ask'),me],
       [1,bi('Claude elige herramienta','Claude picks a tool'),'<p>'+bi(s.why[0],s.why[1])+'</p><pre>'+s.tool+'</pre>'],
       [2,bi('El conector recibe la petición','The connector gets the request'),js(s.args)+'<p>'+bi(s.key[0],s.key[1])+'</p>'],
       [s.own?2:3,s.own?bi('El conector hace la suma','The connector does the sum'):bi(s.svc+' responde',s.svc+' answers'),js(s.data)+'<p>'+bi(s.back[0],s.back[1])+'</p>'],
-      [0,bi('Claude te lo cuenta','Claude tells you'),me+an] ]; }
+      [0,bi('Claude te lo cuenta','Claude tells you'),me+an] ];
+    if(s.raw) L.splice(3,0,[3,bi(s.svc+' responde',s.svc+' answers'),js(s.raw)+'<p>'+bi(s.got[0],s.got[1])+'</p>']);
+    return L; }
   function go(k,auto){ clearTimeout(T); step=k; var s=S[cur], L=list(s), l=L[k];
     [].forEach.call(route.querySelectorAll('.nd'),function(n,i){ n.classList.toggle('on',i===l[0]); });
     var pk=route.querySelector('.pk'); pk.style.left=(12.5+l[0]*25)+'%'; route.classList.toggle('nope',!!l[3]);
