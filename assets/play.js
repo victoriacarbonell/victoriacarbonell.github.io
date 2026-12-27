@@ -12,7 +12,7 @@
     {dir:'inspection-app', id:'tfg', es:'Inspecciones en un laboratorio ISO 17025', en:'Inspections in an ISO 17025 laboratory', og:'pl-05'},
     {dir:'machine-vision', id:'vision', es:'Inspección de piezas con visión artificial', en:'Machine vision part inspection', og:'pl-06'},
     {dir:'llm-comparison', id:'llm', es:'Modelos base, instruct y de razonamiento', en:'Base, instruct and reasoning models', og:'pl-07'},
-    {dir:'xmas-lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'}
+    {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'}
   ];
   var parts = location.pathname.split('/').filter(Boolean), dir = parts[parts.length-1];
   var idx = -1; P.forEach(function(p,i){ if(p.dir===dir) idx=i; });

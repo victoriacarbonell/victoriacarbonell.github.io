@@ -40,7 +40,7 @@
     [].forEach.call(who.children,function(b,i){ var k=on.indexOf(i); b.setAttribute('aria-pressed',k>=0); b.children[0].textContent=P[i][en()?1:0][0]; b.children[1].textContent=P[i][en()?1:0]; b.children[2].textContent=k<0?'–':eur(gift?(i?0:CENTS):a[k]); });
     how.forEach(function(b){ b.setAttribute('aria-pressed',String((b.dataset.gift==='1')===gift)); });
     say.textContent=sentences(a);
-    window.xmasSplit={q:1,n:n,names:{es:on.map(function(i){ return P[i][0]; }),en:on.map(function(i){ return P[i][1]; })}}; document.dispatchEvent(new Event('split:change'));
+    window.lotterySplit={q:1,n:n,names:{es:on.map(function(i){ return P[i][0]; }),en:on.map(function(i){ return P[i][1]; })}}; document.dispatchEvent(new Event('split:change'));
   }
   addEventListener('resize',fit);
   document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(render,0); }); });

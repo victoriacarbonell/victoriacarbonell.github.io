@@ -18,7 +18,7 @@ The home page is a vertical feed of reels, one per project, with an animated sce
 ├── inspection-app/                  # PL-05 · Bachelor's thesis
 ├── machine-vision/                  # PL-06 · Machine vision part inspection
 ├── llm-comparison/                  # PL-07 · Base, instruct and reasoning models
-├── xmas-lottery-tracker/            # PL-08 · Shared lottery tickets, all year round
+├── lottery-tracker/                 # PL-08 · Shared lottery tickets, all year round
 ├── assets/                          # Shared CSS and JavaScript for the project pages
 ├── cv-victoria-carbonell.pdf        # CV in Spanish
 ├── cv-victoria-carbonell-en.pdf     # CV in English

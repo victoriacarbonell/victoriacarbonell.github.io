@@ -24,7 +24,7 @@
   function lang(){ return document.documentElement.lang==='en' ? 'en' : 'es'; }
   function T(es,en){ return lang()==='en' ? en : es; }
   function eur(c,dec){ return new Intl.NumberFormat(lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0}).format(c/100); }
-  function split(){ return window.xmasSplit || {q:1, n:3, names:{es:['Yo','Lucía','Carmen'], en:['Me','Lucía','Carmen']}}; }
+  function split(){ return window.lotterySplit || {q:1, n:3, names:{es:['Yo','Lucía','Carmen'], en:['Me','Lucía','Carmen']}}; }
   function clean(v){ v=String(v).replace(/\D/g,'').slice(0,5); return ('00000'+v).slice(-5); }
   function rnd5(){ return ('0000'+Math.floor(Math.random()*100000)).slice(-5); }
 
