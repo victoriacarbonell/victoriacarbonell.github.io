@@ -21,6 +21,7 @@ The home page is a vertical feed of reels, one per project, with an animated sce
 ├── assets/                          # Shared CSS and JavaScript for the project pages
 ├── cv-victoria-carbonell.pdf        # CV in Spanish
 ├── cv-victoria-carbonell-en.pdf     # CV in English
+├── sitemap.xml, robots.txt          # Pages for search engines
 ├── icons/                           # Favicon and Apple touch icon
 └── img/                             # Screenshots, video and social preview image
 ```

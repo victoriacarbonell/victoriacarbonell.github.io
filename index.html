@@ -277,6 +277,17 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
   .hint{display:none}
 }
 </style>
+<noscript><style>
+/* Without JavaScript there are no reels: a plain page with every project instead of a blank screen. */
+body{overflow:auto}
+.hud,.side,.feed,.hint,.toast,#confetti{display:none !important}
+.plain{max-width:38rem; margin:0 auto; padding:48px 24px; line-height:1.55}
+.plain h1{font-family:var(--display); font-size:2rem; line-height:1.1; letter-spacing:-.01em}
+.plain h2{font-family:var(--display); font-size:1.15rem; margin-top:32px}
+.plain p{margin-top:12px; color:#D6DAE1}
+.plain ul{margin-top:8px; padding:0; list-style:none}
+.plain li a{display:block; padding:10px 0; border-bottom:1px solid var(--line); text-decoration-color:var(--rasp); text-underline-offset:4px}
+</style></noscript>
 </head>
 <body>
 
@@ -302,6 +313,32 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 </nav>
 
 <main class="feed" id="feed" tabindex="-1"></main>
+
+<noscript>
+<main class="plain">
+  <h1>Victoria Carbonell Sánchez</h1>
+  <p>Consultora ERP · IA aplicada a procesos de negocio. Los reels de esta portada necesitan JavaScript; todo lo demás está en estos enlaces.</p>
+  <p lang="en">ERP consultant · AI applied to business processes. The reels on this page need JavaScript; everything else is in these links.</p>
+  <h2>Proyectos</h2>
+  <ul>
+    <li><a href="logistics-control-dashboard/">Logistics Control Dashboard, módulo para Odoo 18</a></li>
+    <li><a href="mcp-connectors/">Conectores MCP para Claude</a></li>
+    <li><a href="claude-skills/">Skills para Claude</a></li>
+    <li><a href="nutri-app/">NutriApp</a></li>
+    <li><a href="inspection-app/">Inspecciones automatizadas en un laboratorio ISO 17025</a></li>
+    <li><a href="machine-vision/">Inspección de piezas mediante visión artificial</a></li>
+    <li><a href="lottery-tracker/">Mis loterías: décimos y boletos compartidos</a></li>
+  </ul>
+  <h2>Trayectoria y contacto</h2>
+  <ul>
+    <li><a href="classic/">Versión clásica del portfolio</a></li>
+    <li><a href="cv-victoria-carbonell.pdf">CV en español (PDF)</a></li>
+    <li><a href="cv-victoria-carbonell-en.pdf" lang="en">CV in English (PDF)</a></li>
+    <li><a href="https://www.linkedin.com/in/victoriacarbonellsanchez/">LinkedIn</a></li>
+    <li><a href="https://github.com/victoriacarbonell">GitHub</a></li>
+  </ul>
+</main>
+</noscript>
 
 <div class="hint" id="hint"><div class="hand"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><span id="hintT"></span></div>
 <div class="toast" id="toast" role="status"></div>
