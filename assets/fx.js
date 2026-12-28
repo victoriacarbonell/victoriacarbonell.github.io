@@ -173,27 +173,4 @@
       })();
     });
   });
-
-  /* LLM comparison: each model's answer is typed when the tests come in. */
-  $$('.tests').forEach(function(box){
-    var typers=[];
-    seen(box,function(){
-      $$('.test',box).forEach(function(card,ci){
-        $$('p',card).forEach(function(p){
-          if(getComputedStyle(p).display==='none') return;
-          var html=p.innerHTML, text=p.textContent, k=0, done=false;
-          p.style.minHeight=p.offsetHeight+'px'; p.textContent=''; p.classList.add('fx-typed');
-          var caret=document.createElement('span'); caret.className='fx-caret';
-          function finish(){ if(done) return; done=true; p.innerHTML=html; p.style.minHeight=''; }
-          typers.push(finish);
-          setTimeout(function step(){
-            if(done) return;
-            k+=2; p.textContent=text.slice(0,k); p.appendChild(caret);
-            if(k<text.length) setTimeout(step, 24); else finish();
-          }, 400+ci*700);
-        });
-      });
-    }, '0px 0px -20% 0px');
-    $$('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ typers.forEach(function(f){ f(); }); }); });
-  });
 })();

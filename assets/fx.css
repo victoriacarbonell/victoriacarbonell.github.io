@@ -91,10 +91,6 @@ h1 .fx-sc{color:var(--accent)}
 .fx-flow .on b{border-color:var(--accent); background:var(--sheet); color:var(--ink); box-shadow:0 0 0 5px var(--accent-soft); transform:scale(1.08)}
 .fx-flow strong{font-family:var(--display); font-size:.95rem; line-height:1.2}
 .fx-flow span{font-size:.8rem; color:var(--muted)}
-/* LLM comparison: answers are typed */
-.test p.fx-typed{min-height:4.8em}
-.fx-caret{display:inline-block; width:.5em; height:1em; vertical-align:-2px; background:var(--accent); animation:fx-blink 1s steps(1) infinite}
-@keyframes fx-blink{50%{opacity:0}}
 @media (max-width:760px){ .fx-flow{grid-template-columns:1fr 1fr; row-gap:16px} .fx-flow::before, .fx-flow::after{display:none} }
 @media (prefers-reduced-motion:reduce){
   .fx-pre{opacity:1; transform:none} .fx-in{animation:none}
@@ -102,7 +98,6 @@ h1 .fx-sc{color:var(--accent)}
   .tree .fx-line{clip-path:none} .tree.fx-typing .fx-line{animation:none}
   .fx-scan .zoom::after{display:none}
   .fx-bench i, .fx-flow::after, .fx-flow b{transition:none}
-  .fx-caret{animation:none}
 }
 .diagram .pkt{fill:var(--accent)}
 .diagram .ln{animation:fx-flowln 1.2s linear infinite}
