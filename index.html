@@ -270,6 +270,15 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 @keyframes candela{to{opacity:.16}}
 .can .wl{padding:4px 16px} .can .wl div{display:grid; grid-template-columns:1fr auto 5.2em; gap:10px; padding:9px 0; font-size:.88rem; font-variant-numeric:tabular-nums} .can .wl div + div{border-top:1px solid #24332C} .can .wl i{font-style:normal; text-align:right}
 
+/* My Places: the surprise place, warmer or colder */
+.plc .radar{width:100%; background:#F3F5F9; color:#1B2740; border-radius:18px; padding:16px; position:relative; overflow:hidden}
+.plc svg{display:block; width:100%; height:auto; border-radius:12px; background:#E3E9F2}
+.plc .st0{fill:none; stroke:#fff; stroke-width:9; stroke-linecap:round} .plc .pk{fill:#CFE3C6}
+.plc .wk{fill:none; stroke:#C4304F; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1}
+.plc .go{fill:#C4304F; opacity:0} .on .plc .wk{animation:draw 3.2s .4s linear forwards} .on .plc .go{animation:fade .3s 3.6s forwards}
+.plc ol{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:6px} .plc li{display:flex; justify-content:space-between; font-size:.9rem; font-weight:600; padding:8px 12px; border-radius:10px; background:#fff}
+.plc li:nth-child(1){color:#2C5E94} .plc li:nth-child(2){color:#8A5A00} .plc li:nth-child(3){color:#C4304F}
+
 /* Route */
 .route{width:100%; display:flex; flex-direction:column; gap:0; position:relative; padding-left:26px}
 .route::before{content:""; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:var(--line)}
@@ -334,7 +343,7 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 <script>
 (function(){
 /* Old links to sections of the previous home (#proyectos, #trayectoria…) go to the classic view. */
-var REEL_IDS=['hola','logistics','llm','mcp','skills','candela','nutri','loterias','tfg','vision','ruta','fin'];
+var REEL_IDS=['hola','logistics','llm','mcp','skills','candela','places','nutri','loterias','tfg','vision','ruta','fin'];
 var h0=location.hash.slice(1);
 if(h0 && REEL_IDS.indexOf(h0)<0){ location.replace('classic/'+location.search+location.hash); return; }
 
@@ -466,6 +475,13 @@ var R = [
      '<svg viewBox="0 0 300 150" role="img" aria-label="'+t('Gráfica: el gasto de este mes queda por debajo del mes pasado','Chart: this month’s spending stays below last month’s')+'"><path class="ar" d="M0 122 L30 118 L60 104 L90 100 L120 84 L150 80 L180 66 L210 62 L240 46 L240 150 L0 150Z"/><path class="la" d="M0 122 L30 114 L60 98 L90 92 L120 72 L150 64 L180 48 L210 40 L240 26 L270 18 L300 8"/><path class="no" pathLength="1" d="M0 122 L30 118 L60 104 L90 100 L120 84 L150 80 L180 66 L210 62 L240 46"/><circle cx="240" cy="46" r="5"/></svg></div>'+
      '<div class="wl">'+t([['Casa','585 €','▼ 2 %'],['Comida','307 €','▼ 6 %'],['Compras','124 €','▲ 159 %']],[['Housing','€585','▼ 2%'],['Food','€307','▼ 6%'],['Shopping','€124','▲ 159%']]).map(function(r,i){ return '<div class="rise" style="--d:'+(.9+i*.15)+'s"><span>'+r[0]+'</span><b>'+r[1]+'</b><i class="'+(r[2][0]==='▲'?'up':'dn')+'">'+r[2]+'</i></div>'; }).join('')+'</div></div>' },
 
+ { id:'places', tag:t('PL-10 · App web','PL-10 · Web app'), title:t('Un sitio sorpresa, y solo una pista','A surprise place, and just one clue'),
+   text:t('App web para guardar los sitios que te recomiendan y decidir a cuál ir. También mandas uno envuelto: solo se sabe a qué distancia está, hasta que se llega.',
+          'A web app to save the places people recommend and decide where to go. You can also send one wrapped up: all you know is how far it is, until you get there.'),
+   hash:['JavaScript','PWA','Supabase'], sound:t('datos inventados · app abierta','made-up data · open app'), link:'my-places/',
+   scene:'<div class="sc plc"><div class="radar rise"><svg viewBox="0 0 300 170" role="img" aria-label="'+t('Plano: un recorrido que se acerca al sitio sorpresa','Map: a walk that gets closer to the surprise place')+'"><rect class="pk" x="176" y="14" width="72" height="44" rx="10"/><path class="st0" d="M-5 66H305M-5 122H305M58 -5V175M156 -5V175M262 -5V175"/><path class="wk" pathLength="1" d="M20 150 L20 122 L58 122 L58 66 L156 66 L156 88 L214 88"/><circle class="go" cx="214" cy="88" r="9"/></svg>'+
+     '<ol>'+t([['Frío','2,6 km'],['Templado','940 m'],['¡Te quemas!','210 m']],[['Cold','2.6 km'],['Warm','940 m'],['Burning hot!','210 m']]).map(function(r,i){ return '<li class="rise" style="--d:'+(.8+i*1)+'s"><span>'+r[0]+'</span><span>'+r[1]+'</span></li>'; }).join('')+'</ol></div></div>' },
+
  { id:'nutri', tag:t('PL-04 · App web','PL-04 · Web app'), title:'NutriApp',
    text:t('PWA para el móvil que registra comidas, ejercicio y peso, y estima calorías y macros a partir de la foto de un plato. En curso.',
           'A mobile PWA that logs meals, exercise and weight, and estimates calories and macros from a photo of a meal. In progress.'),
@@ -503,7 +519,7 @@ var R = [
    hash:['ERP',t('IA','AI'),'Odoo'], sound:t('gracias por verlo hasta el final','thanks for watching to the end'),
    scene:
    '<div class="sc fin"><span class="label rise" id="finLabel"></span><h1 class="rise" style="--d:.1s"></h1>'+
-   '<div class="stats rise" style="--d:.2s"><div><b data-count="9">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
+   '<div class="stats rise" style="--d:.2s"><div><b data-count="10">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
    '<div><b data-count="12">0</b><span>'+t('certificados, 8 de Anthropic Academy','certificates, 8 from Anthropic Academy')+'</span></div><div><b>C2</b><span>'+t('de inglés (Cambridge CPE)','English (Cambridge CPE)')+'</span></div></div>'+
    '<p class="you rise" style="--d:.3s" id="you"></p>'+
    '<div class="ctas rise" style="--d:.4s"><a class="main" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener" data-gc="reels-linkedin">'+t('Escríbeme por LinkedIn ↗','Message me on LinkedIn ↗')+'</a>'+

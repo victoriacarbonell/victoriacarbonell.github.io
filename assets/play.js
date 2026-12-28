@@ -3,7 +3,7 @@
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  /* Drawing order (PL-01 … PL-09), the same as each page's pager */
+  /* Drawing order (PL-01 … PL-10), the same as each page's pager */
   var P = [
     {dir:'logistics-control-dashboard', id:'logistics', es:'Logistics Control Dashboard', en:'Logistics Control Dashboard', og:'pl-01'},
     {dir:'mcp-connectors', id:'mcp', es:'Conectores MCP para Claude', en:'MCP connectors for Claude', og:'pl-02'},
@@ -13,7 +13,8 @@
     {dir:'machine-vision', id:'vision', es:'Inspección de piezas con visión artificial', en:'Machine vision part inspection', og:'pl-06'},
     {dir:'llm-comparison', id:'llm', es:'Modelos base, instruct y de razonamiento', en:'Base, instruct and reasoning models', og:'pl-07'},
     {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'},
-    {dir:'candela-finance', id:'candela', es:'Candela, tus gastos como la bolsa', en:'Candela, your spending as a stock market', og:'pl-09'}
+    {dir:'candela-finance', id:'candela', es:'Candela, tus gastos como la bolsa', en:'Candela, your spending as a stock market', og:'pl-09'},
+    {dir:'my-places', id:'places', es:'Los sitios que te recomiendan, en un mapa', en:'The places people recommend, on a map', og:'pl-10'}
   ];
   var parts = location.pathname.split('/').filter(Boolean), dir = parts[parts.length-1];
   var idx = -1; P.forEach(function(p,i){ if(p.dir===dir) idx=i; });
@@ -47,12 +48,12 @@
   /* Next project card, before the pager */
   var pager=document.querySelector('.pager');
   if(pager){
-    var target = next || {id:'fin', es:'Resumen y contacto', en:'Summary and contact'};
+    var target = next || {id:'fin', es:'Resumen y contacto', en:'Summary and contact', og:'reels'};
     var href = next ? '../'+next.dir+'/' : '../#fin';
     var card=document.createElement('a'); card.className='pl-next'; card.href=href;
     var bars=''; for(var i=0;i<P.length;i++) bars+='<i class="'+(i<=idx?'s':'')+(i===idx+1?' c':'')+'"></i>';
     card.innerHTML='<span class="tx"><span class="bars" aria-hidden="true">'+bars+'</span>'+
-      '<span class="k">'+bi('siguiente proyecto · <b>PL-0'+(idx+2)+'</b>', 'next project · <b>PL-0'+(idx+2)+'</b>')+'</span>'+
+      '<span class="k">'+bi('siguiente proyecto · <b>'+target.og.toUpperCase()+'</b>', 'next project · <b>'+target.og.toUpperCase()+'</b>')+'</span>'+
       '<strong>'+bi(target.es, target.en)+'</strong>'+
       '<span class="go">'+bi('Siguiente','Next')+' <i>→</i></span></span>'+
       (next ? '<span class="im"><img src="../img/og/'+next.og+'.png?v=3" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"><img src="../img/og/reels.png" alt="" loading="lazy" decoding="async"></span>');

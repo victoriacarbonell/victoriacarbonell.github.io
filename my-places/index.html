@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-theme="dark"
+  data-title-es="My Places: los sitios que te recomiendan, en un mapa · Victoria Carbonell Sánchez"
+  data-title-en="My Places: the places people recommend, on a map · Victoria Carbonell Sánchez"
+  data-desc-es="My Places: app web para guardar los sitios que te recomiendan, verlos en un mapa y decidir a cuál ir. JavaScript sin framework y Supabase. Abierta y sin registrarse."
+  data-desc-en="My Places: a web app to save the places people recommend, see them on a map and decide where to go. Vanilla JavaScript and Supabase. Open, no sign-up.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Places: los sitios que te recomiendan, en un mapa · Victoria Carbonell Sánchez</title>
+<meta name="description" content="My Places: app web para guardar los sitios que te recomiendan, verlos en un mapa y decidir a cuál ir. JavaScript sin framework y Supabase. Abierta y sin registrarse.">
+<link rel="canonical" href="https://victoriacarbonell.github.io/my-places/">
+<meta name="theme-color" content="#1B2433">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victoriacarbonell.github.io/my-places/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="My Places: los sitios que te recomiendan, en un mapa · Victoria Carbonell Sánchez">
+<meta property="og:description" content="App web para guardar los sitios que te recomiendan y decidir a cuál ir. Abierta y sin registrarse.">
+<meta property="og:image" content="https://victoriacarbonell.github.io/img/og/pl-10.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="My Places · Victoria Carbonell Sánchez">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/project.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/case.css">
+<link rel="stylesheet" href="places.css">
+</head>
+<body class="case">
+
+<nav class="case-top" aria-label="Navegación" data-label-en="Navigation">
+  <a class="mono" data-back href="../#places">← Portfolio</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
+
+<main>
+<main>
+<header class="hero2 find" id="find"><div class="wrap">
+  <div class="txt">
+    <h1><span lang="es">Te mandan a un <em>sitio sorpresa</em></span><span lang="en">You’re sent to a <em>surprise place</em></span></h1>
+    <p class="sub" lang="es">Encuéntralo. Toca el plano para moverte: solo sabrás a qué distancia está y hacia dónde.</p><p class="sub" lang="en">Find it. Tap the map to move: all you’ll know is how far it is and which way.</p>
+  </div>
+  <div class="play">
+    <div class="srch"><div class="top"><div aria-live="polite"><b class="heat"></b><small class="way"></small></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></span></div>
+      <svg class="plan" viewBox="0 0 600 380" aria-hidden="true"><rect class="pk" x="330" y="26" width="120" height="86" rx="16"/><rect class="pk" x="26" y="196" width="92" height="66" rx="14"/><path class="riv" d="M-20 150C120 120 190 250 330 226S520 190 630 236"/><path class="st" d="M-10 60H610M-10 180H610M-10 290H610M-10 350H610M60 -10V390M160 -10V390M270 -10V390M390 -10V390M500 -10V390"/><polyline class="walk" points=""/><circle class="you" r="11"/><circle class="x" r="14"/></svg>
+      <div class="pad" role="group" aria-label="Moverte por el plano" data-label-en="Move around the map"><button type="button" data-x="-1" data-y="0">← <span lang="es">Oeste</span><span lang="en">West</span></button><button type="button" data-x="0" data-y="-1">↑ <span lang="es">Norte</span><span lang="en">North</span></button><button type="button" data-x="0" data-y="1">↓ <span lang="es">Sur</span><span lang="en">South</span></button><button type="button" data-x="1" data-y="0">→ <span lang="es">Este</span><span lang="en">East</span></button></div></div>
+    <p class="say" aria-live="polite"></p>
+    <button class="again" type="button" hidden><span lang="es">Buscar otro sitio</span><span lang="en">Look for another place</span></button>
+    <p class="note" lang="es">Es una versión reducida de una función de la app, con un plano y sitios inventados.</p><p class="note" lang="en">This is a small version of a feature of the app, with a made-up map and places.</p>
+  </div>
+</div></header>
+
+<section class="band" aria-labelledby="movil" style="background:#222D3F"><div class="wrap phone2">
+  <div><h2 class="big" id="movil"><span lang="es">Y así es <em>la app</em></span><span lang="en">And this is <em>the app</em></span></h2>
+  <p class="sub" lang="es">Le dices qué te apetece y elige ella entre los sitios que tienes pendientes. Para guardar uno, pegas el enlace de Google Maps y casi todo se rellena solo.</p><p class="sub" lang="en">Tell it what you fancy and it picks one of the places you still want to visit. To save one, paste the Google Maps link and almost everything fills itself in.</p>
+  <p class="note" lang="es">Es una grabación de la app con sitios inventados. Se abre sin registrarse y, sin cuenta, todo se queda en tu móvil.</p><p class="note" lang="en">This is a recording of the app in Spanish, with made-up places. The app is also in English, needs no sign-up and, without an account, everything stays on your phone.</p>
+  <a class="cta" href="https://my-places.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span> ↗</a></div>
+  <div class="phone"><video data-auto muted loop playsinline preload="none" poster="../img/my-places/demo-poster.webp" src="../img/my-places/demo.mp4" width="780" height="1688" aria-label="Grabación de la app: se elige tipo y precio, la app propone un sitio, se pide otro y se abre su ficha" data-label-en="Recording of the app: choosing a type and a price, the app suggests a place, asking for another and opening its card"></video></div>
+</div></section>
+
+<section class="band" aria-labelledby="codigo"><div class="wrap">
+  <h2 class="big" id="codigo"><span lang="es">Tres problemas, <em>con su código</em></span><span lang="en">Three problems, <em>with their code</em></span></h2>
+  <div class="cuts">
+    <article class="cut"><div><h3><span lang="es">Un secreto que el móvil no sabe</span><span lang="en">A secret the phone doesn’t know</span></h3><p lang="es">Si el sitio sorpresa llegara al móvil escondido en la página, bastaría con abrir las herramientas del navegador para verlo.</p><p lang="en">If the surprise place reached the phone hidden in the page, opening the browser’s tools would be enough to see it.</p><p lang="es">Por eso no llega. La base de datos calcula la distancia y solo entrega el nombre cuando estás a menos de 120 metros. Tu ubicación se usa para esa cuenta y no se guarda.</p><p lang="en">So it never does. The database works out the distance and only gives the name away when you’re within 120 metres. Your location is used for that sum and isn’t saved.</p></div>
+    <figure class="code"><figcaption>supabase/schema.sql</figcaption><pre tabindex="0" role="group" aria-label="Código de supabase/schema.sql" data-label-en="Code from supabase/schema.sql"><i>-- What whoever has the link may know. Of a surprise nobody has reached: its type, price and clue.</i>
+<b>create or replace function</b> public.rec_view(r public.recs) <b>returns</b> jsonb
+<b>language</b> sql <b>stable</b> <b>set</b> search_path = <s>''</s> <b>as</b> $$
+  <b>select</b> jsonb_build_object(<s>'by'</s>, r.by_name, <s>'to'</s>, r.to_name, <s>'clue'</s>, r.clue,
+    <s>'sealed'</s>, r.sealed <b>and</b> r.revealed <b>is null</b>,
+    <s>'message'</s>, <b>case</b> <b>when</b> r.sealed <b>and</b> r.revealed <b>is null</b> <b>then</b> <s>''</s> <b>else</b> r.message <b>end</b>,
+    <s>'place'</s>, <b>case</b> <b>when</b> r.sealed <b>and</b> r.revealed <b>is null</b> <b>then</b> jsonb_build_object(<s>'emoji'</s>, r.place -&gt; <s>'emoji'</s>,
+      <s>'cat_name'</s>, r.place -&gt; <s>'cat_name'</s>, <s>'price'</s>, r.place -&gt; <s>'price'</s>, <s>'color'</s>, r.place -&gt; <s>'color'</s>)
+      <b>else</b> r.place <b>end</b>,
+    <s>'reaction'</s>, r.reaction, <s>'reply'</s>, r.reply);
+$$;</pre></figure></article>
+    <article class="cut"><div><h3><span lang="es">Una lista entera dentro de un enlace</span><span lang="en">A whole list inside a link</span></h3><p lang="es">Puedes compartir una selección de sitios sin servidor ni cuenta: viajan comprimidos en el propio enlace.</p><p lang="en">You can share a selection of places with no server and no account: they travel compressed inside the link itself.</p><p lang="es">Pero un enlace lo puede fabricar cualquiera, y uno pequeño podría ocupar muchísimo al abrirlo. Así que se lee por partes y se corta en 2 MB.</p><p lang="en">But anyone can craft a link, and a tiny one could take up a huge amount of space once opened. So it’s read in pieces and cut off at 2 MB.</p></div>
+    <figure class="code"><figcaption>js/io/share-code.js</figcaption><pre tabindex="0" role="group" aria-label="Código de js/io/share-code.js" data-label-en="Code from js/io/share-code.js"><i>// Reads at most 2 MB, so a crafted link cannot exhaust memory.</i>
+<b>async</b> <b>function</b> inflate(bytes) {
+  <b>const</b> reader = <b>new</b> Blob([bytes]).stream().pipeThrough(<b>new</b> DecompressionStream(<s>'deflate-raw'</s>)).getReader();
+  <b>const</b> parts = [];
+  <b>let</b> size = 0;
+  <b>for</b> (;;) {
+    <b>const</b> { done, value } = <b>await</b> reader.read();
+    <b>if</b> (done) <b>break</b>;
+    size += value.length;
+    <b>if</b> (size &gt; MAX_BYTES) {
+      reader.cancel();
+      <b>throw</b> <b>new</b> Error(<s>'too big'</s>);
+    }
+    parts.push(value);
+  }
+  <b>return</b> <b>new</b> Uint8Array(<b>await</b> <b>new</b> Blob(parts).arrayBuffer());
+}</pre></figure></article>
+    <article class="cut"><div><h3><span lang="es">Barrios donde no hay barrios</span><span lang="en">Neighbourhoods where there are none</span></h3><p lang="es">El mapa por descubrir tiene niebla y se despeja donde has estado. Hacían falta zonas que funcionaran igual en cualquier ciudad, y no todas tienen los barrios dibujados.</p><p lang="en">The discovery map is covered in fog, which clears where you’ve been. It needed zones that work the same in any city, and not all of them have their neighbourhoods drawn.</p><p lang="es">La solución es una cuadrícula de un kilómetro. Como los meridianos se juntan hacia los polos, el ancho de cada cuadro se corrige según la latitud.</p><p lang="en">The fix is a one-kilometre grid. Since meridians get closer towards the poles, the width of each square is corrected by latitude.</p></div>
+    <figure class="code"><figcaption>js/core/zones.js</figcaption><pre tabindex="0" role="group" aria-label="Código de js/core/zones.js" data-label-en="Code from js/core/zones.js"><i>/** The id of the zone a place is in, or <s>''</s> if it has no location. */</i>
+<b>export</b> <b>function</b> zoneOf(p) {
+  <b>if</b> (p.lat == <b>null</b> || p.lng == <b>null</b>) <b>return</b> <s>''</s>;
+  <b>const</b> row = Math.floor(p.lat / ROW);
+  <i>// Degrees of longitude get narrower towards the poles.</i>
+  <b>const</b> wide = ROW / Math.max(0.01, Math.cos(((row + 0.5) * ROW * Math.PI) / 180));
+  <b>return</b> row + <s>':'</s> + Math.floor(p.lng / wide);
+}</pre></figure></article>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="pantallas" style="background:#222D3F"><div class="wrap">
+  <h2 class="big" id="pantallas"><span lang="es">Guardar, decidir <em>y volver</em></span><span lang="en">Save, decide <em>and go back</em></span></h2>
+  <p class="sub" lang="es">Quién te lo recomendó, qué pedir, cuándo fuiste y si repetirías.</p><p class="sub" lang="en">Who recommended it, what to order, when you went and whether you’d go back.</p>
+  </div><div class="rail" tabindex="0" role="group" aria-label="Capturas de la aplicación" data-label-en="App screenshots"><figure><img src="../img/my-places/list.webp" width="780" height="1688" loading="lazy" alt="Lista: lo que te han recomendado, con etiquetas y horario" data-alt-en="List: what people recommended, with tags and opening hours"><figcaption><b><span lang="es">Lista</span><span lang="en">List</span></b><span lang="es">Lo que te han recomendado, con etiquetas y horario</span><span lang="en">What people recommended, with tags and opening hours</span></figcaption></figure><figure><img src="../img/my-places/picked.webp" width="780" height="1688" loading="lazy" alt="Hoy toca…: un sitio al azar entre los que te apetecen" data-alt-en="Today it is…: a random place among those you fancy"><figcaption><b><span lang="es">Hoy toca…</span><span lang="en">Today it is…</span></b><span lang="es">Un sitio al azar entre los que te apetecen</span><span lang="en">A random place among those you fancy</span></figcaption></figure><figure><img src="../img/my-places/place.webp" width="780" height="1688" loading="lazy" alt="Ficha: quién te lo recomendó y qué pedir" data-alt-en="Place card: who recommended it and what to order"><figcaption><b><span lang="es">Ficha</span><span lang="en">Place card</span></b><span lang="es">Quién te lo recomendó y qué pedir</span><span lang="en">Who recommended it and what to order</span></figcaption></figure><figure><img src="../img/my-places/play.webp" width="780" height="1688" loading="lazy" alt="Jugar: retos, votaciones y sitios sorpresa con amigos" data-alt-en="Play: challenges, votes and surprise places with friends"><figcaption><b><span lang="es">Jugar</span><span lang="en">Play</span></b><span lang="es">Retos, votaciones y sitios sorpresa con amigos</span><span lang="en">Challenges, votes and surprise places with friends</span></figcaption></figure><figure><img src="../img/my-places/plan.webp" width="780" height="1688" loading="lazy" alt="Planes: varios sitios en orden, con su ruta" data-alt-en="Plans: several places in order, with the route"><figcaption><b><span lang="es">Planes</span><span lang="en">Plans</span></b><span lang="es">Varios sitios en orden, con su ruta</span><span lang="en">Several places in order, with the route</span></figcaption></figure><figure><img src="../img/my-places/world.webp" width="780" height="1688" loading="lazy" alt="Mapa recorrido: los países y las ciudades donde has estado" data-alt-en="Travel map: the countries and cities you have been to"><figcaption><b><span lang="es">Mapa recorrido</span><span lang="en">Travel map</span></b><span lang="es">Los países y las ciudades donde has estado</span><span lang="en">The countries and cities you have been to</span></figcaption></figure></div>
+</section>
+
+<section class="band" aria-labelledby="ficha"><div class="wrap close2">
+  <div>
+    <h2 class="big" id="ficha"><span lang="es">Qué hice <em>yo</em></span><span lang="en">What <em>I did</em></span></h2>
+    <p class="sub" lang="es">Quería una app sencilla para no perder las recomendaciones que me llegan por todas partes. Decidí qué tenía que hacer y cómo debía usarse en el móvil, y la desarrollé con apoyo de IA.</p><p class="sub" lang="en">I wanted a simple app so I’d stop losing the recommendations that reach me from everywhere. I decided what it had to do and how it should work on a phone, and built it with AI support.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>Qué no hace:</b> no usa las API de Google Maps. Los datos salen de OpenStreetMap, así que las reseñas se miran en Google Maps, con un enlace desde cada ficha.</p><p class="sub" style="margin-top:16px" lang="en"><b>What it doesn’t do:</b> it doesn’t use the Google Maps APIs. The data comes from OpenStreetMap, so reviews are read on Google Maps, linked from each card.</p>
+    <p class="sub" style="margin-top:16px" lang="es"><b>El código es privado,</b> pero lo enseño con gusto en una entrevista.</p><p class="sub" style="margin-top:16px" lang="en"><b>The code is private,</b> but I’m happy to walk you through it in an interview.</p>
+    <a class="cta" href="https://my-places.vercel.app" target="_blank" rel="noopener"><span lang="es">Abrir la app</span><span lang="en">Open the app</span> ↗</a>
+  </div>
+  <dl class="spec"><div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Publicada, dic 2026</span><span lang="en">Live, Dec 2026</span></dd></div><div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">App web para el móvil, instalable</span><span lang="en">Web app for the phone, installable</span></dd></div><div><dt><span lang="es">Lenguaje</span><span lang="en">Language</span></dt><dd><span lang="es">JavaScript, sin framework</span><span lang="en">JavaScript, no framework</span></dd></div><div><dt><span lang="es">Mapas</span><span lang="en">Maps</span></dt><dd>Leaflet · MapLibre · OpenStreetMap</dd></div><div><dt><span lang="es">Cuentas y datos</span><span lang="en">Accounts and data</span></dt><dd><span lang="es">Supabase, opcional</span><span lang="en">Supabase, optional</span></dd></div><div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div><div><dt><span lang="es">Sin conexión</span><span lang="en">Offline</span></dt><dd><span lang="es">Sí</span><span lang="en">Yes</span></dd></div><div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">Unitarias, en navegador y de permisos de la base de datos, en cada push</span><span lang="en">Unit, browser and database permission tests on every push</span></dd></div><div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">Repositorio privado</span><span lang="en">Private repository</span></dd></div></dl>
+</div></section>
+
+<div class="end2"><div class="sheet">
+  <nav class="pager" aria-label="Otros proyectos" data-label-en="Other projects">
+    <a class="prev" href="../candela-finance/"><span class="label">← PL-09</span><strong><span lang="es">Candela, tus gastos como la bolsa</span><span lang="en">Candela, your spending as a stock market</span></strong></a>
+    <a class="next" href="../#places"><span class="label"><span lang="es"><i>Portfolio</i></span><span lang="en">Portfolio</span> →</span><strong><span lang="es">Todos los proyectos</span><span lang="en">All projects</span></strong></a>
+  </nav>
+
+  <footer class="mono"><span>Victoria Carbonell Sánchez · <i lang="es">Portfolio</i><span lang="en">Portfolio</span></span><span>PL-10</span></footer>
+</div></div>
+</main>
+
+<script src="../assets/project.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/case.js"></script>
+<script src="find.js"></script>
+<script data-goatcounter="https://victoriacarbonell.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

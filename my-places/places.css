@@ -1,0 +1,30 @@
+/* My Places page: the surprise place you can look for, the recording and the code excerpts. Light panel, as the app itself */
+.note{font-size:.86rem; line-height:1.5; color:#A7AFBD; margin:14px 0 0; max-width:64ch}
+.play{display:grid; gap:14px; min-width:0} .play .note{margin:0}
+.srch{--c:#2C5E94; background:#fff; color:#1B2740; border-radius:20px; padding:clamp(14px,2.4vw,22px); display:grid; gap:14px}
+.srch.warm{--c:#8A5A00} .srch.hot{--c:#B4400F} .srch.burning{--c:#C4304F}
+.srch .top{display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:62px}
+.srch .top small{display:block; font-size:.9rem; color:#56627A}
+.srch .top b{display:block; font:700 clamp(1.5rem,4vw,2.1rem)/1.15 var(--display); color:var(--c); font-variant-numeric:tabular-nums}
+.srch .arrow{flex:none; width:56px; height:56px; border-radius:50%; background:var(--c); display:grid; place-items:center; transition:background .2s}
+.srch .arrow svg{width:28px; height:28px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; transition:rotate .25s}
+.plan{display:block; width:100%; height:auto; border-radius:14px; background:#E3E9F2; cursor:pointer; touch-action:manipulation}
+.plan .st{fill:none; stroke:#fff; stroke-width:12; stroke-linecap:round} .plan .pk{fill:#CFE3C6} .plan .riv{fill:none; stroke:#BCD3EA; stroke-width:26}
+.plan .walk{fill:none; stroke:var(--c); stroke-width:5; stroke-linejoin:round; stroke-linecap:round}
+.plan .you{fill:var(--c); stroke:#fff; stroke-width:4} .plan .x{fill:#C4304F; stroke:#fff; stroke-width:4}
+.pad{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.pad button{min-height:48px; padding:6px 4px; border-radius:12px; border:1px solid #C9D1DE; background:#EEF1F6; color:#1B2740; font:600 .94rem var(--body); cursor:pointer}
+.pad button:active{scale:.96} .pad button:disabled{opacity:.45; cursor:default}
+.say{margin:0; font:500 1.12rem/1.45 var(--display); min-height:2.9em; text-wrap:pretty}
+.again{justify-self:start; min-height:44px; padding:8px 18px; border:1px solid #3A465B; border-radius:999px; background:none; color:#F5F6F8; font:600 .95rem var(--body); cursor:pointer}
+.phone2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); align-items:center}
+.phone{justify-self:center; width:min(78vw,320px); border:9px solid #0B0F16; border-radius:44px; overflow:hidden; background:#0B0F16} .phone video{display:block; width:100%; height:auto; border-radius:35px; aspect-ratio:780/1688}
+.cuts{display:grid; gap:clamp(40px,6vw,72px); margin-top:clamp(28px,4vw,48px)}
+.cut{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:18px clamp(20px,4vw,56px); align-items:start}
+.cut h3{font-size:1.45rem; line-height:1.15; margin:0 0 10px}
+.cut p{color:#D6DAE1; margin:0 0 10px}
+.code{margin:0; min-width:0; background:#0B0F16; border-radius:16px; overflow:hidden}
+.code figcaption{padding:12px 18px; border-bottom:1px solid #222D3F; font:500 .8rem var(--mono); color:#A7AFBD; overflow-wrap:anywhere}
+.code pre{margin:0; padding:16px 18px 20px; overflow-x:auto; font:400 .84rem/1.65 var(--mono); color:#F5F6F8; tab-size:2; scrollbar-width:thin; scrollbar-color:#5B6475 transparent}
+.code i{font-style:normal; color:#A7AFBD} .code b{font-weight:500; color:#F39ABD} .code s{text-decoration:none; color:#BFD9B8}
+@media (max-width:860px){ .phone2,.cut{grid-template-columns:minmax(0,1fr)} .find .wrap{gap:18px} }
