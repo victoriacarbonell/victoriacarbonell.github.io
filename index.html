@@ -200,20 +200,6 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 .tabs button{font-family:var(--mono); font-size:.7rem; padding:5px 10px; border-radius:999px; border:1px solid var(--line)}
 .tabs button[aria-pressed="true"]{background:var(--off); color:var(--graf)}
 
-/* Quiz */
-.quiz{width:100%}
-.quiz .q{background:var(--graf); border:1px solid var(--line); border-radius:14px; padding:14px}
-.quiz .bubble{margin-top:8px; padding:10px 12px; background:var(--off); color:var(--graf); border-radius:12px; font-size:.88rem; line-height:1.4}
-.quiz .ask{font-family:var(--display); font-weight:700; font-size:1.15rem; margin:14px 0 10px; text-align:center}
-.opts{display:grid; gap:8px}
-.opts button{padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--graf-3); text-align:left; font-weight:600; display:flex; justify-content:space-between; transition:transform .12s, background .2s}
-.opts button:active{transform:scale(.97)}
-.opts button.ok{background:var(--off); color:var(--graf); border-color:var(--rasp)}
-.opts button.ko{opacity:.45; animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.quiz .why{margin-top:10px; font-size:.84rem; color:#D6DAE1; min-height:2.6em; line-height:1.45}
-.score{font-family:var(--mono); font-size:.7rem; color:var(--mute); text-align:center; margin-top:4px}
-
 /* Skills */
 .term{width:100%; background:#0F1520; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-family:var(--mono); font-size:.74rem; line-height:1.6; min-height:150px; white-space:pre; color:#C9CFD9}
 .term .cur{display:inline-block; width:7px; height:1em; background:var(--off); vertical-align:-2px; animation:blink 1s steps(1) infinite}
@@ -324,7 +310,7 @@ kbd{font-family:var(--mono); font-size:.7rem; padding:2px 6px; border:1px solid 
 <script>
 (function(){
 /* Old links to sections of the previous home (#proyectos, #trayectoria…) go to the classic view. */
-var REEL_IDS=['hola','logistics','llm','mcp','skills','nutri','loterias','tfg','vision','ruta','fin'];
+var REEL_IDS=['hola','logistics','mcp','skills','nutri','loterias','tfg','vision','ruta','fin'];
 var h0=location.hash.slice(1);
 if(h0 && REEL_IDS.indexOf(h0)<0){ location.replace('classic/'+location.search+location.hash); return; }
 
@@ -424,12 +410,6 @@ var R = [
    '<div class="ticker rise" style="--d:.25s"><div><b data-count="18">0</b><span>'+t('versión de Odoo','Odoo version')+'</span></div><div><b>2</b><span>'+t('ediciones: Community y Enterprise','editions: Community and Enterprise')+'</span></div></div>'+
    '<div class="phone rise" style="--d:.4s"><img src="'+IMG+'logistics-dashboard/phone.webp" alt="'+t('Versión móvil del dashboard','Mobile view of the dashboard')+'"></div></div>' },
 
- { id:'llm', tag:t('PL-07 · Experimento','PL-07 · Experiment'), title:t('¿Adivinas qué modelo es?','Can you guess the model?'),
-   text:t('Probé un modelo base, uno instruct y uno de razonamiento en Hugging Face, cada uno con una pregunta distinta. Respuestas reales del experimento.',
-          'I tried a base, an instruct and a reasoning model on Hugging Face, each with a different question. Real answers from the experiment.'),
-   hash:['LLM','HuggingFace','Llama','DeepSeek'], sound:t('minijuego · 2 rondas','mini game · 2 rounds'), link:'llm-comparison/',
-   scene:'<div class="sc"><div class="quiz" id="quiz"></div></div>' },
-
  { id:'mcp', tag:t('PL-02 · IA aplicada','PL-02 · Applied AI'), title:t('Conectores MCP para Claude','MCP connectors for Claude'),
    text:t('Dos servidores para que Claude trabaje con datos propios: mi actividad de Garmin (solo lectura) y una biblioteca de Mendeley (sin borrado).',
           'Two servers that let Claude work with your own data: Garmin activity (read-only) and a Mendeley library (no deletion).'),
@@ -454,7 +434,7 @@ var R = [
    hash:['React','PostgreSQL','OpenAI'], sound:t('grabación real · datos de demostración','real recording · demo data'), link:'nutri-app/',
    scene:'<div class="sc vidsc"><video class="rise" muted loop playsinline preload="none" poster="'+IMG+'nutri-app/demo-poster.webp" aria-label="'+t('Grabación de la app: añadir pollo y arroz a la comida, ver cómo se actualiza el día y el calendario del mes','Screen recording of the app: adding chicken and rice to lunch, then the updated day and the month calendar')+'"><source src="'+IMG+'nutri-app/demo.mp4" type="video/mp4"></video></div>' },
 
- { id:'loterias', tag:t('PL-08 · App web','PL-08 · Web app'), title:t('¿Quién debe a quién?','Who owes whom?'),
+ { id:'loterias', tag:t('PL-07 · App web','PL-07 · Web app'), title:t('¿Quién debe a quién?','Who owes whom?'),
    text:t('PWA para apuntar los décimos y boletos de todo el año y calcular las cuentas cuando se comparten. Los datos se quedan en el móvil, con copia cifrada opcional.',
           'A PWA to track lottery tickets all year round and work out who owes whom when they’re shared. The data stays on the phone, with an optional encrypted copy.'),
    hash:['JavaScript','PWA','IndexedDB'], sound:t('datos inventados · publicada en Vercel','made-up data · live on Vercel'), link:'lottery-tracker/',
@@ -485,7 +465,7 @@ var R = [
    hash:['ERP',t('IA','AI'),'Odoo'], sound:t('gracias por verlo hasta el final','thanks for watching to the end'),
    scene:
    '<div class="sc fin"><span class="label rise" id="finLabel"></span><h1 class="rise" style="--d:.1s"></h1>'+
-   '<div class="stats rise" style="--d:.2s"><div><b data-count="8">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
+   '<div class="stats rise" style="--d:.2s"><div><b data-count="7">0</b><span>'+t('proyectos publicados','published projects')+'</span></div><div><b data-count="10">0</b><span>'+t('en el TFG, con Matrícula de Honor','on my thesis, with honours')+'</span></div>'+
    '<div><b data-count="12">0</b><span>'+t('certificados, 8 de Anthropic Academy','certificates, 8 from Anthropic Academy')+'</span></div><div><b>C2</b><span>'+t('de inglés (Cambridge CPE)','English (Cambridge CPE)')+'</span></div></div>'+
    '<p class="you rise" style="--d:.3s" id="you"></p>'+
    '<div class="ctas rise" style="--d:.4s"><a class="main" href="https://www.linkedin.com/in/victoriacarbonellsanchez/" target="_blank" rel="noopener" data-gc="reels-linkedin">'+t('Escríbeme por LinkedIn ↗','Message me on LinkedIn ↗')+'</a>'+
@@ -575,7 +555,7 @@ feed.addEventListener('click', function(e){
 /* Double tap or double click on the scene = like */
 var lastTap=0;
 feed.addEventListener('pointerup', function(e){
-  var st=e.target.closest('.stage'); if(!st || e.target.closest('button,a,.quiz,.tabs')) return;
+  var st=e.target.closest('.stage'); if(!st || e.target.closest('button,a,.tabs')) return;
   var now=Date.now();
   if(now-lastTap<300){ var reel=st.closest('.reel'), r=R[reel.dataset.i]; burst(e.clientX,e.clientY); if(!liked[r.id]) setLike(r,true,reel.querySelector('.like')); lastTap=0; }
   else lastTap=now;
@@ -595,7 +575,6 @@ var play = {
   hola:function(el){ var rw=el.querySelector('.rw'), n=rw.children.length, i=0; [].forEach.call(rw.children,function(c){c.style.transform='';});
     if(reduce) return; every(2200,function(){ i=(i+1)%n; [].forEach.call(rw.children,function(c){ c.style.transform='translateY(-'+(i*100)+'%)'; }); }); },
   logistics:function(el){ var v=el.querySelector('video'); if(v && !reduce){ v.play().catch(function(){}); } el.querySelectorAll('[data-count]').forEach(countUp); },
-  llm:function(el){ quiz.start(el.querySelector('#quiz')); },
   mcp:function(el){ chat.run(el, chat.cur||'g'); },
   skills:function(el){ var term=el.querySelector('#term'), txt='$ tree claude-skills\nclaude-skills/\n├── model-router/   ● '+t('benchmark A/B','A/B benchmark')+'\n├── scheduled-task-watchdog/\n└── interactive-study-guide/\n\n3 skills · SKILL.md + README.md', k=0;
     el.querySelectorAll('.bench i').forEach(function(b){ b.style.width='0'; });
@@ -608,36 +587,6 @@ var play = {
   vision:function(el){ var v=el.querySelector('video'); if(v){ v.currentTime=0; if(!reduce) v.play().catch(function(){}); } },
   ruta:function(el){ var ops=el.querySelectorAll('.op'); ops.forEach(function(o){o.classList.remove('lit');}); ops.forEach(function(o,i){ if(reduce) o.classList.add('lit'); else later(250+i*560,function(){o.classList.add('lit');}); }); },
   fin:function(el){ el.querySelectorAll('[data-count]').forEach(countUp); summary(el); }
-};
-
-/* LLM quiz: real prompts and outcomes from the Hugging Face experiment */
-var quiz={ rounds:[
-  {q:t('Le escribí «Hola» y respondió:','I typed “Hola” and it replied:'), a:'“I\'m back with another quick and easy recipe…”', ok:'base',
-   why:t('Un modelo <b>base</b> solo continúa texto: no sabe que está en una conversación. Era Llama 3.2 3B.','A <b>base</b> model just continues text: it doesn’t know it’s in a conversation. It was Llama 3.2 3B.')},
-  {q:t('Resolvió bien un acertijo de lógica…','It solved a logic puzzle correctly…'), a:t('…pero su razonamiento partía de una suposición falsa.','…but its reasoning started from a false assumption.'), ok:'razonamiento',
-   why:t('Era el de <b>razonamiento</b> (DeepSeek R1 Distill Qwen 7B). Acertar no implica haber razonado bien.','It was the <b>reasoning</b> model (DeepSeek R1 Distill Qwen 7B). A right answer doesn’t mean right reasoning.')}],
-  start:function(box){ this.box=box; this.i=0; this.pts=0; box.dataset.lock='0'; this.show(); },
-  show:function(){ var r=this.rounds[this.i], self=this;
-    this.box.innerHTML='<span class="label">'+t('ronda ','round ')+(this.i+1)+t(' de 2',' of 2')+' · <b>'+t('respuesta real','real answer')+'</b></span><div class="q" style="margin-top:8px">'+r.q+'<div class="bubble">'+r.a+'</div></div>'+
-      '<div class="ask">'+t('¿Qué tipo de modelo era?','Which type of model was it?')+'</div><div class="opts">'+
-      [['base','Base'],['instruct','Instruct'],['razonamiento',t('Razonamiento','Reasoning')]].map(function(o){return '<button type="button" data-o="'+o[0]+'">'+o[1]+'<span aria-hidden="true">→</span></button>';}).join('')+
-      '</div><p class="why" aria-live="polite"></p>';
-    this.box.querySelectorAll('.opts button').forEach(function(b){ b.onclick=function(){ self.pick(b); }; });
-  },
-  pick:function(b){ var r=this.rounds[this.i], self=this, btns=this.box.querySelectorAll('.opts button');
-    if(this.box.dataset.lock==='1') return; this.box.dataset.lock='1';
-    var good=b.dataset.o===r.ok; if(good) this.pts++;
-    btns.forEach(function(x){ x.disabled=true; if(x.dataset.o===r.ok) x.classList.add('ok'); else if(x===b) x.classList.add('ko'); });
-    this.box.querySelector('.why').innerHTML=(good?t('¡Bien! ','Nice! '):t('Casi. ','Close. '))+r.why;
-    if(good){ buzz(); var rc=b.getBoundingClientRect(); burst(rc.left+rc.width-30, rc.top+rc.height/2); }
-    later(2800,function(){ self.box.dataset.lock='0'; self.i++;
-      if(self.i<self.rounds.length) self.show();
-      else { self.box.innerHTML='<div class="ask" style="font-size:1.6rem">'+self.pts+t(' de 2',' / 2')+'</div><p class="why" style="text-align:center">'+(self.pts===2?t('Pleno. Ya sabes distinguirlos.','Full marks. You can tell them apart.'):t('Ahora ya sabes la diferencia, que era el objetivo del experimento.','Now you know the difference, which was the point of the experiment.'))+'</p>'+
-          '<div class="opts" style="margin-top:10px"><button type="button" id="qAgain">'+t('Jugar otra vez','Play again')+' <span>↻</span></button></div>';
-        if(self.pts===2){ confetti(140); toast(t('Logro desbloqueado<small>Has distinguido base y razonamiento</small>','Achievement unlocked<small>You told base from reasoning</small>'),'LLM'); }
-        gc('reels-quiz-'+self.pts); self.box.querySelector('#qAgain').onclick=function(){ self.start(self.box); }; }
-    });
-  }
 };
 
 /* MCP chat: illustrative, made-up data */

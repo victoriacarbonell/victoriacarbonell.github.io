@@ -3,7 +3,7 @@
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
-  /* Drawing order (PL-01 … PL-08), the same as each page's pager */
+  /* Drawing order (PL-01 … PL-07), the same as each page's pager */
   var P = [
     {dir:'logistics-control-dashboard', id:'logistics', es:'Logistics Control Dashboard', en:'Logistics Control Dashboard', og:'pl-01'},
     {dir:'mcp-connectors', id:'mcp', es:'Conectores MCP para Claude', en:'MCP connectors for Claude', og:'pl-02'},
@@ -11,8 +11,7 @@
     {dir:'nutri-app', id:'nutri', es:'NutriApp', en:'NutriApp', og:'pl-04'},
     {dir:'inspection-app', id:'tfg', es:'Inspecciones en un laboratorio ISO 17025', en:'Inspections in an ISO 17025 laboratory', og:'pl-05'},
     {dir:'machine-vision', id:'vision', es:'Inspección de piezas con visión artificial', en:'Machine vision part inspection', og:'pl-06'},
-    {dir:'llm-comparison', id:'llm', es:'Modelos base, instruct y de razonamiento', en:'Base, instruct and reasoning models', og:'pl-07'},
-    {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-08'}
+    {dir:'lottery-tracker', id:'loterias', es:'Loterías compartidas, todo el año', en:'Shared lottery tickets, all year round', og:'pl-07'}
   ];
   var parts = location.pathname.split('/').filter(Boolean), dir = parts[parts.length-1];
   var idx = -1; P.forEach(function(p,i){ if(p.dir===dir) idx=i; });
@@ -54,7 +53,7 @@
       '<span class="k">'+bi('siguiente proyecto · <b>PL-0'+(idx+2)+'</b>', 'next project · <b>PL-0'+(idx+2)+'</b>')+'</span>'+
       '<strong>'+bi(target.es, target.en)+'</strong>'+
       '<span class="go">'+bi('Siguiente','Next')+' <i>→</i></span></span>'+
-      (next ? '<span class="im"><img src="../img/og/'+next.og+'.png?v=3" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"><img src="../img/og/reels.png" alt="" loading="lazy" decoding="async"></span>');
+      (next ? '<span class="im"><img src="../img/og/'+next.og+'.png?v=4" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"><img src="../img/og/reels.png" alt="" loading="lazy" decoding="async"></span>');
     if(!next) card.querySelector('.k').innerHTML=bi('fin del recorrido','end of the tour');
     card.addEventListener('click', function(){ gc('project-next-'+me.id); });
     card.addEventListener('click', function(){ if(!next) card.href='../'+q()+'#fin'; else card.href='../'+next.dir+'/'+q(); });
