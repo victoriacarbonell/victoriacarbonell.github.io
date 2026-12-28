@@ -4,7 +4,7 @@
 
 Source code of my portfolio, published with GitHub Pages at **[victoriacarbonell.github.io](https://victoriacarbonell.github.io)**.
 
-The home page is a vertical feed of reels, one per project, with an animated scene for each, likes, saves and a short quiz. The classic view keeps the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-10) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
+The home page is a vertical feed of reels, one per project, with an animated scene for each, likes and saves. The classic view keeps the look of a technical drawing: a title block at the top, each project as a numbered drawing (PL-01 … PL-09) with its own page, and the career path laid out as production steps (OP 10 → OP 50). The full CV is available as a PDF.
 
 ## Structure
 
@@ -17,10 +17,9 @@ The home page is a vertical feed of reels, one per project, with an animated sce
 ├── nutri-app/                       # PL-04 · NutriApp
 ├── inspection-app/                  # PL-05 · Bachelor's thesis
 ├── machine-vision/                  # PL-06 · Machine vision part inspection
-├── llm-comparison/                  # PL-07 · Base, instruct and reasoning models
-├── lottery-tracker/                 # PL-08 · Shared lottery tickets, all year round
-├── candela-finance/                 # PL-09 · Candela, personal finance dashboard
-├── my-places/                       # PL-10 · My Places, recommended places on a map
+├── lottery-tracker/                 # PL-07 · Shared lottery tickets, all year round
+├── candela-finance/                 # PL-08 · Candela, personal finance dashboard
+├── my-places/                       # PL-09 · My Places, recommended places on a map
 ├── assets/                          # Shared CSS and JavaScript for the project pages
 ├── cv-victoria-carbonell.pdf        # CV in Spanish
 ├── cv-victoria-carbonell-en.pdf     # CV in English
