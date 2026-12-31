@@ -101,20 +101,3 @@
 @media (max-width:480px){ .bombos{gap:4px} .bombo-lg svg{width:88px; height:auto} .bombo-sm svg{width:64px; height:auto} .bombos figure{max-width:92px} .bombos figure.bombo-sm{max-width:72px} .bombos figcaption{white-space:normal} .seg{width:100%} .seg button{flex:1} .ball{width:74px; height:74px} .ball b{font-size:.78rem} .stamp{font-size:.85rem; top:8px; right:6px} .stamp.big{font-size:1rem} }
 .confetti{position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:60}
 @media (prefers-reduced-motion:reduce){ .spinning .cage,.spinning .tumble circle,.ball.on,.reel.hit,.tense .reel:last-child,.shake{animation:none} .stamp.on{transition:none} }
-
-/* Code: four real fragments of the app, each with why it is there and something to try */
-.cv-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px} .cv-tabs[hidden]{display:none}
-.cv-tabs button,.try button{min-height:44px; padding:8px 18px; border:1px solid #3A465B; border-radius:999px; background:none; color:#D6DAE1; font:600 .95rem var(--body); cursor:pointer}
-.cv-tabs button[aria-selected="true"],.pick button[aria-pressed="true"]{background:#F5F6F8; border-color:#F5F6F8; color:#1B2433}
-.cv{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:clamp(20px,4vw,56px); align-items:start; margin-top:28px} .cv[hidden]{display:none}
-.cv h3{font-size:1.5rem; line-height:1.2; margin:0 0 10px} .cv .why > p{margin:0; line-height:1.55; color:#D6DAE1}
-.cv figure{-webkit-text-size-adjust:100%; text-size-adjust:100%; margin:0; min-width:0; border-radius:16px; overflow:hidden; background:#0B0F16}
-.cv figcaption{padding:12px 18px; border-bottom:1px solid #2B3850; color:#A7AFBD; font:500 .8rem var(--mono); overflow-wrap:anywhere}
-.cv pre{margin:0; padding:16px 0; overflow-x:auto; font:400 .84rem/1.7 var(--mono); color:#D6DAE1; tab-size:2} .cv pre:focus-visible{outline-offset:-3px}
-.cv code{display:block; width:max-content; min-width:100%; font:inherit} .cv .ln{display:block; padding:0 18px 0 15px; border-left:3px solid transparent; white-space:pre}
-.cv .key{border-left-color:var(--accent); background:rgba(232,76,136,.12); color:#F5F6F8} .cv .k{font-weight:500; color:#F5F6F8} .cv .s{color:#B9C7E0} .cv .cm{color:#A7AFBD}
-.try{display:grid; gap:12px; justify-items:start; margin-top:22px; padding-top:20px; border-top:1px solid #3A465B} .try p{margin:0; color:#D6DAE1}
-.try input{width:100%; height:32px; margin:0; accent-color:var(--accent)} .try label b{color:#F5F6F8} .pick{display:flex; gap:8px} .pick button{font-family:var(--mono)}
-.try output{display:block; width:100%; min-height:3em; line-height:1.55; color:#D6DAE1; overflow-wrap:anywhere} .try output b{display:block; font:700 1.2rem/1.35 var(--display); color:#F5F6F8} .try output code + b{margin-top:14px} .try output code{display:inline; font:500 .84rem var(--mono); color:#F5F6F8}
-@media (max-width:860px){ .cv{grid-template-columns:minmax(0,1fr)} .cv pre{font-size:.9rem; line-height:1.6} .cv code{width:auto} /* long lines wrap, indented under their own start, so nothing has to be scrolled */
-  .cv .ln{white-space:pre-wrap; overflow-wrap:anywhere; padding:0 14px 0 calc(13px + (var(--i,0) + 2)*1ch); text-indent:calc((var(--i,0) + 2)*-1ch)} }

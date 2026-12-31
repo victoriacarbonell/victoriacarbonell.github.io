@@ -1,17 +1,10 @@
-/* Code fragments: tabs, and a small demo for three of them that runs the app's own functions (copied from its private
-   repository: js/core/calculations.js, js/cloud/secrets.js and js/core/merge.js). Nothing is sent. Without JavaScript
-   all the fragments show one below the other. */
+/* Code fragments: a small demo for three of them that runs the app's own functions (copied from its private
+   repository: js/core/calculations.js, js/cloud/secrets.js and js/core/merge.js). Nothing is sent. The tabs are in
+   assets/code.js. */
 (function(){
-  var box=document.getElementById('code'); if(!box) return;
-  function en(){ return document.documentElement.lang==='en'; }
+  var C=window.codeBox; if(!C) return;
+  var box=C.box, en=C.en;
   function eur(n){ return new Intl.NumberFormat(en()?'en-GB':'es-ES',{style:'currency',currency:'EUR'}).format(n); }
-
-  /* Tabs */
-  var list=box.querySelector('.cv-tabs'), tabs=[].slice.call(list.children), panels=[].slice.call(box.querySelectorAll('.cv'));
-  function show(i,focus){ tabs.forEach(function(t,k){ t.setAttribute('aria-selected',String(k===i)); t.tabIndex=k===i?0:-1; panels[k].hidden=k!==i; }); if(focus) tabs[i].focus(); }
-  tabs.forEach(function(t,i){ t.addEventListener('click',function(){ show(i); }); });
-  list.addEventListener('keydown',function(e){ var i=tabs.indexOf(document.activeElement), n=tabs.length, to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]; if(i<0||to===undefined) return; e.preventDefault(); show(to,true); });
-  list.hidden=false; show(0);
 
   /* Cents */
   var sum=function(a){ return a.reduce(function(t,n){ return t+n; },0); };
@@ -57,16 +50,12 @@
   });
 
   /* Two phones: the same decision as mergeKind(), with one ticket */
-  var picks=[].slice.call(box.querySelectorAll('.pick button')), mergeOut=box.querySelector('#cv-merge output');
-  function merge(){
-    var item={updatedAt:1005}, deletedAt=+picks.filter(function(b){ return b.getAttribute('aria-pressed')==='true'; })[0].dataset.t, stays=!deletedAt||item.updatedAt>deletedAt;
+  var mergeOut=box.querySelector('#cv-merge output');
+  C.pick('#cv-merge .pick',function(b){
+    var item={updatedAt:1005}, deletedAt=+b.dataset.t, stays=!deletedAt||item.updatedAt>deletedAt;
     mergeOut.innerHTML=stays?(en()?'<b>The ticket stays</b>Your change came later, so it’s kept on both phones.':'<b>El boleto se queda</b>Tu cambio es posterior, así que se conserva en los dos móviles.')
       :(en()?'<b>The ticket is deleted</b>The deletion came later, so it disappears from both phones.':'<b>El boleto se borra</b>El borrado es posterior, así que desaparece de los dos móviles.');
-  }
-  picks.forEach(function(b){ b.addEventListener('click',function(){ picks.forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); merge(); }); });
+  });
 
-  box.querySelectorAll('.try output').forEach(function(o){ o.setAttribute('aria-live','polite'); });
-  function all(){ cents(); secrets(); merge(); }
-  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(all,0); }); });
-  all();
+  C.draw(cents); C.draw(secrets);
 })();
